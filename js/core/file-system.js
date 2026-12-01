@@ -7,6 +7,7 @@
     documents: "root-documents",
     downloads: "root-downloads",
     pictures: "root-pictures",
+    videos: "root-videos",
     public: "root-public",
   });
   const ROOT_LABELS = {
@@ -14,6 +15,7 @@
     [ROOTS.documents]: "Documentos",
     [ROOTS.downloads]: "Downloads",
     [ROOTS.pictures]: "Imagens",
+    [ROOTS.videos]: "Vídeos",
     [ROOTS.public]: "Pública",
   };
 

@@ -8,6 +8,7 @@ Laboratório virtual estático para alunos praticarem conceitos de Sistemas Oper
 - Código-fonte: <https://github.com/FernandoBalbino/OSLab>
 - Telão para espelhar na TV: <https://fernandobalbino.github.io/OSLab/telao/>
 - Atividade do Gerenciador de Tarefas: <https://fernandobalbino.github.io/OSLab/atividade/>
+- Telão da trilha Programas do PC Novo: <https://fernandobalbino.github.io/OSLab/slideprogramas/>
 
 ## Telão
 
@@ -141,6 +142,24 @@ A loja segue o visual da Microsoft Store do Windows 11 (claro e escuro): Página
 Contas de demonstração: `aluno.oslab@gmail.com` com as senhas `Musica2026` (Spotify), `Filmes2026` (Netflix) e `Conversa2026` (Discord).
 
 **Reiniciar missão**: nas trilhas Gerenciador de Tarefas e Microsoft Store, o robô e a página da trilha têm o botão Reiniciar missão. Ele volta tudo ao começo da missão (desinstala ou instala os aplicativos, sai da conta, recria os programas travados), para o aluno nunca ficar parado. Código: `js/store/`, `js/apps/store-app.js`, `js/apps/store-apps.js`, `js/apps/store-trail-app.js` e `css/store.css`; testes em `tests/store-lab.test.mjs`. Rota direta: `index.html?app=storelab`.
+
+## Programas do PC Novo
+
+A trilha **Programas do PC Novo** tem 15 missões, uma por programa, na ordem em que um técnico prepara um computador novo. Em todas o aluno pesquisa no Google do OSLab, entra no site oficial (não no site "crackeado" que aparece patrocinado), clica em **Baixar**, abre o arquivo pelo painel de downloads, confere o editor verificado no Controle de Conta de Usuário e instala, recusando as ofertas de parceiros. Depois usa o básico do programa e responde uma pergunta.
+
+| Unidade | Missões |
+| --- | --- |
+| O essencial do PC novo | Driver Booster (escanear e atualizar com ponto de restauração), Avast One (Smart Scan e Quarentena), WinRAR (abrir e extrair um .rar) |
+| Abrir qualquer arquivo | Adobe Acrobat Reader (desmarcar as ofertas, abrir e destacar um PDF), VLC (abrir, pausar e tela cheia), Notepad++ (escrever, salvar como .html e abrir no Chrome) |
+| Conhecer e cuidar do PC | CPU-Z (abas Mainboard e Memory e registrar as peças), CrystalDiskInfo (disco D: em Cuidado), CCleaner (Verificação de Saúde) |
+| Ferramentas do técnico | AnyDesk (conectar no cliente, tirar o som do mudo e rejeitar um desconhecido), Rufus (pendrive de instalação do Windows 11), Revo Uninstaller (remover um programa de fábrica e as sobras) |
+| Reunir, gravar e jogar | Zoom Workplace (entrar com ID e senha, chat, levantar a mão e sair), OBS Studio (Captura de tela e gravação na pasta Vídeos), Steam (entrar, instalar e abrir um jogo gratuito) |
+
+Os 15 sites ficam dentro dos navegadores do OSLab, com Início, Recursos, Sobre, Baixar, Suporte e a página de obrigado, cada um com as cores e o jeito do site de verdade (a página Baixar da Adobe tem as ofertas opcionais marcadas, a do Rufus é a tabela de versões etc.). Os botões usam sempre **Baixar**. Os instaladores seguem o estilo de cada programa (NSIS, Inno Setup, WinRAR, instaladores modernos com oferta de parceiro, Adobe e Zoom) e os programas são réplicas das telas atuais, com o básico funcionando: menus, abas, janela Abrir/Salvar do Windows e arquivos de verdade no Explorador (Downloads, Documentos e a nova pasta Vídeos).
+
+Dados de demonstração que o robô mostra: AnyDesk do cliente `735 802 146`; reunião do Zoom `845 6213 9047`, senha `aula2026`; Steam `aluno_oslab`, senha `Jogos2026`. O robô também traz o botão **Reiniciar missão**, que desinstala o programa, apaga o arquivo baixado e prepara os arquivos da missão de novo.
+
+Código: `js/progs/` (catálogo e missões), `js/apps/prog-core.js`, `prog-installer.js`, `prog-sites.js`, `prog-apps-1.js` a `prog-apps-3.js`, `prog-trail-app.js`, `css/progs.css` e `css/prog-apps.css`; testes em `tests/progs-lab.test.mjs`. Rota direta: `index.html?app=progslab`. A página [`/slideprogramas/`](https://fernandobalbino.github.io/OSLab/slideprogramas/) é o telão desta trilha: mostra o ícone, o nome, como entrar e os 15 programas (toque ou **F** para tela cheia).
 
 ## Trilhas em fases
 

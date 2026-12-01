@@ -12,6 +12,8 @@
     word: Object.freeze({ id: "word", name: "Word", icon: "assets/programs/word.svg", version: "2026.1", publisher: "OSLAB Educação", size: "146 MB" }),
     excel: Object.freeze({ id: "excel", name: "Excel", icon: "assets/programs/excel.svg", version: "2026.1", publisher: "OSLAB Educação", size: "138 MB" }),
     slides: Object.freeze({ id: "slides", name: "Apresentações Slides", icon: "assets/programs/slides.svg", version: "2026.1", publisher: "OSLAB Educação", size: "121 MB" }),
+    // os 15 programas da trilha "Programas do PC Novo" (js/progs/progs-catalog.js)
+    ...(OSLab.progsCatalog?.programs || {}),
   });
 
   const installers = Object.freeze({
@@ -42,6 +44,8 @@
       ["aud-vn15-w11", "Vertex_Note15_Audio_Sonora_6.0.9580.1_W11x64.exe", 309],
       ["aud-vb14-w11", "Vertex_Book14_Audio_Sonora_6.0.9101.1_W11x64.exe", 298],
     ].map(([id, fileName, totalMb]) => [id, Object.freeze({ id, productName: "Driver Vertex", fileName, totalMb, programIds: [], icon: "assets/drivers/driver-file.svg", durationMs: 12000, driver: true, audio: true })])),
+    // instaladores dos sites oficiais da trilha "Programas do PC Novo"
+    ...(OSLab.progsCatalog?.installers || {}),
   });
   const durationOf = (installerId) => installers[installerId]?.durationMs || DOWNLOAD_DURATION_MS;
 
@@ -226,13 +230,13 @@
       state.installedPrograms[programId] = {
         ...previous,
         installed: true,
-        desktopShortcut: programId === "appjavafx" ? Boolean(options.desktopShortcut) : false,
-        startMenuShortcut: true,
+        desktopShortcut: programId === "appjavafx" || installer.prog ? Boolean(options.desktopShortcut) : false,
+        startMenuShortcut: options.startMenu !== false,
         installDate,
         scope,
         ownerUserId: scope === "user" ? userId : null,
         installations,
-        shortcutsByUser: { ...(previous.shortcutsByUser || {}), [userId]: { desktop: programId === "appjavafx" ? Boolean(options.desktopShortcut) : false, start: true } },
+        shortcutsByUser: { ...(previous.shortcutsByUser || {}), [userId]: { desktop: programId === "appjavafx" || installer.prog ? Boolean(options.desktopShortcut) : false, start: options.startMenu !== false } },
       };
     });
     notify("installed", { installerId, programIds: [...installer.programIds], desktopShortcut: Boolean(options.desktopShortcut), scope, ownerId: scope === "user" ? userId : null });

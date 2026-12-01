@@ -58,6 +58,11 @@ test("trilha da Microsoft Store tem 12 missões, downloads, reinício de missão
   assert.equal(focused.status, 0, focused.stderr || focused.stdout);
 });
 
+test("trilha Programas do PC Novo tem 15 missões, ofertas, reinício de missão e botões Baixar", () => {
+  const focused = spawnSync(process.execPath, ["--test", path.join(root, "tests/progs-lab.test.mjs")], { encoding: "utf8" });
+  assert.equal(focused.status, 0, focused.stderr || focused.stdout);
+});
+
 test("trilha WhatsApp libera 20 contatos, confere as tarefas e ensina com os golpes", () => {
   const focused = spawnSync(process.execPath, ["--test", path.join(root, "tests/zap-trail.test.mjs")], { encoding: "utf8" });
   assert.equal(focused.status, 0, focused.stderr || focused.stdout);

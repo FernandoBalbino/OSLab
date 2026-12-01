@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OSLab — Trilha: Programas do PC Novo</title>
+<meta name="description" content="Tela para a TV: como entrar na trilha Programas do PC Novo do OSLab." />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../assets/progs/trail-icon.svg" />
+<style>
+  @font-face { font-family: "Nunito Sans"; src: url("../assets/fonts/NunitoSans-Variable.ttf") format("truetype"); font-weight: 200 1000; font-display: swap; }
+  :root {
+    --ink: #ffffff; --muted: #b9c7e6; --accent: #4cc2ff; --accent-strong: #7fd6ff; --green: #22c55e;
+    --panel: rgba(255, 255, 255, .07); --line: rgba(255, 255, 255, .14);
+    --font: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    overflow: hidden; color: var(--ink); font-family: var(--font);
+    background:
+      radial-gradient(60% 70% at 88% 110%, rgba(34, 197, 94, .35), transparent 70%),
+      radial-gradient(55% 60% at 8% -10%, rgba(43, 120, 255, .55), transparent 70%),
+      #071026;
+    display: grid; grid-template-rows: auto auto 1fr auto; gap: 2.4vh;
+    padding: 3.6vh 5vw 4vh;
+    cursor: default; user-select: none;
+  }
+  header { display: flex; align-items: center; gap: 1.2vw; }
+  header img { width: 4.4vh; height: 4.4vh; }
+  header strong { font-size: 3.4vh; font-weight: 800; letter-spacing: .02em; }
+  header .tip { margin-left: auto; font-size: 1.9vh; color: var(--muted); opacity: .8; transition: opacity .6s; }
+  body.is-fullscreen header .tip { opacity: 0; }
+
+  .hero { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 3.4vw; padding: 2.6vh 3vw; border: 1px solid var(--line); border-radius: 3.6vh; background: var(--panel); animation: rise .7s both; }
+  .hero img { width: 25vh; height: 25vh; filter: drop-shadow(0 1.6vh 2.4vh rgba(0, 0, 0, .45)); animation: float 5s ease-in-out infinite; }
+  .hero .kicker { display: inline-block; margin: 0 0 1.4vh; padding: .6vh 1.2vw; border-radius: 99px; background: var(--green); color: #052e16; font-size: 2vh; font-weight: 900; letter-spacing: .12em; }
+  .hero h1 { margin: 0; font-size: min(5.6vw, 9.4vh); font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+  .hero h1 small { display: block; margin-bottom: .8vh; color: var(--muted); font-size: .42em; font-weight: 800; letter-spacing: .02em; }
+  .hero p { margin: 1.8vh 0 0; max-width: 60vw; color: var(--muted); font-size: min(1.9vw, 3.1vh); line-height: 1.35; }
+  .hero p b { color: var(--ink); }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6vw; margin: 0; padding: 0; list-style: none; }
+  .steps li { display: flex; align-items: center; gap: 1.2vw; padding: 1.8vh 1.6vw; border: 1px solid var(--line); border-radius: 2.4vh; background: rgba(255, 255, 255, .05); font-size: min(1.75vw, 2.9vh); line-height: 1.25; animation: rise .7s both; }
+  .steps li:nth-child(2) { animation-delay: .1s; } .steps li:nth-child(3) { animation-delay: .2s; }
+  .steps b { color: var(--accent-strong); }
+  .num { display: inline-grid; flex: none; place-items: center; width: 5.4vh; height: 5.4vh; border-radius: 50%; background: var(--accent); color: #04122e; font-size: 2.8vh; font-weight: 900; }
+  .url { display: inline-block; padding: .3vh .8vw; border-radius: 1vh; background: rgba(255, 255, 255, .95); color: #0a1f44; font-weight: 900; white-space: nowrap; }
+  .url span { color: #0a5bd3; }
+
+  .programs h2 { margin: 0 0 1.6vh; text-align: center; font-size: min(2.3vw, 3.7vh); font-weight: 800; }
+  .programs h2 em { font-style: normal; color: var(--accent-strong); }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2vh 1.2vw; margin: 0; padding: 0; list-style: none; }
+  .grid li { display: flex; align-items: center; gap: .9vw; padding: 1vh 1vw; border: 1px solid var(--line); border-radius: 1.8vh; background: rgba(255, 255, 255, .04); animation: rise .6s both; }
+  .grid img { flex: none; width: 5.6vh; height: 5.6vh; object-fit: contain; filter: drop-shadow(0 .5vh .8vh rgba(0, 0, 0, .35)); }
+  .grid .n { flex: none; color: var(--muted); font-size: 1.8vh; font-weight: 900; }
+  .grid strong { display: block; font-size: min(1.5vw, 2.5vh); line-height: 1.1; }
+  .grid small { display: block; margin-top: .3vh; color: var(--muted); font-size: min(1.1vw, 1.8vh); }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(2vh); } to { opacity: 1; transform: none; } }
+  @keyframes float { 50% { transform: translateY(-1.2vh); } }
+  @media (prefers-reduced-motion: reduce) { .hero, .hero img, .steps li, .grid li { animation: none; } }
+  @media (max-aspect-ratio: 4/3) { .grid { grid-template-columns: repeat(3, 1fr); } .steps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <header>
+    <img src="../assets/icons/pwa-192.png" alt="" />
+    <strong>OSLab</strong>
+    <span class="tip">Toque na tela ou aperte F para tela cheia</span>
+  </header>
+
+  <section class="hero" aria-label="Trilha de hoje">
+    <img src="../assets/progs/trail-icon.svg" alt="Ícone da trilha Programas do PC Novo" />
+    <div>
+      <span class="kicker">TRILHA NOVA</span>
+      <h1><small>Trilha:</small>Programas do PC Novo</h1>
+      <p>Baixe pelo navegador, <b>só no site oficial</b>, os 15 programas que todo técnico instala num computador novo, e aprenda a usar cada um.</p>
+    </div>
+  </section>
+
+  <ol class="steps" aria-label="Como entrar">
+    <li><span class="num">1</span><span>No Chromebook, abra o Chrome e digite <span class="url">fernandobalbino.github.io<span>/OSLab</span></span></span></li>
+    <li><span class="num">2</span><span>Na <b>Área de Trabalho</b>, dê dois cliques no ícone <b>Trilha: Programas do PC Novo</b></span></li>
+    <li><span class="num">3</span><span>Escolha a missão <b>01</b> e clique em <b>Iniciar missão</b>. O robô mostra cada passo.</span></li>
+  </ol>
+
+  <section class="programs" aria-label="Os 15 programas da trilha">
+    <h2>Os <em>15 programas</em> que você vai baixar, instalar e usar</h2>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+<script src="../js/core/os-events.js"></script>
+<script src="../js/core/app-registry.js"></script>
+<script src="../js/progs/progs-catalog.js"></script>
+<script>
+  // Lista os 15 programas na ordem das missões (o catálogo é o mesmo do OSLab).
+  const lista = document.getElementById("grid");
+  const programas = (window.OSLab && window.OSLab.progsCatalog && window.OSLab.progsCatalog.list) || [];
+  programas.forEach((p, i) => {
+    const item = document.createElement("li");
+    item.style.animationDelay = `${0.2 + i * 0.04}s`;
+    item.innerHTML = '<span class="n"></span><img alt="" /><div><strong></strong><small></small></div>';
+    item.querySelector(".n").textContent = String(i + 1).padStart(2, "0");
+    item.querySelector("img").src = "../" + p.icon;
+    item.querySelector("strong").textContent = p.name;
+    item.querySelector("small").textContent = p.category;
+    lista.append(item);
+  });
+
+  // Tela cheia com um toque (ou F) e tela sempre acesa enquanto a página estiver aberta.
+  function alternarTelaCheia() {
+    if (document.fullscreenElement) document.exitFullscreen?.();
+    else document.documentElement.requestFullscreen?.().catch(() => {});
+  }
+  document.addEventListener("click", alternarTelaCheia);
+  document.addEventListener("keydown", (event) => { if (event.key === "f" || event.key === "F") alternarTelaCheia(); });
+  document.addEventListener("fullscreenchange", () => document.body.classList.toggle("is-fullscreen", Boolean(document.fullscreenElement)));
+  let travaTela = null;
+  async function manterTelaAcesa() {
+    try { if ("wakeLock" in navigator && document.visibilityState === "visible") travaTela = await navigator.wakeLock.request("screen"); }
+    catch (erro) { travaTela = null; }
+  }
+  document.addEventListener("visibilitychange", manterTelaAcesa);
+  manterTelaAcesa();
+</script>
+</body>
+</html>

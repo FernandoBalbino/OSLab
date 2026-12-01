@@ -168,3 +168,14 @@ Também são desenhos próprios do OSLab: `assets/whatsapp/media/tigrinho-print.
 ## Servidor do grupo da turma
 
 - `server/zap-group/` usa a biblioteca [ws](https://github.com/websockets/ws) (licença MIT) para o WebSocket.
+
+## Trilha Programas do PC Novo
+
+- `assets/progs/icons/*.png`: ícones dos 15 programas. Driver Booster, Avast, WinRAR, CPU-Z, CrystalDiskInfo, CCleaner, AnyDesk, Rufus, Revo Uninstaller, Steam, Notepad++ e VLC vêm dos pacotes públicos do Chocolatey e dos repositórios dos projetos; Adobe Acrobat Reader, Zoom e OBS Studio vêm da biblioteca de logotipos SVGL (`pheralb/svgl`, MIT). Nomes, logotipos e telas são marcas de seus donos (IObit, Gen Digital/Avast/Piriform, win.rar GmbH, Adobe, VideoLAN, Don Ho, CPUID, Crystal Dew World, AnyDesk Software, Pete Batard/Akeo, VS Revo Group, Zoom Communications, OBS Project e Valve). Aparecem só para simular os programas em uma atividade educacional sem fins lucrativos; o OSLab não é afiliado a nenhum deles e nenhum programa real é baixado ou executado.
+- `assets/progs/obs/*.svg`: ícones do tema Yami do OBS Studio (`obsproject/obs-studio`, GPL-2.0).
+- `assets/progs/vlc/*.svg`: ícones dos botões do VLC media player (`videolan/vlc`, GPL-2.0).
+- `assets/progs/npp/*.png`: ícones da barra de ferramentas do Notepad++ (`notepad-plus-plus/notepad-plus-plus`, GPL-3.0), convertidos de .ico para .png.
+- `assets/progs/ui/*.svg`: Microsoft Fluent UI System Icons (MIT), listados acima.
+- `assets/progs/trail-icon.svg` e `assets/progs/files/*.svg`: desenhos originais do OSLab.
+- Vertex (placa-mãe, discos e programas pré-instalados), Busca Fácil, Suporte Banco Seguro, o site `baixe-programas-gratis.net`, os jogos do Steam e os participantes do Zoom são fictícios.
+

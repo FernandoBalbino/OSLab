@@ -34,6 +34,7 @@
     discord: { title: "Discord", icon: "assets/store/discord-icon.webp", address: "Discord", task: "discord", installedOnly: true },
     msstore: { title: "Microsoft Store", icon: "assets/icons/win11/store-48.png", address: "Microsoft Store", task: "msstore", pinned: true },
     storelab: { title: "Trilha: Microsoft Store", shortTitle: "Trilha da Loja", icon: "assets/store/trail-icon.svg", address: "Microsoft Store", task: "storelab", pinned: true },
+    progslab: { title: "Trilha: Programas do PC Novo", shortTitle: "Programas do PC Novo", icon: "assets/progs/trail-icon.svg", address: "Programas do PC Novo", task: "progslab", pinned: true },
     chatgpt: { title: "ChatGPT", icon: "assets/store/chatgpt-icon.webp", address: "ChatGPT", task: "chatgpt", installedOnly: true },
     spotify: { title: "Spotify", icon: "assets/store/spotify-icon.webp", address: "Spotify", task: "spotify", installedOnly: true },
     netflix: { title: "Netflix", icon: "assets/store/netflix-icon.webp", address: "Netflix", task: "netflix", installedOnly: true },
