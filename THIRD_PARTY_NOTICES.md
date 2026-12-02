@@ -179,3 +179,11 @@ Também são desenhos próprios do OSLab: `assets/whatsapp/media/tigrinho-print.
 - `assets/progs/trail-icon.svg` e `assets/progs/files/*.svg`: desenhos originais do OSLab.
 - Vertex (placa-mãe, discos e programas pré-instalados), Busca Fácil, Suporte Banco Seguro, o site `baixe-programas-gratis.net`, os jogos do Steam e os participantes do Zoom são fictícios.
 
+## Trilha Extensões do Chrome
+
+- `js/ext/ext-data.js`, `assets/ext/icons/*.webp`, `assets/ext/tiles/*.webp` e `assets/ext/shots/*.webp`: nome, editor, nota, usuários, categoria, versão, tamanho, idiomas e privacidade declarada, ícones, imagens promocionais e capturas de tela das páginas públicas da Chrome Web Store (dezembro de 2026), reduzidos para o OSLab. As descrições da "Visão geral" das extensões das missões foram reescritas em português. Os nomes, ícones e imagens são marcas de seus donos (Google, Dark Reader Ltd, Raymond Hill, lsdsoftware, Full Page LLC, LanguageTooler GmbH, Bitwarden Inc., Wappalyzer, Iosart Labs, Adobe e os demais editores listados na loja). Aparecem só para simular a loja em uma atividade educacional sem fins lucrativos; o OSLab não é afiliado a nenhum deles e nenhuma extensão real é instalada.
+- `assets/ext/cws-logo.svg`: logotipo da Chrome Web Store (Google).
+- `assets/ext/ui/*.svg`: Material Symbols (Google, Apache-2.0), pacote `@material-symbols/svg-400`.
+- `assets/ext/tech/*.svg`: Simple Icons (CC0-1.0), pacote `simple-icons`, com a cor oficial de cada marca (Laravel, PHP, MySQL, Tailwind CSS, Livewire, Alpine.js, NGINX, Google Analytics, Mercado Pago, jQuery, Bootstrap, Cloudflare, Let's Encrypt, Vite, Google Fonts, Font Awesome e WordPress).
+- `assets/ext/fake/*.svg`, `assets/ext/trail-icon.svg` e `assets/ext/captures/*.webp`: desenhos e capturas originais do OSLab.
+- PDF Conversor Grátis, Google Tradutor Pro, Busca Turbo, Baixador de Vídeos HD, Cupom Fácil Plus, TechExplained, Portal do Aluno, Notícias do Bairro, Aulas OSLab TV, Mercadinho do Bairro e as avaliações da loja são fictícios.

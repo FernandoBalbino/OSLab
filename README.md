@@ -161,6 +161,24 @@ Dados de demonstração que o robô mostra: AnyDesk do cliente `735 802 146`; re
 
 Código: `js/progs/` (catálogo e missões), `js/apps/prog-core.js`, `prog-installer.js`, `prog-sites.js`, `prog-apps-1.js` a `prog-apps-3.js`, `prog-trail-app.js`, `css/progs.css` e `css/prog-apps.css`; testes em `tests/progs-lab.test.mjs`. Rota direta: `index.html?app=progslab`. A página [`/slideprogramas/`](https://fernandobalbino.github.io/OSLab/slideprogramas/) é o telão desta trilha: mostra o ícone, o nome, como entrar e os 15 programas (toque ou **F** para tela cheia).
 
+## Extensões do Chrome
+
+A trilha **Extensões do Chrome** tem 15 missões no Chrome do OSLab, que agora tem a mecânica de extensões completa: botão de quebra-cabeça (menu Extensões com as seções Acesso total, Acesso solicitado e Nenhum acesso necessário), alfinete para fixar o ícone na barra, ⋮ de cada extensão (Pode ler e alterar os dados do site: Ao clicar na extensão, Em *site* ou Em todos os sites; Fixar; Remover do Chrome; Gerenciar extensão), caixa **Adicionar "…"? / Ela pode:**, balão depois da instalação, pop-up de cada extensão e os efeitos nas páginas. O menu ⋮ do Chrome ganhou **Extensões › Gerenciar extensões / Visitar a Chrome Web Store** e **Configurações**.
+
+A **Chrome Web Store** (`chromewebstore.google.com`) é uma réplica da loja atual: Discover com o carrossel, Principais categorias, Recomendado, Mais pesquisadas e banners; aba Extensões com todas as categorias da barra lateral; Temas; pesquisa com os filtros (Extensões em destaque, Editores verificados, Classificações); página do item com Usar no Chrome/Remover do Chrome, editor verificado, Em destaque, nota, usuários, capturas de tela, Visão geral, avaliações, Detalhes, Privacidade, Itens relacionados e **Sinalizar problema**. Tem 50 extensões reais (nome, editor, nota, número de notas, usuários, categoria, versão, tamanho, idiomas e privacidade declarada, com os ícones e as imagens da loja). Só as 10 das missões instalam; as outras aparecem normalmente e, se o aluno clicar em Usar no Chrome, o OSLab mostra um aviso. Há também cópias falsas (PDF Conversor Grátis, Google Tradutor Pro) e extensões maliciosas que já foram tiradas da loja (Busca Turbo, Baixador de Vídeos HD, Cupom Fácil Plus).
+
+| Unidade | Missões |
+| --- | --- |
+| Primeiros passos | Google Tradutor (instalar, fixar e traduzir um site em inglês), Dark Reader (brilho e desativar só num site), uBlock Origin Lite (anúncios e pop-up falso somem; Sem filtragem só no site de videoaulas) |
+| Extensões para estudar | Read Aloud (ouvir o texto e mudar a velocidade), GoFullPage (capturar a página inteira e baixar o PNG em Downloads), LanguageTool (corrigir a mensagem para o professor) |
+| Extensões do técnico | Bitwarden (senha mestra forte, salvar e preencher o login), Wappalyzer (tecnologias de um site Laravel/PHP/MySQL/Tailwind), ColorZilla (conta-gotas na cor do logo) |
+| Permissões e acesso ao site | PDF seguro (comparar a falsa com o Adobe Acrobat e converter o boletim em PDF), Acesso ao site (Ao clicar / Em um site / Detalhes e permissões), Faxina (remover, desligar e Modo do desenvolvedor) |
+| Extensões do mal | Pesquisa sequestrada (Busca Turbo controlando a pesquisa nas Configurações), Verificação de segurança (revisar e remover extensões com malware), A cópia falsa (avaliações e Sinalizar problema) |
+
+Páginas internas: `chrome://extensions` (cartões, Detalhes, Acesso ao site, Permitir no modo anônimo, Fixar, Modo do desenvolvedor, Atalhos do teclado e o quadro **Revise N extensões**), `chrome://settings` (Mecanismo de pesquisa com o aviso "está controlando esta configuração", Na inicialização e **Verificação de segurança**) e as páginas das extensões (captura do GoFullPage, PDF do Acrobat e a Nova guia do Momentum). Sites de prática: `techexplained.org`, `portal.aluno.oslab` (Biblioteca, Horário, Boletim, Fale com o professor e Entrar: matrícula `20260142`, senha `Lab@Redes2026`), `noticiasdobairro.com.br`, `aulas.oslab.tv`, `mercadinhodobairro.com.br` e `buscaturbo.net`.
+
+Código: `js/ext/` (dados da loja, catálogo, estado e missões), `js/apps/ext-store.js`, `ext-sites.js`, `ext-browser.js`, `ext-trail-app.js` e `css/ext.css`; testes em `tests/ext-lab.test.mjs`. Rota direta: `index.html?app=extlab`.
+
 ## Trilhas em fases
 
 Todas as trilhas mostram as missões como fases (número, ícone e nome), agrupadas por unidade e visíveis de uma vez em 1366 × 768, sem rolar. O painel da direita mostra só o objetivo e o botão; o passo a passo fica no robô durante a missão.

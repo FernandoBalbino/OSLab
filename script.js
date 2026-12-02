@@ -1514,6 +1514,7 @@
     if (record.appId === "storelab") OSLab.storeTrailApp.render(record);
     if (OSLab.progApps?.ids.has(record.appId)) OSLab.progApps.render(record);
     if (record.appId === "progslab") OSLab.progTrailApp.render(record);
+    if (record.appId === "extlab") OSLab.extTrailApp.render(record);
     if (record.appId === "browsertrail") OSLab.browserTrailsApp.renderTrail(record);
     if (record.appId === "browsermuseum") OSLab.browserTrailsApp.renderMuseum(record);
     if (record.appId === "whatsapp") OSLab.zapApp.render(record);
@@ -1592,7 +1593,7 @@
     record.address.textContent = definition.address;
     record.toolbar.classList.toggle("browser-toolbar", ["google", "edge", "firefox", "brave", "opera"].includes(appId));
     element.classList.toggle("settings-window", appId === "settings");
-    record.toolbar.classList.toggle("is-hidden", ["settings", "taskmanager", "missions", "exercises", "vpn", "vpnlab", "installlab", "browsertrail", "digitallife", "userspermissions", "wifilab", "driverslab", "printer", "devicemanager", "sysinfo", "driverinstaller", "audiolab", "aulaonline", "audioinstaller", "tasklab", "discord", "msstore", "storelab", "progslab", "chatgpt", "spotify", "netflix", "ibispaint", "calculator", "todo", "clock", "stickynotes", "browsermuseum", "controlpanel", "installer", "appjavafx", "word", "excel", "slides", "texteditor", "whatsapp"].includes(appId));
+    record.toolbar.classList.toggle("is-hidden", ["settings", "taskmanager", "missions", "exercises", "vpn", "vpnlab", "installlab", "browsertrail", "digitallife", "userspermissions", "wifilab", "driverslab", "printer", "devicemanager", "sysinfo", "driverinstaller", "audiolab", "aulaonline", "audioinstaller", "tasklab", "discord", "msstore", "storelab", "progslab", "extlab", "chatgpt", "spotify", "netflix", "ibispaint", "calculator", "todo", "clock", "stickynotes", "browsermuseum", "controlpanel", "installer", "appjavafx", "word", "excel", "slides", "texteditor", "whatsapp"].includes(appId));
     record.settingsSearch.classList.toggle("is-hidden", appId !== "settings" && appId !== "taskmanager");
     element.classList.toggle("taskmanager-window", appId === "taskmanager");
     element.classList.toggle("missions-window", appId === "missions");
@@ -1604,7 +1605,7 @@
     element.classList.toggle("userspermissions-window", appId === "userspermissions");
     element.classList.toggle("wifilab-window", appId === "wifilab");
     element.classList.toggle("drivers-window", Boolean(OSLab.driversApps?.ids.has(appId) || OSLab.audioApps?.ids.has(appId)));
-    element.classList.toggle("driverslab-window", appId === "driverslab" || appId === "audiolab" || appId === "tasklab" || appId === "storelab" || appId === "progslab");
+    element.classList.toggle("driverslab-window", appId === "driverslab" || appId === "audiolab" || appId === "tasklab" || appId === "storelab" || appId === "progslab" || appId === "extlab");
     element.classList.toggle("discord-window", appId === "discord");
     element.classList.toggle("store-app-window", Boolean(OSLab.storeApps?.ids.has(appId)) && appId !== "msstore");
     element.classList.toggle("store-app-" + appId, Boolean(OSLab.storeApps?.ids.has(appId)));
@@ -1628,7 +1629,7 @@
     positionWindow(record);
     wireWindow(record);
     renderApp(record);
-    if (["settings", "taskmanager", "missions", "exercises", "vpnlab", "installlab", "browsertrail", "digitallife", "userspermissions", "wifilab", "driverslab", "audiolab", "tasklab", "storelab", "progslab", "msstore", "browsermuseum", "whatsapp"].includes(appId)) {
+    if (["settings", "taskmanager", "missions", "exercises", "vpnlab", "installlab", "browsertrail", "digitallife", "userspermissions", "wifilab", "driverslab", "audiolab", "tasklab", "storelab", "progslab", "extlab", "msstore", "browsermuseum", "whatsapp"].includes(appId)) {
       element.classList.add("is-maximized");
       record.maximizeIcon.src = "assets/icons/ui/restore.png";
       record.maximizeIcon.closest("button").setAttribute("aria-label", "Restaurar");

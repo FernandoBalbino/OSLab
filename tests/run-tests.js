@@ -63,6 +63,11 @@ test("trilha Programas do PC Novo tem 15 missões, ofertas, reinício de missão
   assert.equal(focused.status, 0, focused.stderr || focused.stdout);
 });
 
+test("trilha Extensões do Chrome tem 15 missões, loja com extensões reais, permissões e extensões do mal", () => {
+  const focused = spawnSync(process.execPath, ["--test", path.join(root, "tests/ext-lab.test.mjs")], { encoding: "utf8" });
+  assert.equal(focused.status, 0, focused.stderr || focused.stdout);
+});
+
 test("trilha WhatsApp libera 20 contatos, confere as tarefas e ensina com os golpes", () => {
   const focused = spawnSync(process.execPath, ["--test", path.join(root, "tests/zap-trail.test.mjs")], { encoding: "utf8" });
   assert.equal(focused.status, 0, focused.stderr || focused.stdout);
