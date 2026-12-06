@@ -75,6 +75,9 @@ O OSLab não é afiliado à Microsoft. A interface é uma simulação educaciona
 - `assets/win10/wallpapers/img0.jpg` (papel de parede “Hero” padrão) e `lockscreen.jpg` (tela de bloqueio): imagens do Windows 10 baixadas da Windows Wallpaper Wiki (`static.wikitide.net/windowswallpaperwiki`). `lockscreen-blur.jpg` é a mesma imagem desfocada para a tela de entrada.
 - `assets/win10/fonts/selawk*.woff2`: fonte Selawik da Microsoft (SIL Open Font License 1.1, texto em `assets/win10/fonts/OFL-Selawik.txt`), substituta métrica da Segoe UI para Chromebooks.
 - `assets/win10/logo-boot.svg`, `start.svg`, `bootmgr-win10.svg`, `bootmgr-win11.svg`, `icons/quick-access.svg` e o ícone da Microsoft Store: redesenhados para o OSLab a partir do logotipo do Windows e dos ícones originais.
+- `assets/controlpanel/cat/*.png`: ícones das 8 categorias do Painel de Controle, recortados de uma captura pública do Painel de Controle do Windows 10 publicada pelo How-To Geek (`howtogeek.com/279359/how-to-change-the-default-control-panel-view-in-windows/`).
+- `assets/controlpanel/items/*.png`, `painel-*.png` e `shield-16.png`: ícones dos itens do Painel de Controle e o escudo do Controle de Conta de Usuário, do pacote B00merang-Artwork/Windows-10 (GPL-3.0) e dos recursos `imageres.dll`/`shell32.dll` do Windows.
+- `assets/w10lab/prints/*.jpg`: capturas do próprio simulador OSLab, feitas para a trilha Windows 10 na prática. `assets/w10lab/trail-icon.svg`: desenhado para o OSLab.
 - Os ícones, glifos, imagens e o logotipo do Windows são propriedade da Microsoft e aparecem aqui só para simular fielmente o Windows 10 em uma atividade educacional sem fins lucrativos.
 
 ## Microsoft Store do OSLab

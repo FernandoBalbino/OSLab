@@ -92,79 +92,9 @@
     });
   }
 
-  const controlCategories = [
-    ["Sistema e Segurança", "Veja o status do computador e resolva problemas.", "shield_checkmark"],
-    ["Rede e Internet", "Confira o status da rede e as opções de compartilhamento.", "wifi_1"],
-    ["Hardware e Sons", "Adicione dispositivos e ajuste opções de som.", "speaker_2"],
-    ["Programas", "Desinstale programas ou altere recursos instalados.", "apps", "programs"],
-    ["Contas de Usuário", "Altere tipos de conta e credenciais.", "lock_closed"],
-    ["Aparência e Personalização", "Altere o tema e a exibição do Windows.", "paint_brush"],
-    ["Relógio e Região", "Ajuste data, hora e formatos regionais.", "timer"],
-    ["Facilidade de Acesso", "Otimize a exibição e a interação.", "window"],
-  ];
-
-  function featuresRows(record) {
-    const defaults = [
-      { id: "oslab-browser", name: "Navegador OSLAB", publisher: "OSLAB Educação", installDate: "21/07/2026", size: "64 MB", version: "11.4" },
-      { id: "windows-tools", name: "Ferramentas do Windows", publisher: "Sistema OSLAB", installDate: "21/07/2026", size: "118 MB", version: "1.0" },
-    ];
-    const rows = [...OSLab.software.getInstalledPrograms(), ...defaults];
-    return rows.map((program) => `<tr class="${record.controlSelected === program.id ? "is-selected" : ""}" data-program-row="${safe(program.id)}" tabindex="0"><td><span class="program-name">${program.icon ? `<img src="${program.icon}" alt="" />` : `<i>OS</i>`}<strong>${safe(program.name)}</strong></span></td><td>${safe(program.publisher)}</td><td>${safe(program.installDate || "21/07/2026")}</td><td>${safe(program.size)}</td><td>${safe(program.version)}</td></tr>`).join("");
-  }
-
-  function controlMarkup(record) {
-    const view = record.controlView || "home";
-    if (view === "programs") return `<section class="control-panel"><header><span>Painel de Controle</span><label>Exibir por: <select><option>Categoria</option></select></label></header><nav><button data-control-view="home">Painel de Controle</button><span>›</span><strong>Programas</strong></nav><main><h1>Programas</h1><div class="control-programs-card"><img src="${OSLab.learningPath.icon("apps")}" alt="" /><div><h2>Programas e Recursos</h2><button type="button" data-control-view="features">Desinstalar um programa</button><button type="button">Ativar ou desativar recursos do Windows</button><button type="button">Exibir atualizações instaladas</button></div></div><div class="control-programs-card"><img src="assets/icons/context/restore-item.png" alt="" /><div><h2>Programas Padrão</h2><button type="button">Definir programas padrão</button></div></div></main></section>`;
-    if (view === "features") {
-      const selected = OSLab.software.getProgram(record.controlSelected);
-      const canRemove = Boolean(selected?.installed);
-      return `<section class="programs-features"><header><span>Painel de Controle</span><label>Pesquisar Programas e Recursos <input type="search" placeholder="Pesquisar" /></label></header><nav><button data-control-view="home">Painel de Controle</button><span>›</span><button data-control-view="programs">Programas</button><span>›</span><strong>Programas e Recursos</strong></nav><main><h1>Desinstalar ou alterar um programa</h1><p>Para desinstalar um programa, selecione-o na lista e clique em Desinstalar.</p><div class="programs-command${highlighted("uninstall-button")}"><button type="button" data-program-uninstall ${canRemove && !record.uninstalling ? "" : "disabled"}>${record.uninstalling ? "Desinstalando..." : "Desinstalar"}</button><span>${OSLab.software.getInstalledPrograms().length + 2} programas instalados</span></div><div class="programs-table-wrap"><table><thead><tr><th>Nome</th><th>Editor</th><th>Instalado em</th><th>Tamanho</th><th>Versão</th></tr></thead><tbody>${featuresRows(record)}</tbody></table></div>${record.uninstalling ? `<div class="uninstall-progress"><span>Removendo ${safe(OSLab.software.programs[record.uninstalling]?.name || "programa")}...</span><i></i></div>` : ""}</main></section>`;
-    }
-    return `<section class="control-panel"><header><span>Painel de Controle</span><label>Exibir por: <select><option>Categoria</option></select></label></header><nav><strong>Painel de Controle</strong></nav><main><h1>Ajuste as configurações do computador</h1><div class="control-categories">${controlCategories.map(([title, description, icon, target]) => `<article class="${target === "programs" ? highlighted("uninstall-button") : ""}"><img src="${OSLab.learningPath.icon(icon)}" alt="" /><div><button type="button" ${target ? `data-control-view="${target}"` : ""}>${safe(title)}</button><p>${safe(description)}</p>${target ? `<button type="button" data-control-view="features">Desinstalar um programa</button>` : ""}</div></article>`).join("")}</div></main></section>`;
-  }
-
   function renderControlPanel(record) {
     records.add(record);
-    record.controlView ||= "home";
-    record.address.textContent = record.controlView === "features" ? "Painel de Controle › Programas › Programas e Recursos" : record.controlView === "programs" ? "Painel de Controle › Programas" : "Painel de Controle";
-    record.content.innerHTML = controlMarkup(record);
-    if (record.softwareWired) return;
-    record.softwareWired = true;
-    record.content.addEventListener("click", async (event) => {
-      const view = event.target.closest("[data-control-view]")?.dataset.controlView;
-      const row = event.target.closest("[data-program-row]");
-      if (view) {
-        record.controlView = view;
-        record.controlSelected = null;
-        renderControlPanel(record);
-        if (view === "features") OSLab.events.emit("control-panel:programs-opened", {}, "controlPanel");
-        return;
-      }
-      if (row) {
-        record.controlSelected = row.dataset.programRow;
-        renderControlPanel(record);
-        OSLab.events.emit("control-panel:program-selected", { programId: record.controlSelected }, "controlPanel");
-        return;
-      }
-      if (event.target.closest("[data-program-uninstall]") && record.controlSelected) {
-        const program = OSLab.software.getProgram(record.controlSelected);
-        if (!program?.installed || !await OSLab.ui.confirm({ title: `Desinstalar ${program.name}?`, message: "O programa e todos os seus atalhos serão removidos do computador simulado.", confirmLabel: "Desinstalar" })) return;
-        record.uninstalling = program.id;
-        renderControlPanel(record);
-        global.setTimeout(() => {
-          if (!record.element?.isConnected) return;
-          OSLab.software.uninstall(program.id);
-          record.uninstalling = null;
-          record.controlSelected = null;
-          renderControlPanel(record);
-          OSLab.ui.notify("Programa desinstalado", `${program.name} foi removido do computador simulado.`, "success");
-        }, 2400);
-      }
-    });
-    record.content.addEventListener("keydown", (event) => {
-      const row = event.target.closest("[data-program-row]");
-      if (row && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); row.click(); }
-    });
+    OSLab.controlPanel.render(record);
   }
 
   function appJavaFxMarkup() {

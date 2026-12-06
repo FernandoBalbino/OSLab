@@ -68,6 +68,11 @@ test("trilha Extensões do Chrome tem 15 missões, loja com extensões reais, pe
   assert.equal(focused.status, 0, focused.stderr || focused.stdout);
 });
 
+test("trilha Windows 10 na prática tem 15 missões, prints do simulador e reinício de missão", () => {
+  const focused = spawnSync(process.execPath, ["--test", path.join(root, "tests/w10-lab.test.mjs")], { encoding: "utf8" });
+  assert.equal(focused.status, 0, focused.stderr || focused.stdout);
+});
+
 test("trilha WhatsApp libera 20 contatos, confere as tarefas e ensina com os golpes", () => {
   const focused = spawnSync(process.execPath, ["--test", path.join(root, "tests/zap-trail.test.mjs")], { encoding: "utf8" });
   assert.equal(focused.status, 0, focused.stderr || focused.stdout);

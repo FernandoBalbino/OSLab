@@ -137,40 +137,6 @@
 
 /* Painel de Controle clássico */
 .app-window[data-app="controlpanel"] .window-toolbar { display: none; }
-.control-panel, .programs-features { min-height: 100%; color: #1c2b3a; background: #fff; font-family: "Segoe UI", Arial, sans-serif; }
-.control-panel > header, .programs-features > header { display: flex; min-height: 48px; padding: 8px 22px; align-items: center; justify-content: space-between; border-bottom: 1px solid #dbe3eb; background: #f7f9fb; }
-.control-panel > header > span, .programs-features > header > span { color: #174f7d; font-size: 18px; }
-.control-panel > header label, .programs-features > header label { color: #526171; font-size: 12px; }
-.control-panel select, .programs-features input { height: 30px; margin-left: 7px; border: 1px solid #aeb9c4; background: #fff; }
-.control-panel > nav, .programs-features > nav { display: flex; min-height: 40px; padding: 8px 24px; align-items: center; gap: 7px; color: #496579; border-bottom: 1px solid #e6ebef; font-size: 12px; }
-.control-panel > nav button, .programs-features > nav button { height: auto; padding: 0; color: #1a65a0; border: 0; background: transparent; }
-.control-panel > main, .programs-features > main { padding: 24px 30px 38px; }
-.control-panel h1, .programs-features h1 { margin: 0 0 18px; color: #174f7d; font-size: 23px; font-weight: 400; }
-.control-categories { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 26px; }
-.control-categories article { display: grid; min-height: 94px; padding: 12px; grid-template-columns: 48px 1fr; gap: 12px; border-radius: 5px; }
-.control-categories article:hover { background: #f2f7fb; }
-.control-categories img { width: 45px; height: 45px; }
-.control-categories article button { display: block; height: auto; padding: 0; text-align: left; color: #1670b7; border: 0; background: transparent; font-size: 16px; }
-.control-categories article button + p { margin: 4px 0; color: #4f5f6e; font-size: 12px; }
-.control-categories article p + button { font-size: 12px; }
-.control-programs-card { display: grid; max-width: 700px; margin-bottom: 20px; padding: 18px; grid-template-columns: 60px 1fr; gap: 18px; border-bottom: 1px solid #e1e7ec; }
-.control-programs-card > img { width: 52px; height: 52px; }
-.control-programs-card h2 { margin: 0 0 8px; color: #176eaf; font-size: 19px; font-weight: 400; }
-.control-programs-card button { display: block; height: auto; margin: 5px 0; padding: 0; text-align: left; color: #176eaf; border: 0; background: transparent; }
-.programs-features > main > p { margin-top: -10px; color: #596878; font-size: 12px; }
-.programs-command { display: flex; min-height: 43px; padding: 6px 8px; align-items: center; justify-content: space-between; border: 1px solid #d6dee6; background: linear-gradient(#fbfcfd, #edf2f6); }
-.programs-command button { min-height: 29px; padding: 0 12px; border: 1px solid #aab6c2; background: #fff; }
-.programs-command button:disabled { opacity: .55; }
-.programs-command span { color: #607080; font-size: 12px; }
-.programs-table-wrap { overflow: auto; border: 1px solid #d6dee6; border-top: 0; }
-.programs-features table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 12px; }
-.programs-features th { position: sticky; top: 0; height: 33px; padding: 0 10px; text-align: left; border-right: 1px solid #e2e7eb; border-bottom: 1px solid #d3dbe2; background: #f5f7f8; font-weight: 400; }
-.programs-features td { height: 45px; padding: 0 10px; border-bottom: 1px solid #edf0f2; }
-.programs-features tr:hover td { background: #f2f7fb; }
-.programs-features tr.is-selected td { background: #cde8fb; outline: 1px solid #7cb9e5; outline-offset: -1px; }
-.program-name { display: flex; align-items: center; gap: 9px; }
-.program-name img, .program-name i { width: 27px; height: 27px; }
-.program-name i { display: grid; place-items: center; color: #fff; font-style: normal; border-radius: 5px; background: #3e7db0; }
 .uninstall-progress { display: flex; margin-top: 14px; flex-direction: column; gap: 7px; color: #45596a; font-size: 12px; }
 .uninstall-progress i { position: relative; height: 6px; overflow: hidden; border-radius: 4px; background: #dfe6ec; }
 .uninstall-progress i::after { position: absolute; width: 35%; height: 100%; content: ""; background: #0f6cbd; animation: uninstall-slide 1s ease-in-out infinite; }
@@ -266,7 +232,6 @@
   .installer-wizard > aside { display: none; }
   .installer-copy { padding: 28px 22px; }
   .installer-components { grid-template-columns: 1fr; }
-  .control-categories { grid-template-columns: 1fr; }
   .java-cards { grid-template-columns: 1fr; }
 }
 

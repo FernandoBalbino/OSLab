@@ -138,7 +138,21 @@ A Nova guia segue o Chrome atual: logotipo oficial do Google, caixa de pesquisa 
 - **Ao entrar no site**, aparece o Gerenciador de Inicialização azul (“Escolher um sistema operacional”) com Windows 10 e Windows 11. Setas e Enter escolhem; sem toque, o padrão inicia sozinho no tempo marcado (30 s, que se troca em “Alterar padrões ou escolher outras opções”). A última escolha vira o padrão. Ao reiniciar pelo menu Energia, o OSLab volta direto para o mesmo Windows.
 - **Link direto** para a turma: `?os=win10` ou `?os=win11` no fim do endereço pula a escolha.
 - No Windows 10 mudam a tela de bloqueio (arraste para cima, clique ou tecle), a entrada (“A senha está incorreta”, “Bem-vindo”), a área de trabalho, a barra de tarefas (caixa “Digite aqui para pesquisar”, Cortana, Visão de Tarefas, POR/PTB2), o menu Iniciar com lista A–Z, pastas e blocos, a Pesquisa, o calendário, a Central de Ações, os painéis de rede, volume e bateria, os menus de contexto e a Visão de Tarefas (Win+Tab). Os aplicativos (Explorador, Configurações, Gerenciador de Tarefas…) são os mesmos do Windows 11 e seguem o tema atual; o Windows 10 não tem escolha de tema.
-- As trilhas ficam fora do Windows 10 por enquanto (não aparecem no Iniciar nem na área de trabalho).
+- As outras trilhas ficam fora do Windows 10 (não aparecem no Iniciar nem na área de trabalho). A única trilha do Windows 10 é a **Windows 10 na prática** (abaixo), que só aparece e só começa no Windows 10.
+- O **Painel de Controle** foi refeito igual ao original (vale para os dois Windows): barra de endereço com caminho clicável, pesquisa, “Exibir por” (Categoria, Ícones grandes, Ícones pequenos), as 8 categorias com títulos verdes e links azuis, páginas de categoria com painel à esquerda, Todos os Itens (36), Central de Rede e Compartilhamento e Programas e Recursos (tabela, Organizar e Desinstalar). As **Configurações** do Windows 10 têm a página inicial com os 13 blocos e a busca “Localizar uma configuração”, e Sistema com Vídeo (Luz noturna) e Sobre.
+- No Windows 10 também dá para ajustar janelas arrastando até a borda (Aero Snap), fixar e desafixar na barra de tarefas, trocar a pesquisa entre caixa, ícone e oculta, esconder os botões Cortana e Visão de Tarefas, fixar, redimensionar e desafixar blocos do Iniciar (Pequeno, Médio, Largo, Grande) e expandir a Central de Ações.
+
+## Windows 10 na prática
+
+A trilha **Windows 10 na prática** tem 15 missões com o robô guiando passo a passo e, em quase todos os passos, um **print do próprio simulador** com um anel vermelho mostrando onde clicar (toque no print para ampliar). Os nomes aparecem sempre inteiros, como na tela (Central de Ações, Visão de Tarefas, Painel de Controle…).
+
+- **Unidade 1 · Primeiros passos:** bloquear e entrar; Menu Iniciar com o índice de letras e a pasta Sistema do Windows; pesquisar pela caixa “Digite aqui para pesquisar”.
+- **Unidade 2 · Dia a dia e Configurações:** criar, renomear, excluir e restaurar a pasta Trabalhos; Wi-Fi (REDE_OSLAB, chave `oslab2026`) e volume pela área de notificação; Configurações › Sistema › Sobre (edição e RAM).
+- **Unidade 3 · Janelas e barra de tarefas:** Visão de Tarefas; ajustar janelas lado a lado e maximizar arrastando; fixar e desafixar na barra de tarefas.
+- **Unidade 4 · Windows 10 × Windows 11:** blocos do Iniciar; pesquisa e botão Cortana; Central de Ações e calendário; menu de contexto completo; Painel de Controle; desafio final.
+- Cada missão termina com uma pergunta de 3 opções sobre a diferença para o Windows 11. **Reiniciar missão** volta o Windows ao estado do começo da missão (janelas minimizadas, pasta Trabalhos apagada, barra de tarefas, blocos, Central de Ações e Modo avião de volta ao padrão), para quando o aluno faz fora de ordem ou apaga algo da missão.
+- Atalhos de teclado que mexeriam no Windows de verdade do Chromebook ou do PC (Windows + L, Windows + Tab) só aparecem como “No Windows de verdade: …”.
+- Os prints ficam em `assets/w10lab/prints/` e são gerados jogando a trilha inteira no simulador com o Playwright.
 
 ## Microsoft Store
 

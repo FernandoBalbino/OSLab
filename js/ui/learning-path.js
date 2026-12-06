@@ -16,7 +16,7 @@
     return icon(status === "completed" ? "checkmark_circle" : status === "locked" ? "lock_closed" : status === "active" ? "play" : "target_arrow");
   }
   // atributo de seleção de cada trilha (os aplicativos escutam cliques por ele)
-  const SELECT_ATTR = { mission: "data-mission-select", "vpn-mission": "data-vpn-mission-select", "install-mission": "data-install-mission-select", "browser-mission": "data-browser-mission-select", "digital-mission": "data-digital-mission-select", "users-mission": "data-users-mission-select", "wifi-mission": "data-wifi-mission-select", "drivers-mission": "data-drivers-mission-select", "audio-mission": "data-audio-mission-select", "task-mission": "data-task-mission-select", "store-mission": "data-store-mission-select", "progs-mission": "data-progs-mission-select", "ext-mission": "data-ext-mission-select" };
+  const SELECT_ATTR = { mission: "data-mission-select", "vpn-mission": "data-vpn-mission-select", "install-mission": "data-install-mission-select", "browser-mission": "data-browser-mission-select", "digital-mission": "data-digital-mission-select", "users-mission": "data-users-mission-select", "wifi-mission": "data-wifi-mission-select", "drivers-mission": "data-drivers-mission-select", "audio-mission": "data-audio-mission-select", "task-mission": "data-task-mission-select", "store-mission": "data-store-mission-select", "progs-mission": "data-progs-mission-select", "ext-mission": "data-ext-mission-select", "w10-mission": "data-w10-mission-select" };
   /** cada missão vira uma "fase": número grande, ícone, nome e situação; todas cabem na tela sem rolar */
   function nodeMarkup(item, index, selectedId, kind) {
     const isMission = kind !== "exercise";

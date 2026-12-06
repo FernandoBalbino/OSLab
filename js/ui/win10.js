@@ -39,7 +39,17 @@
     { title: "Produtividade", tiles: [["google", "medium"], ["explorer", "medium"], ["texteditor", "medium"], ["settings", "medium"], ["controlpanel", "medium"], ["computer", "medium"]] },
     { title: "Explorar", tiles: [["msstore", "wide"], ["taskmanager", "medium"]] },
   ];
-  const APP_ICONS = { computer: "this-pc", explorer: "file-explorer", recycle: "recycle-empty", taskmanager: "task-manager", msstore: "store", controlpanel: "control-panel", texteditor: "notepad" };
+  // blocos do Iniciar, barra de tarefas (fixados, pesquisa, Cortana, Visão de Tarefas): o aluno muda e fica salvo
+  const TILES_KEY = "oslab.w10.tiles.v1";
+  const BAR_KEY = "oslab.w10.taskbar.v1";
+  const TILE_SIZES = { small: "Pequeno", medium: "Médio", wide: "Largo", large: "Grande" };
+  const BAR_DEFAULT = { pinned: [], unpinned: [], search: "box", cortana: true, taskview: true };
+  const clone = (value) => JSON.parse(JSON.stringify(value));
+  const loadJson = (key, fallback) => { try { const value = JSON.parse(storage.get(key)); return value && typeof value === "object" ? value : clone(fallback); } catch (_) { return clone(fallback); } };
+  let tiles = loadJson(TILES_KEY, TILE_GROUPS);
+  let bar = { ...BAR_DEFAULT, ...loadJson(BAR_KEY, BAR_DEFAULT) };
+  const emit = (type, detail = {}) => OSLab.events?.emit?.(type, detail, "win10");
+  const APP_ICONS = { computer: "this-pc", explorer: "file-explorer", recycle: "recycle-empty", taskmanager: "task-manager", msstore: "store", controlpanel: "control-panel", texteditor: "notepad", terminal: "cmd" };
   const LIGHT_ICON = { settings: "assets/win10/icons/settings-light.svg" };
 
   /* =================== Gerenciador de Inicialização =================== */
@@ -156,6 +166,8 @@
     buildMenus();
     buildDesktop();
     bindGlobalKeys();
+    bindSnap();
+    applyBar();
     OSLab.events?.subscribe?.("volume:changed", updateTray);
     OSLab.network?.subscribe?.(() => { updateTray(); if (!refs.network.classList.contains("is-hidden")) renderNetwork(); syncActionTiles(); });
     OSLab.events?.subscribe?.("app:registered", () => { if (!$("#start-menu").classList.contains("is-hidden")) renderStartList(); });
@@ -170,6 +182,7 @@
     if (definitions.settings) definitions.settings.icon = "assets/win10/icons/settings.svg";
     if (definitions.computer) definitions.computer.title = "Este Computador";
     if (definitions.texteditor) definitions.texteditor.title = "Bloco de Notas";
+    if (definitions.terminal) definitions.terminal.title = "Prompt de Comando";
     OSLab.icons?.override?.({ taskmanager: ICON("task-manager"), explorer: ICON("file-explorer"), folder: ICON("folder"), txt: ICON("text"), zip: ICON("zip"), image: ICON("image-file"), file: ICON("file"), pdf: ICON("file"), docx: ICON("file") });
     OSLab.apps?.synchronizeStaticEntries?.(document);
     $$('.task-app[data-app="settings"] img').forEach((image) => { image.src = LIGHT_ICON.settings; });
@@ -241,6 +254,7 @@
   function dismissLock() {
     if (!lockShown) return;
     lockShown = false;
+    emit("w10:lock-dismissed");
     refs.lock.style.transform = "";
     refs.lock.classList.add("is-lifting");
     document.title = "Entrar — OSLab";
@@ -278,6 +292,7 @@
       card?.classList.remove("is-welcome");
       $(".w10-login-welcome", refs.loginExtra).hidden = true;
       resolve();
+      emit("w10:signed-in");
     }, reduced() ? 300 : 1500));
   }
 
@@ -316,8 +331,8 @@
     $('[data-w10-tray="network"]', tray).addEventListener("click", (event) => { event.stopPropagation(); if (openFlyout(refs.network, event.currentTarget)) renderNetwork(); });
     $('[data-w10-tray="volume"]', tray).addEventListener("click", (event) => { event.stopPropagation(); if (openFlyout(refs.volume, event.currentTarget)) renderVolume(); });
     $('[data-w10-tray="battery"]', tray).addEventListener("click", (event) => { event.stopPropagation(); openFlyout(refs.battery, event.currentTarget); });
-    actionButton.addEventListener("click", (event) => { event.stopPropagation(); if (openFlyout(refs.actionCenter, actionButton)) syncActionTiles(); });
-    $("#clock-button")?.addEventListener("click", () => global.setTimeout(renderCalendar, 0));
+    actionButton.addEventListener("click", (event) => { event.stopPropagation(); if (openFlyout(refs.actionCenter, actionButton)) { syncActionTiles(); emit("w10:action-center"); } });
+    $("#clock-button")?.addEventListener("click", () => global.setTimeout(() => { renderCalendar(); if (!$("#calendar-panel").classList.contains("is-hidden")) emit("w10:calendar"); }, 0));
   }
   function updateTray() {
     if (!refs.tray) return;
@@ -347,10 +362,11 @@
     view.setAttribute("aria-label", "Visão de Tarefas");
     $("#desktop").appendChild(view);
     refs.taskView?.classList.add("is-active");
+    emit("w10:taskview", { windows: windows.length });
     view.addEventListener("click", (event) => {
       const card = event.target.closest("[data-w10-window]");
       if (card && event.target.closest("[data-w10-close]")) { OSLab.windowManager.close(card.dataset.w10Window); card.remove(); if (!$(".w10-taskview-card", view)) toggleTaskView(false); return; }
-      if (card) OSLab.windowManager.restore(card.dataset.w10Window);
+      if (card) { OSLab.windowManager.restore(card.dataset.w10Window); emit("w10:taskview-pick", { appId: windows.find((record) => (record.windowId || record.appId) === card.dataset.w10Window)?.appId }); }
       if (event.target.closest(".w10-taskview-new")) OSLab.shell?.notify?.("Áreas de trabalho virtuais", "Neste simulador há uma área de trabalho. No Windows 10 real, Win+Ctrl+D cria outra.", "info");
       toggleTaskView(false);
     });
@@ -385,6 +401,49 @@
     }).observe(menu, { attributes: true, attributeFilter: ["class"] });
     refs.start.addEventListener("click", onStartClick);
     refs.start.addEventListener("mouseleave", () => refs.start.classList.remove("is-expanded"));
+    refs.start.addEventListener("contextmenu", onStartContext);
+    refs.startCtx = make("div", "w10-menu w10-start-ctx is-hidden");
+    refs.startCtx.setAttribute("role", "menu");
+    $("#desktop").appendChild(refs.startCtx);
+    refs.startCtx.addEventListener("click", onStartCtxClick);
+    new MutationObserver(() => { if (menu.classList.contains("is-hidden")) refs.startCtx.classList.add("is-hidden"); }).observe(menu, { attributes: true, attributeFilter: ["class"] });
+  }
+  /* blocos: Fixar em Iniciar, Redimensionar, Desafixar (o Windows 11 trocou por uma grade de ícones sem tamanhos) */
+  const tileOf = (id) => tiles.flatMap((group) => group.tiles).find(([app]) => app === id);
+  function saveTiles() { storage.set(TILES_KEY, JSON.stringify(tiles)); renderTiles(); }
+  function pinTile(id) { if (tileOf(id)) return; (tiles[tiles.length - 1] || (tiles[0] = { title: "", tiles: [] })).tiles.push([id, "medium"]); saveTiles(); emit("w10:tile-pin", { appId: id }); }
+  function unpinTile(id) { tiles.forEach((group) => { group.tiles = group.tiles.filter(([app]) => app !== id); }); saveTiles(); emit("w10:tile-unpin", { appId: id }); }
+  function resizeTile(id, size) { const tile = tileOf(id); if (!tile) return; tile[1] = size; saveTiles(); emit("w10:tile-resize", { appId: id, size }); }
+  function onStartContext(event) {
+    const target = event.target.closest(".w10-tile[data-w10-app], .w10-start-app[data-w10-app]");
+    if (!target) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const id = target.dataset.w10App;
+    const isTile = target.classList.contains("w10-tile");
+    const pinnedBar = isTaskbarPinned(id);
+    const sub = (label, items) => `<div class="w10-ctx-sub-host"><button type="button" role="menuitem" aria-haspopup="true" data-w10-ctx-sub><span>${label}</span>${glyph("chevron-right")}</button><div class="w10-menu w10-ctx-sub" role="menu">${items}</div></div>`;
+    const more = sub("Mais", `<button type="button" role="menuitem" data-w10-ctx="${pinnedBar ? "bar-unpin" : "bar-pin"}">${glyph("pin")}<span>${pinnedBar ? "Desafixar da barra de tarefas" : "Fixar na barra de tarefas"}</span></button>`);
+    refs.startCtx.dataset.app = id;
+    refs.startCtx.innerHTML = isTile
+      ? `<button type="button" role="menuitem" data-w10-ctx="unpin">${glyph("pin")}<span>Desafixar de Iniciar</span></button>${sub("Redimensionar", Object.entries(TILE_SIZES).map(([size, label]) => `<button type="button" role="menuitemradio" aria-checked="${tileOf(id)?.[1] === size}" data-w10-ctx="size-${size}"><b class="w10-check">${tileOf(id)?.[1] === size ? glyph("checkmark") : ""}</b><span>${label}</span></button>`).join(""))}${more}`
+      : `<button type="button" role="menuitem" data-w10-ctx="${tileOf(id) ? "unpin" : "pin"}">${glyph("pin")}<span>${tileOf(id) ? "Desafixar de Iniciar" : "Fixar em Iniciar"}</span></button>${more}`;
+    refs.startCtx.classList.remove("is-hidden");
+    refs.startCtx.style.left = `${Math.round(Math.min(event.clientX, global.innerWidth - 430))}px`;
+    refs.startCtx.style.top = `${Math.round(Math.min(event.clientY, global.innerHeight - 48 - refs.startCtx.offsetHeight))}px`;
+  }
+  function onStartCtxClick(event) {
+    event.stopPropagation();
+    const subButton = event.target.closest("[data-w10-ctx-sub]");
+    if (subButton) { const hostNode = subButton.parentElement; const open = !hostNode.classList.contains("is-open"); $$(".w10-ctx-sub-host", refs.startCtx).forEach((node) => node.classList.remove("is-open")); hostNode.classList.toggle("is-open", open); return; }
+    const action = event.target.closest("[data-w10-ctx]")?.dataset.w10Ctx;
+    const id = refs.startCtx.dataset.app;
+    if (!action || !id) return;
+    refs.startCtx.classList.add("is-hidden");
+    if (action === "pin") pinTile(id);
+    if (action === "unpin") unpinTile(id);
+    if (action.startsWith("size-")) resizeTile(id, action.slice(5));
+    if (action === "bar-pin" || action === "bar-unpin") setTaskbarPin(id, action === "bar-pin");
   }
   function startApps() {
     const ids = new Set($$("#start-apps [data-app]").map((button) => button.dataset.app));
@@ -417,7 +476,7 @@
   }
   function renderTiles() {
     const container = $(".w10-start-tiles", refs.start);
-    container.innerHTML = TILE_GROUPS.map((group) => `<section class="w10-tile-group"><h3>${esc(group.title)}</h3><div class="w10-tile-grid">${group.tiles.filter(([id]) => appInfo(id)).map(([id, size]) => `<button type="button" class="w10-tile is-${size}" data-w10-app="${id}"><img src="${esc(appIcon(id))}" alt="" /><span>${esc(appInfo(id).title)}</span></button>`).join("")}</div></section>`).join("");
+    container.innerHTML = tiles.filter((group) => group.tiles.length).map((group) => `<section class="w10-tile-group"><h3>${esc(group.title)}</h3><div class="w10-tile-grid">${group.tiles.filter(([id]) => appInfo(id)).map(([id, size]) => `<button type="button" class="w10-tile is-${size}" data-w10-app="${id}"><img src="${esc(appIcon(id))}" alt="" /><span>${esc(appInfo(id).title)}</span></button>`).join("")}</div></section>`).join("");
   }
   function updateIdentity() {
     const current = OSLab.users?.getCurrent?.() || OSLab.users?.getSelected?.();
@@ -427,13 +486,14 @@
   }
   function onStartClick(event) {
     event.stopPropagation();
+    if (!refs.startCtx.classList.contains("is-hidden")) { refs.startCtx.classList.add("is-hidden"); return; }
     const app = event.target.closest("[data-w10-app]")?.dataset.w10App;
     if (app) return openApp(app);
     const folderButton = event.target.closest("[data-w10-toggle-folder]");
-    if (folderButton) { const folder = folderButton.closest(".w10-start-folder"); folder.classList.toggle("is-open"); folderButton.setAttribute("aria-expanded", String(folder.classList.contains("is-open"))); return; }
-    if (event.target.closest("[data-w10-letter]")) { refs.letters.classList.remove("is-hidden"); return; }
+    if (folderButton) { const folder = folderButton.closest(".w10-start-folder"); folder.classList.toggle("is-open"); folderButton.setAttribute("aria-expanded", String(folder.classList.contains("is-open"))); emit("w10:start-folder", { key: folder.dataset.w10Folder, open: folder.classList.contains("is-open") }); return; }
+    if (event.target.closest("[data-w10-letter]")) { refs.letters.classList.remove("is-hidden"); emit("w10:start-letters"); return; }
     const jump = event.target.closest("[data-w10-jump]")?.dataset.w10Jump;
-    if (jump) { refs.letters.classList.add("is-hidden"); $(`#w10-letter-${jump === "#" ? "num" : jump}`)?.scrollIntoView({ block: "start" }); return; }
+    if (jump) { refs.letters.classList.add("is-hidden"); $(`#w10-letter-${jump === "#" ? "num" : jump}`)?.scrollIntoView({ block: "start" }); emit("w10:start-jump", { letter: jump }); return; }
     if (event.target.closest(".w10-start-letters")) { refs.letters.classList.add("is-hidden"); return; }
     const rail = event.target.closest("[data-w10-rail]")?.dataset.w10Rail;
     if (rail === "expand") refs.start.classList.toggle("is-expanded");
@@ -448,7 +508,7 @@
     if (!menu || !anchor) return;
     [$("#power-menu"), $("#profile-menu")].forEach((other) => { if (other !== menu) other?.classList.add("is-hidden"); });
     const box = anchor.getBoundingClientRect();
-    menu.style.left = `${Math.round(box.left)}px`;
+    menu.style.left = `${Math.max(0, Math.round(box.left))}px`; // a barra recolhida fica deslocada para a esquerda: o menu não pode sair da tela
     menu.style.top = "auto";
     menu.style.maxHeight = "";
     menu.style.bottom = `${Math.round(global.innerHeight - box.top)}px`;
@@ -472,16 +532,16 @@
     const openSearch = () => { if (panel.classList.contains("is-hidden")) { closeAll(); panel.classList.remove("is-hidden"); } refs.searchBox.classList.add("is-focused"); renderSearch(); };
     input.addEventListener("focus", openSearch);
     input.addEventListener("click", (event) => { event.stopPropagation(); openSearch(); });
-    input.addEventListener("input", renderSearch);
+    input.addEventListener("input", () => { renderSearch(); emit("w10:search", { query: input.value }); });
     input.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") { const best = $("[data-w10-app]", refs.search); if (best) openApp(best.dataset.w10App); }
+      if (event.key === "Enter") { const best = input.value.trim() && $("[data-w10-app]", refs.search); if (best) { emit("w10:search-open", { appId: best.dataset.w10App, query: input.value, via: "enter" }); openApp(best.dataset.w10App); } }
       if (event.key === "Escape") { closeAll(); input.blur(); }
     });
     refs.searchBox.addEventListener("click", (event) => event.stopPropagation());
     refs.search.addEventListener("click", (event) => {
       event.stopPropagation();
       const app = event.target.closest("[data-w10-app]")?.dataset.w10App;
-      if (app) openApp(app);
+      if (app) { emit("w10:search-open", { appId: app, query: input.value, via: "click" }); openApp(app); }
       if (event.target.closest("[data-w10-web]")) { openApp("google"); }
     });
     new MutationObserver(() => {
@@ -550,11 +610,11 @@
   ];
   const actionState = { location: true, bluetooth: true, focus: false, night: false, tablet: false, battery: false, hotspot: false };
   function buildActionCenter() {
-    refs.actionCenter = make("aside", "w10-flyout w10-action-center is-hidden", `
+    refs.actionCenter = make("aside", "w10-flyout w10-action-center is-collapsed is-hidden", `
       <header><button type="button" class="w10-link" data-w10-ac="notifications">Gerenciar notificações</button></header>
       <p class="w10-ac-empty">Sem novas notificações</p>
       <div class="w10-ac-bottom">
-        <button type="button" class="w10-link w10-ac-collapse" data-w10-ac="collapse">Recolher</button>
+        <button type="button" class="w10-link w10-ac-collapse" data-w10-ac="collapse">Expandir</button>
         <div class="w10-ac-tiles">${ACTIONS.map(([key, icon, label]) => `<button type="button" class="w10-ac-tile" data-w10-action="${key}" aria-pressed="false">${glyph(icon)}<span>${label}</span></button>`).join("")}</div>
         <label class="w10-ac-brightness">${glyph("brightness")}<input type="range" min="0" max="100" value="100" aria-label="Brilho" /></label>
       </div>`);
@@ -563,21 +623,26 @@
     refs.actionCenter.addEventListener("click", (event) => {
       event.stopPropagation();
       const ac = event.target.closest("[data-w10-ac]")?.dataset.w10Ac;
-      if (ac === "collapse") { const collapsed = refs.actionCenter.classList.toggle("is-collapsed"); event.target.textContent = collapsed ? "Expandir" : "Recolher"; }
+      if (ac === "collapse") { setActionCollapsed(!refs.actionCenter.classList.contains("is-collapsed")); emit("w10:action-center-expand", { expanded: !refs.actionCenter.classList.contains("is-collapsed") }); }
       if (ac === "notifications") { closeAll(); OSLab.shell?.openSettings?.("system"); }
       const key = event.target.closest("[data-w10-action]")?.dataset.w10Action;
       if (!key) return;
       const net = OSLab.network;
       if (key === "settings") { closeAll(); return OSLab.shell?.openSettings?.("home"); }
       if (key === "network") { closeAll(); refs.network.classList.remove("is-hidden"); renderNetwork(); return; }
-      if (key === "airplane") net?.setAirplaneMode?.(!net.getSnapshot().airplaneMode);
+      if (key === "airplane") { net?.setAirplaneMode?.(!net.getSnapshot().airplaneMode); emit("w10:quick-action", { key, on: Boolean(net?.getSnapshot?.().airplaneMode) }); }
       else if (key === "snip") { closeAll(); return OSLab.shell?.notify?.("Recorte de tela", "No Windows 10 real, Win+Shift+S abre o recorte. Aqui é só demonstração.", "info"); }
-      else if (key in actionState) actionState[key] = !actionState[key];
+      else if (key in actionState) { actionState[key] = !actionState[key]; emit("w10:quick-action", { key, on: actionState[key] }); }
       syncActionTiles();
     });
   }
+  function setActionCollapsed(collapsed) {
+    refs.actionCenter.classList.toggle("is-collapsed", collapsed);
+    $(".w10-ac-collapse", refs.actionCenter).textContent = collapsed ? "Expandir" : "Recolher";
+  }
   function syncActionTiles() {
     if (!refs.actionCenter) return;
+    document.body.classList.toggle("w10-night-light", isWin10() && actionState.night);
     const net = OSLab.network?.getSnapshot?.() || {};
     $$("[data-w10-action]", refs.actionCenter).forEach((tile) => {
       const key = tile.dataset.w10Action;
@@ -686,20 +751,194 @@
       if (appId) {
         const app = appInfo(appId) || {};
         const open = (OSLab.windowManager?.getWindows?.() || []).some((record) => record.definition?.task === appId);
-        menu.innerHTML = `<p class="w10-jump-title">${open ? "Recente" : "Tarefas"}</p><button type="button" role="menuitem" data-taskbar-action="open-app"><img src="${esc(appIcon(appId, false))}" alt="" /><span>${esc(app.title || "")}</span></button><button type="button" role="menuitem" data-taskbar-action="unpin">${glyph("pin")}<span>${$(`.task-app[data-app="${appId}"]:not(.taskbar-dynamic-app)`) ? "Desafixar da barra de tarefas" : "Fixar na barra de tarefas"}</span></button>${open ? `<button type="button" role="menuitem" data-taskbar-action="close-app">${glyph("close")}<span>Fechar janela</span></button>` : ""}`;
+        const pinned = isTaskbarPinned(appId);
+        menu.innerHTML = `<p class="w10-jump-title">${open ? "Recente" : "Tarefas"}</p><button type="button" role="menuitem" data-taskbar-action="open-app"><img src="${esc(appIcon(appId, false))}" alt="" /><span>${esc(app.title || "")}</span></button><button type="button" role="menuitem" data-w10-bar="${pinned ? "unpin" : "pin"}">${glyph("pin")}<span>${pinned ? "Desafixar da barra de tarefas" : "Fixar na barra de tarefas"}</span></button>${open ? `<button type="button" role="menuitem" data-taskbar-action="close-app">${glyph("close")}<span>Fechar janela</span></button>` : ""}`;
         menu.classList.add("is-jumplist");
       } else {
         menu.classList.remove("is-jumplist");
-        menu.innerHTML = `<button type="button" role="menuitem" disabled><span>Barras de ferramentas</span><b>${glyph("chevron-right")}</b></button><button type="button" role="menuitem" disabled><span>Pesquisar</span><b>${glyph("chevron-right")}</b></button><button type="button" role="menuitem" disabled><b class="w10-check">${glyph("checkmark")}</b><span>Mostrar o botão Cortana</span></button><button type="button" role="menuitem" disabled><b class="w10-check">${glyph("checkmark")}</b><span>Mostrar o botão Visão de Tarefas</span></button><i></i><button type="button" role="menuitem" disabled><span>Sobrepor janelas em cascata</span></button><button type="button" role="menuitem" disabled><span>Mostrar janelas empilhadas</span></button><button type="button" role="menuitem" disabled><span>Mostrar janelas lado a lado</span></button><button type="button" role="menuitem" data-taskbar-action="show-desktop"><span>Mostrar a área de trabalho</span></button><i></i><button type="button" role="menuitem" data-taskbar-action="task-manager"><span>Gerenciador de Tarefas</span></button><i></i><button type="button" role="menuitem" disabled><b class="w10-check">${glyph("checkmark")}</b><span>Bloquear todas as barras de tarefas</span></button><button type="button" role="menuitem" data-taskbar-action="taskbar-settings">${glyph("settings")}<span>Configurações da barra de tarefas</span></button>`;
+        const check = (on) => `<b class="w10-check">${on ? glyph("checkmark") : ""}</b>`;
+        const searchItem = (mode, label) => `<button type="button" role="menuitemradio" aria-checked="${bar.search === mode}" data-w10-bar="search-${mode}">${check(bar.search === mode)}<span>${label}</span></button>`;
+        menu.innerHTML = `<button type="button" role="menuitem" disabled><span>Barras de ferramentas</span><b>${glyph("chevron-right")}</b></button><div class="w10-ctx-sub-host"><button type="button" role="menuitem" aria-haspopup="true" data-w10-bar="search-menu"><span>Pesquisar</span><b>${glyph("chevron-right")}</b></button><div class="w10-menu w10-ctx-sub w10-bar-sub" role="menu">${searchItem("hidden", "Oculto")}${searchItem("icon", "Mostrar ícone de pesquisa")}${searchItem("box", "Mostrar caixa de pesquisa")}</div></div><button type="button" role="menuitemcheckbox" aria-checked="${bar.cortana}" data-w10-bar="cortana">${check(bar.cortana)}<span>Mostrar o botão Cortana</span></button><button type="button" role="menuitemcheckbox" aria-checked="${bar.taskview}" data-w10-bar="taskview">${check(bar.taskview)}<span>Mostrar o botão Visão de Tarefas</span></button><i></i><button type="button" role="menuitem" disabled><span>Sobrepor janelas em cascata</span></button><button type="button" role="menuitem" disabled><span>Mostrar janelas empilhadas</span></button><button type="button" role="menuitem" disabled><span>Mostrar janelas lado a lado</span></button><button type="button" role="menuitem" data-taskbar-action="show-desktop"><span>Mostrar a área de trabalho</span></button><i></i><button type="button" role="menuitem" data-taskbar-action="task-manager"><span>Gerenciador de Tarefas</span></button><i></i><button type="button" role="menuitem" disabled>${check(true)}<span>Bloquear todas as barras de tarefas</span></button><button type="button" role="menuitem" data-taskbar-action="taskbar-settings">${glyph("settings")}<span>Configurações da barra de tarefas</span></button>`;
       }
     });
+    // em captura: as opções do Windows 10 são tratadas aqui antes do OSLab fechar o menu
     $("#taskbar-context-menu")?.addEventListener("click", (event) => {
+      const menu = event.currentTarget;
       const action = event.target.closest("[data-taskbar-action]")?.dataset.taskbarAction;
-      if (action === "show-desktop") $("#show-desktop-button")?.click();
-    });
+      if (action === "show-desktop") { $("#show-desktop-button")?.click(); emit("w10:show-desktop"); }
+      const w10 = event.target.closest("[data-w10-bar]")?.dataset.w10Bar;
+      if (!w10) return;
+      event.stopImmediatePropagation();
+      if (w10 === "search-menu") { event.target.closest(".w10-ctx-sub-host").classList.toggle("is-open"); return; }
+      menu.classList.add("is-hidden");
+      if (w10 === "pin" || w10 === "unpin") setTaskbarPin(menu.dataset.jump, w10 === "pin");
+      if (w10.startsWith("search-")) { bar.search = w10.slice(7); saveBar(); emit("w10:search-mode", { mode: bar.search }); }
+      if (w10 === "cortana" || w10 === "taskview") { bar[w10] = !bar[w10]; saveBar(); emit("w10:taskbar-toggle", { key: w10, on: bar[w10] }); }
+    }, true);
     $("#profile-menu")?.addEventListener("click", (event) => {
       if (event.target.closest('[data-w10-account="settings"]')) { closeAll(); OSLab.shell?.openSettings?.("accounts"); }
     });
+  }
+
+  /* =================== Fixar na barra de tarefas e opções da barra =================== */
+  const staticTask = (id) => $(`.taskbar .task-app[data-app="${id}"]:not(.taskbar-dynamic-app):not(.w10-pinned-app):not(.w10-hide)`);
+  function isTaskbarPinned(id) { return bar.pinned.includes(id) || Boolean(staticTask(id) && !bar.unpinned.includes(id)); }
+  function saveBar() { storage.set(BAR_KEY, JSON.stringify(bar)); applyBar(); }
+  function setTaskbarPin(id, on) {
+    if (!id) return;
+    if (staticTask(id)) bar.unpinned = on ? bar.unpinned.filter((x) => x !== id) : [...new Set([...bar.unpinned, id])];
+    else bar.pinned = on ? [...new Set([...bar.pinned, id])] : bar.pinned.filter((x) => x !== id);
+    saveBar();
+    emit("w10:taskbar-pin", { appId: id, pinned: on });
+  }
+  /** aplica fixados e opções (caixa de pesquisa, Cortana, Visão de Tarefas) na barra */
+  function applyBar() {
+    const taskbar = $(".taskbar");
+    if (!taskbar || !refs.searchBox) return;
+    $$(".task-app:not(.taskbar-dynamic-app):not(.w10-pinned-app)", taskbar).forEach((button) => button.classList.toggle("w10-unpinned", bar.unpinned.includes(button.dataset.app)));
+    $$(".w10-pinned-app", taskbar).forEach((button) => { if (!bar.pinned.includes(button.dataset.app)) button.remove(); });
+    const runtime = $("#runtime-taskbar-apps");
+    bar.pinned.filter((id) => appInfo(id) && !$(`.w10-pinned-app[data-app="${id}"]`, taskbar)).forEach((id) => {
+      const button = make("button", "taskbar-button task-app w10-pinned-app", `<img src="${esc(appIcon(id))}" alt="" />`);
+      button.type = "button";
+      button.dataset.app = id;
+      button.setAttribute("aria-label", appInfo(id).title);
+      button.addEventListener("click", () => OSLab.shell?.activateTask?.(id, id));
+      runtime?.parentElement.insertBefore(button, runtime);
+    });
+    refs.searchBox.classList.toggle("is-icon", bar.search === "icon");
+    refs.searchBox.classList.toggle("is-off", bar.search === "hidden");
+    taskbar.classList.toggle("w10-no-cortana", !bar.cortana);
+    taskbar.classList.toggle("w10-no-taskview", !bar.taskview);
+    OSLab.shell?.updateTaskbar?.();
+  }
+
+  /* =================== Ajustar janelas (Aero Snap): arrastar até a borda =================== */
+  function bindSnap() {
+    let drag = null;
+    refs.snapPreview = make("div", "w10-snap-preview");
+    $("#desktop")?.appendChild(refs.snapPreview);
+    const zoneRect = (zone) => {
+      const layer = ($("#window-layer") || document.body).getBoundingClientRect();
+      const half = Math.round(layer.width / 2);
+      return zone === "top" ? { left: 0, top: 0, width: layer.width, height: layer.height } : { left: zone === "left" ? 0 : layer.width - half, top: 0, width: half, height: layer.height };
+    };
+    const preview = (zone) => {
+      refs.snapPreview.classList.toggle("is-on", Boolean(zone));
+      if (!zone) return;
+      const rect = zoneRect(zone);
+      Object.assign(refs.snapPreview.style, { left: `${rect.left + 6}px`, top: `${rect.top + 6}px`, width: `${rect.width - 12}px`, height: `${rect.height - 12}px` });
+    };
+    document.addEventListener("pointerdown", (event) => {
+      if (!isWin10() || event.button !== 0 || event.target.closest?.(".window-controls, button")) return;
+      const win = event.target.closest?.("[data-window-role='titlebar']")?.closest(".app-window");
+      if (win && !win.classList.contains("is-maximized")) drag = { win, id: event.pointerId, x: event.clientX, y: event.clientY, zone: null, moved: false };
+    }, true);
+    document.addEventListener("pointermove", (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      if (!drag.moved && Math.abs(event.clientX - drag.x) + Math.abs(event.clientY - drag.y) < 8) return;
+      if (!drag.moved && drag.win.dataset.w10Snap) unsnap(drag.win, event.clientX);
+      drag.moved = true;
+      const zone = event.clientX <= 6 ? "left" : event.clientX >= global.innerWidth - 6 ? "right" : event.clientY <= 4 ? "top" : null;
+      if (zone !== drag.zone) { drag.zone = zone; preview(zone); }
+    }, true);
+    const end = (event) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const { win, zone } = drag;
+      drag = null;
+      preview(null);
+      if (zone) global.setTimeout(() => snapWindow(win, zone), 0);
+    };
+    document.addEventListener("pointerup", end, true);
+    document.addEventListener("pointercancel", end, true);
+    function unsnap(win, pointerX) {
+      const prev = JSON.parse(win.dataset.w10Prev || "null");
+      delete win.dataset.w10Snap;
+      if (!prev) return;
+      win.style.width = prev.width;
+      win.style.height = prev.height;
+      win.style.left = `${Math.max(0, pointerX - parseFloat(prev.width) / 2)}px`;
+    }
+    function snapWindow(win, zone) {
+      const record = OSLab.windowManager?.getWindows?.().find((item) => item.element === win);
+      if (!record) return;
+      if (zone === "top") OSLab.windowManager.maximize(record.windowId);
+      else {
+        if (!win.dataset.w10Snap) win.dataset.w10Prev = JSON.stringify({ width: win.style.width || `${win.offsetWidth}px`, height: win.style.height || `${win.offsetHeight}px` });
+        const rect = zoneRect(zone);
+        Object.assign(win.style, { left: `${rect.left}px`, top: "0px", width: `${rect.width}px`, height: `${rect.height}px` });
+        win.dataset.w10Snap = zone;
+        OSLab.windowManager.restore(record.windowId);
+      }
+      emit("w10:snap", { side: zone, appId: record.appId });
+    }
+    OSLab.win10.snapWindow = snapWindow;
+  }
+
+  /* =================== Configurações do Windows 10 (página inicial, Sistema › Vídeo e Sobre) =================== */
+  const SET_TILES = [
+    ["system", "Sistema", "Vídeo, som, notificações, energia", "system"], ["devices", "Dispositivos", "Bluetooth, impressoras, mouse", "bluetooth"],
+    ["phone", "Telefone", "Vincule seu Android, iPhone", "bluetooth"], ["globe", "Rede e Internet", "Wi-Fi, modo avião, VPN", "network"],
+    ["personalize", "Personalização", "Tela de fundo, tela de bloqueio, cores", "personalization"], ["apps", "Aplicativos", "Desinstalar, padrões, recursos opcionais", "apps"],
+    ["accounts", "Contas", "Suas contas, email, sincronização, trabalho, família", "accounts"], ["time", "Hora e Idioma", "Fala, região, data", "time"],
+    ["game", "Jogos", "Xbox Game Bar, capturas, Modo de Jogo", "gaming"], ["easeofaccess", "Facilidade de Acesso", "Narrador, lupa, alto contraste", "accessibility"],
+    ["search", "Pesquisar", "Encontre meus arquivos, permissões", "privacy"], ["privacy", "Privacidade", "Localização, câmera, microfone", "privacy"],
+    ["update", "Atualização e Segurança", "Windows Update, recuperação, backup", "update"],
+  ];
+  const SYS_NAV = [
+    ["display", "Vídeo", "w10-display"], ["sound", "Som", "sound"], ["notifications", "Notificações e ações"], ["quiethours", "Assistente de foco"],
+    ["power", "Energia e suspensão"], ["battery", "Bateria"], ["storage", "Armazenamento", "storage"], ["tablet", "Modo tablet"], ["multitask", "Multitarefas"],
+    ["project", "Projetando neste computador"], ["share", "Experiências compartilhadas"], ["clipboard", "Área de transferência"], ["connect", "Área de Trabalho Remota"], ["info", "Sobre", "w10-about"],
+  ];
+  function settingsPage(record, pageId) {
+    if (!isWin10()) return false;
+    const page = pageId === "system" ? "w10-display" : pageId;
+    if (!["home", "w10-display", "w10-about"].includes(page)) return false;
+    record.settingsView = page;
+    record.element.classList.remove("is-network-page");
+    record.address.textContent = "Configurações";
+    const user = OSLab.users?.getCurrent?.() || {};
+    const row = (label, value) => `<dt>${label}</dt><dd>${value}</dd>`;
+    let main = "";
+    if (page === "home") {
+      record.content.innerHTML = `<section class="w10-set w10-set-home"><header class="w10-set-banner"><div class="w10-set-user"><img src="${esc(user.avatar || ICON("avatar"))}" alt="" /><span><strong>${esc(user.displayName || "Aluno")}</strong><small>Conta local</small><button type="button" class="w10-link" data-settings-page="accounts">Gerenciar</button></span></div><div class="w10-set-card">${glyph("cloud")}<span><strong>OneDrive</strong><small>Entrar</small></span></div><div class="w10-set-card">${glyph("update")}<span><strong>Windows Update</strong><small>Última verificação: hoje</small></span></div></header><label class="w10-set-search"><input type="search" placeholder="Localizar uma configuração" aria-label="Localizar uma configuração" data-w10-set-search />${glyph("search")}</label><div class="w10-set-grid">${SET_TILES.map(([icon, title, text, target]) => `<button type="button" class="w10-set-tile" data-settings-page="${target}" data-w10-set-tile="${esc(fold(`${title} ${text}`))}">${glyph(icon)}<span><strong>${title}</strong><small>${text}</small></span></button>`).join("")}</div></section>`;
+    } else {
+      if (page === "w10-display") {
+        const night = actionState.night;
+        main = `<h1>Vídeo</h1><h2>Brilho e cor</h2><p class="w10-set-label">Alterar o brilho da tela interna</p><input class="w10-set-range" type="range" min="0" max="100" value="100" aria-label="Alterar o brilho da tela interna" /><div class="w10-set-toggle-row"><span>Luz noturna</span><button type="button" class="w10-set-switch${night ? " is-on" : ""}" role="switch" aria-checked="${night}" data-w10-set-night><i></i></button><b>${night ? "Ativado" : "Desativado"}</b></div><button type="button" class="w10-link" data-w10-set-na>Configurações da Luz noturna</button><h2>Escala e layout</h2><label class="w10-set-label">Alterar o tamanho do texto, dos aplicativos e de outros itens<select><option>100% (Recomendável)</option><option>125%</option><option>150%</option></select></label><button type="button" class="w10-link" data-w10-set-na>Configurações de escala avançadas</button><label class="w10-set-label">Resolução de vídeo<select><option>1366 × 768 (Recomendável)</option><option>1280 × 720</option><option>1024 × 768</option></select></label><label class="w10-set-label">Orientação da tela<select><option>Paisagem</option><option>Retrato</option></select></label><h2>Vários vídeos</h2><button type="button" class="w10-link" data-w10-set-na>Conectar-se a um vídeo sem fio</button>`;
+      } else {
+        main = `<div class="w10-set-about"><div><h1>Sobre</h1><p class="w10-set-protected">${glyph("shield")}<span>Seu computador está sendo monitorado e protegido.</span></p><button type="button" class="w10-link" data-w10-set-na>Ver detalhes na Segurança do Windows</button><h2>Especificações do dispositivo</h2><dl>${row("Nome do dispositivo", "OSLAB-ALUNO")}${row("Processador", "Intel(R) Core(TM) i5-1135G7 @ 2.40GHz&nbsp;&nbsp;&nbsp;2.42 GHz")}${row("RAM instalada", "8,00 GB (utilizável: 7,79 GB)")}${row("ID do dispositivo", "7C1D4F2A-3B9E-4E21-9A6D-1F0C2B8E5D73")}${row("ID do Produto", "00330-80000-00000-AA123")}${row("Tipo de sistema", "Sistema operacional de 64 bits, processador baseado em x64")}${row("Caneta e toque", "Nenhuma entrada à caneta ou por toque disponível para este vídeo")}</dl><div class="w10-set-buttons"><button type="button" class="w10-set-btn" data-w10-set-copy>Copiar</button><button type="button" class="w10-set-btn" data-w10-set-na>Renomear este PC</button></div><h2>Especificações do Windows</h2><dl>${row("Edição", "Windows 10 Pro")}${row("Versão", "22H2")}${row("Instalado em", "02/02/2026")}${row("Compilação do SO", "19045.5131")}${row("Experiência", "Windows Feature Experience Pack 1000.19060.1000.0")}</dl><div class="w10-set-buttons"><button type="button" class="w10-set-btn" data-w10-set-copy>Copiar</button></div><button type="button" class="w10-link" data-w10-set-na>Alterar a chave do produto ou atualizar sua edição do Windows</button><button type="button" class="w10-link" data-w10-set-na>Ler o Contrato de Serviços Microsoft que se aplica aos nossos serviços</button><button type="button" class="w10-link" data-w10-set-na>Ler os Termos de Licença para Software Microsoft</button></div><aside><h3>Configurações relacionadas</h3><button type="button" class="w10-link" data-w10-set-na>Configurações do BitLocker</button><button type="button" class="w10-link" data-w10-set-app="devicemanager">Gerenciador de Dispositivos</button><button type="button" class="w10-link" data-w10-set-na>Área de Trabalho Remota</button><button type="button" class="w10-link" data-w10-set-na>Proteção do sistema</button><button type="button" class="w10-link" data-w10-set-na>Configurações avançadas do sistema</button><button type="button" class="w10-link" data-w10-set-na>Renomear este PC (avançado)</button></aside></div>`;
+      }
+      record.content.innerHTML = `<section class="w10-set w10-set-page"><nav class="w10-set-nav" aria-label="Sistema"><button type="button" class="w10-set-homebtn" data-settings-page="home">${glyph("home")}<span>Início</span></button><label class="w10-set-search"><input type="search" placeholder="Localizar uma configuração" aria-label="Localizar uma configuração" data-w10-set-search />${glyph("search")}</label><h2>Sistema</h2>${SYS_NAV.map(([icon, label, target]) => `<button type="button" class="w10-set-navitem${target === page ? " is-active" : ""}" ${target ? `data-settings-page="${target}"` : "data-w10-set-na"}>${glyph(icon)}<span>${label}</span></button>`).join("")}</nav><main class="w10-set-main">${main}</main></section>`;
+    }
+    if (!record.w10SetWired) {
+      record.w10SetWired = true;
+      record.content.addEventListener("click", (event) => {
+        if (!record.content.querySelector(".w10-set")) return;
+        if (event.target.closest("[data-w10-set-na]")) OSLab.shell?.notify?.("Configurações", `“${event.target.closest("[data-w10-set-na]").textContent.trim()}” não faz parte do simulador.`, "info");
+        if (event.target.closest("[data-w10-set-copy]")) OSLab.shell?.notify?.("Copiado", "As especificações foram copiadas para a área de transferência.", "success");
+        const app = event.target.closest("[data-w10-set-app]")?.dataset.w10SetApp;
+        if (app) OSLab.shell?.openApp?.(app);
+        if (event.target.closest("[data-w10-set-night]")) { actionState.night = !actionState.night; syncActionTiles(); emit("w10:quick-action", { key: "night", on: actionState.night }); settingsPage(record, "w10-display"); }
+      });
+      record.content.addEventListener("input", (event) => {
+        const input = event.target.closest("[data-w10-set-search]");
+        if (!input) return;
+        if (!record.content.querySelector(".w10-set-home")) { settingsPage(record, "home"); const field = $("[data-w10-set-search]", record.content); field.value = input.value; field.focus(); }
+        const query = fold(input.value.trim());
+        $$("[data-w10-set-tile]", record.content).forEach((tile) => { tile.hidden = Boolean(query) && !tile.dataset.w10SetTile.includes(query); });
+      });
+    }
+    emit("w10:settings-page", { page });
+    return true;
+  }
+
+  /** a trilha volta a barra, o Iniciar e a Central de Ações ao padrão (Reiniciar missão) */
+  function resetShell(parts = ["tiles", "taskbar", "actions"]) {
+    if (parts.includes("tiles")) { tiles = clone(TILE_GROUPS); storage.set(TILES_KEY, JSON.stringify(tiles)); if (refs.start) renderTiles(); }
+    if (parts.includes("taskbar")) { bar = clone(BAR_DEFAULT); saveBar(); }
+    if (parts.includes("actions")) { Object.assign(actionState, { location: true, bluetooth: true, focus: false, night: false, tablet: false, battery: false, hotspot: false }); if (refs.actionCenter) { setActionCollapsed(true); syncActionTiles(); } }
+    $$(".app-window[data-w10-snap]").forEach((win) => { delete win.dataset.w10Snap; });
   }
 
   /* =================== Área de trabalho =================== */
@@ -733,6 +972,9 @@
         renderSearch();
       }
       if (event.key === "Escape") toggleTaskView(false);
+      const snapZone = event.metaKey && { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "top" }[event.key];
+      const focused = snapZone && $(".app-window.is-focused:not(.is-minimized)");
+      if (focused) { event.preventDefault(); OSLab.win10.snapWindow?.(focused, snapZone); }
       if (event.key === "Tab" && event.metaKey) { event.preventDefault(); toggleTaskView(); }
     }, true);
   }
@@ -748,5 +990,8 @@
     }
   }
 
-  OSLab.win10 = { choose, isActive: isWin10, loginError, welcome, showLock, dismissLock, toggleTaskView };
+  Object.assign(OSLab.win10 = OSLab.win10 || {}, {
+    choose, isActive: isWin10, loginError, welcome, showLock, dismissLock, toggleTaskView, settingsPage, resetShell,
+    isTaskbarPinned, setTaskbarPin, getTiles: () => clone(tiles), getBar: () => clone(bar), getActions: () => ({ ...actionState, collapsed: Boolean(refs.actionCenter?.classList.contains("is-collapsed")) }),
+  });
 })(window);
