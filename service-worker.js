@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'oslab-offline-v63';
+const CACHE_VERSION = 'oslab-offline-v64';
 const CACHE_PREFIX = 'oslab-offline-';
 
 const CORE_FILES = [

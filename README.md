@@ -9,6 +9,7 @@ Laboratório virtual estático para alunos praticarem conceitos de Sistemas Oper
 - Telão para espelhar na TV: <https://fernandobalbino.github.io/OSLab/telao/>
 - Atividade do Gerenciador de Tarefas: <https://fernandobalbino.github.io/OSLab/atividade/>
 - Telão da trilha Programas do PC Novo: <https://fernandobalbino.github.io/OSLab/slideprogramas/>
+- Slides Windows 11, 10 e 7 (áreas de trabalho com prints reais): <https://fernandobalbino.github.io/OSLab/slidewindows/>
 
 ## Telão
 
@@ -135,7 +136,7 @@ A Nova guia segue o Chrome atual: logotipo oficial do Google, caixa de pesquisa 
 
 ## Windows 10
 
-- **Ao entrar no site**, aparece o Gerenciador de Inicialização azul (“Escolher um sistema operacional”) com Windows 10 e Windows 11. Setas e Enter escolhem; sem toque, o padrão inicia sozinho no tempo marcado (30 s, que se troca em “Alterar padrões ou escolher outras opções”). A última escolha vira o padrão. Ao reiniciar pelo menu Energia, o OSLab volta direto para o mesmo Windows.
+- **Ao entrar no site**, aparece o Gerenciador de Inicialização azul (“Escolher um sistema operacional”) com Windows 10, Windows 11 e Windows 7. Setas e Enter escolhem; sem toque, o padrão inicia sozinho no tempo marcado (30 s, que se troca em “Alterar padrões ou escolher outras opções”). A última escolha vira o padrão. Ao reiniciar pelo menu Energia, o OSLab volta direto para o mesmo Windows.
 - **Link direto** para a turma: `?os=win10` ou `?os=win11` no fim do endereço pula a escolha.
 - No Windows 10 mudam a tela de bloqueio (arraste para cima, clique ou tecle), a entrada (“A senha está incorreta”, “Bem-vindo”), a área de trabalho, a barra de tarefas (caixa “Digite aqui para pesquisar”, Cortana, Visão de Tarefas, POR/PTB2), o menu Iniciar com lista A–Z, pastas e blocos, a Pesquisa, o calendário, a Central de Ações, os painéis de rede, volume e bateria, os menus de contexto e a Visão de Tarefas (Win+Tab). Os aplicativos (Explorador, Configurações, Gerenciador de Tarefas…) são os mesmos do Windows 11 e seguem o tema atual; o Windows 10 não tem escolha de tema.
 - As outras trilhas ficam fora do Windows 10 (não aparecem no Iniciar nem na área de trabalho). A única trilha do Windows 10 é a **Windows 10 na prática** (abaixo), que só aparece e só começa no Windows 10.
@@ -153,6 +154,31 @@ A trilha **Windows 10 na prática** tem 15 missões com o robô guiando passo a 
 - Cada missão termina com uma pergunta de 3 opções sobre a diferença para o Windows 11. **Reiniciar missão** volta o Windows ao estado do começo da missão (janelas minimizadas, pasta Trabalhos apagada, barra de tarefas, blocos, Central de Ações e Modo avião de volta ao padrão), para quando o aluno faz fora de ordem ou apaga algo da missão.
 - Atalhos de teclado que mexeriam no Windows de verdade do Chromebook ou do PC (Windows + L, Windows + Tab) só aparecem como “No Windows de verdade: …”.
 - Os prints ficam em `assets/w10lab/prints/` e são gerados jogando a trilha inteira no simulador com o Playwright.
+
+## Windows 7
+
+- No Gerenciador de Inicialização azul aparece também o **Windows 7**. Ele tem a tela “Iniciando o Windows”, o logon com a moldura da foto, a caixa de senha com a seta azul, “O nome de usuário ou a senha está incorreta.”, “Bem-vindo”, o botão vermelho de desligar e o papel de parede Harmony.
+- Área de trabalho e superbarra do Windows 7: a bola do Iniciar, ícones grandes, vidro Aero, área de notificação (rede, volume, Central de Ações, ícones ocultos), relógio com calendário e relógio de ponteiros, e o botão Mostrar área de trabalho com Aero Peek.
+- Menu Iniciar em duas colunas: programas recentes, **Todos os Programas** (Acessórios, Ferramentas do Sistema), a caixa “Pesquisar programas e arquivos” e a coluna da direita (Documentos, Imagens, Computador, Painel de Controle…), com a setinha de Desligar (Trocar usuário, Fazer logoff, Bloquear, Reiniciar, Suspender).
+- Janelas Aero com os botões de legenda do Windows 7, Aero Snap (arrastar até a borda), Lista de Atalhos na barra de tarefas (fixar e desafixar), menus do botão direito clássicos (Exibir, Classificar por, Novo, Resolução de tela, Personalizar; Computador › Propriedades abre a tela Sistema do Painel de Controle), redes sem fio com “Conectar-se a uma Rede”, Mixer de Volume e Data e Hora.
+- As Configurações não existem no Windows 7: o que as abriria leva ao Painel de Controle. O Windows 7 fica sempre no tema claro.
+- Código: `js/ui/win7.js` e `css/win7.css` (o vidro não usa desfoque nas janelas, para rodar liso no Chromebook).
+
+## Windows 7 na prática
+
+A trilha **Windows 7 na prática** só aparece e só começa no Windows 7. São 15 missões de uso básico, com o robô e um **print do próprio simulador** em quase todos os passos:
+
+- **Unidade 1 · Primeiros passos:** bloquear e entrar pela setinha de Desligar; Todos os Programas › Acessórios › Bloco de Notas; Pesquisar programas e arquivos.
+- **Unidade 2 · Pastas e arquivos:** pasta Trabalhos na Área de Trabalho (criar, renomear, excluir e restaurar); Windows Explorer › Documentos › pasta Provas; Exibir e Classificar por.
+- **Unidade 3 · Janelas e barra de tarefas:** fixar o Bloco de Notas pela Lista de Atalhos; Aero Snap lado a lado e maximizar; Aero Peek e Mostrar área de trabalho.
+- **Unidade 4 · Área de notificação:** Wi-Fi (REDE_OSLAB, chave `oslab2026`) e Central de Rede e Compartilhamento; volume, sem áudio e Mixer de Volume; relógio, calendário e Data e Hora.
+- **Unidade 5 · Painel de Controle e desafio:** Exibir por, Programas e Recursos; Computador › Propriedades › Gerenciador de Dispositivos; desafio final.
+- Cada missão diz como é “E no Windows 10 e 11?” e termina com uma pergunta de 3 opções. **Reiniciar missão** volta ao começo (janelas minimizadas, pastas Trabalhos e Provas apagadas, barra de tarefas padrão, Wi-Fi desconectado).
+- Código: `js/w7/w7-missions.js` e `js/apps/w7-trail-app.js`; prints em `assets/w7lab/prints/`; testes em `tests/w7-lab.test.mjs`.
+
+## Slides Windows 11, 10 e 7
+
+A página [`/slidewindows/`](https://fernandobalbino.github.io/OSLab/slidewindows/) é a aula para a TV: linha do tempo, **um slide grande para a área de trabalho de cada Windows** (print real com setas e o nome do Windows em destaque), Menu Iniciar e barra de tarefas lado a lado, resumo das diferenças, como descobrir a versão (winver) e o convite para praticar no OSLab. Setas ou espaço avançam, **F** é tela cheia e **N** mostra as notas da aula.
 
 ## Microsoft Store
 

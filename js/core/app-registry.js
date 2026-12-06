@@ -37,6 +37,7 @@
     progslab: { title: "Trilha: Programas do PC Novo", shortTitle: "Programas do PC Novo", icon: "assets/progs/trail-icon.svg", address: "Programas do PC Novo", task: "progslab", pinned: true },
     extlab: { title: "Trilha: Extensões do Chrome", shortTitle: "Extensões do Chrome", icon: "assets/ext/trail-icon.svg", address: "Extensões do Chrome", task: "extlab", pinned: true },
     w10lab: { title: "Trilha: Windows 10 na prática", shortTitle: "Windows 10 na prática", icon: "assets/w10lab/trail-icon.svg", address: "Windows 10 na prática", task: "w10lab", pinned: true },
+    w7lab: { title: "Trilha: Windows 7 na prática", shortTitle: "Windows 7 na prática", icon: "assets/w7lab/trail-icon.svg", address: "Windows 7 na prática", task: "w7lab", pinned: true },
     chatgpt: { title: "ChatGPT", icon: "assets/store/chatgpt-icon.webp", address: "ChatGPT", task: "chatgpt", installedOnly: true },
     spotify: { title: "Spotify", icon: "assets/store/spotify-icon.webp", address: "Spotify", task: "spotify", installedOnly: true },
     netflix: { title: "Netflix", icon: "assets/store/netflix-icon.webp", address: "Netflix", task: "netflix", installedOnly: true },

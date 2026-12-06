@@ -12,7 +12,7 @@
   const OS_KEY = "oslab.os.v1";
   const TIMER_KEY = "oslab.bootmgr.timer.v1";
   const BOOT_KEY = "oslab.boot.v1";
-  const NAMES = { win11: "Windows 11", win10: "Windows 10" };
+  const NAMES = { win11: "Windows 11", win10: "Windows 10", win7: "Windows 7" };
   const ICON = (name, size = 48) => `assets/win10/icons/${name}-${size}.png`;
   const glyph = (name) => `<i class="w10-g" style="-webkit-mask-image:url(assets/win10/glyphs/${name}.svg);mask-image:url(assets/win10/glyphs/${name}.svg)" aria-hidden="true"></i>`;
   const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -28,7 +28,7 @@
   const fold = (text) => String(text).normalize("NFD").replace(/[̀-ͯ]/g, "").toLocaleLowerCase("pt-BR");
 
   // trilhas e programas de apoio das trilhas: no Windows 10 o simulador fica limpo (as trilhas virão depois)
-  const TRAILS = new Set(["missions", "exercises", "vpn", "vpnlab", "installlab", "digitallife", "userspermissions", "wifilab", "driverslab", "audiolab", "tasklab", "storelab", "browsertrail", "browsermuseum", "whatsapp", "printer", "aulaonline", "driverinstaller", "audioinstaller", "installer", "progslab", "extlab"]);
+  const TRAILS = new Set(["missions", "exercises", "vpn", "vpnlab", "installlab", "digitallife", "userspermissions", "wifilab", "driverslab", "audiolab", "tasklab", "storelab", "browsertrail", "browsermuseum", "whatsapp", "printer", "aulaonline", "driverinstaller", "audioinstaller", "installer", "progslab", "extlab", "w7lab"]);
   const FOLDERS = {
     accessories: { title: "Acessórios do Windows", apps: ["texteditor"] },
     admin: { title: "Ferramentas Administrativas do Windows", apps: ["sysinfo", "devicemanager"] },
@@ -69,7 +69,7 @@
       let selected = 0;
       let remaining = Number(storage.get(TIMER_KEY)) || 30;
       let timer = null;
-      const order = () => { const first = savedOs(); return [first, first === "win10" ? "win11" : "win10"]; };
+      const order = () => { const first = savedOs(); return [first, ...Object.keys(NAMES).filter((os) => os !== first)]; };
       const tile = (src) => `<img src="${src}" alt="" />`;
       const back = '<button type="button" class="w10-bootmgr-back" data-boot-page="main" aria-label="Voltar"><span>' + glyph("back") + "</span></button>";
       const pages = {
@@ -146,6 +146,7 @@
   function apply(os) {
     root.dataset.os = os;
     if (os === "win10") setup();
+    if (os === "win7") OSLab.win7?.setup?.();
   }
 
   /* =================== Montagem do Windows 10 =================== */
@@ -830,7 +831,7 @@
       Object.assign(refs.snapPreview.style, { left: `${rect.left + 6}px`, top: `${rect.top + 6}px`, width: `${rect.width - 12}px`, height: `${rect.height - 12}px` });
     };
     document.addEventListener("pointerdown", (event) => {
-      if (!isWin10() || event.button !== 0 || event.target.closest?.(".window-controls, button")) return;
+      if (!["win10", "win7"].includes(root.dataset.os) || event.button !== 0 || event.target.closest?.(".window-controls, button")) return;
       const win = event.target.closest?.("[data-window-role='titlebar']")?.closest(".app-window");
       if (win && !win.classList.contains("is-maximized")) drag = { win, id: event.pointerId, x: event.clientX, y: event.clientY, zone: null, moved: false };
     }, true);
@@ -870,10 +871,11 @@
         win.dataset.w10Snap = zone;
         OSLab.windowManager.restore(record.windowId);
       }
-      emit("w10:snap", { side: zone, appId: record.appId });
+      OSLab.events?.emit?.(root.dataset.os === "win7" ? "w7:snap" : "w10:snap", { side: zone, appId: record.appId }, root.dataset.os);
     }
     OSLab.win10.snapWindow = snapWindow;
   }
+  OSLab.win10 = Object.assign(OSLab.win10 || {}, { bindSnap }); // o Windows 7 usa o mesmo Aero Snap
 
   /* =================== Configurações do Windows 10 (página inicial, Sistema › Vídeo e Sobre) =================== */
   const SET_TILES = [

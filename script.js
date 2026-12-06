@@ -559,7 +559,7 @@
     renderInstalledStartApps();
     updateClock();
     launchStartupApps();
-    if (!state.themeChosen && !OSLab.win10?.isActive()) window.setTimeout(showThemeChooser, 600);
+    if (!state.themeChosen && !legacyShell()) window.setTimeout(showThemeChooser, 600);
     if (!missionsResumed) {
       missionsResumed = true;
       OSLab.missions.resumeAfterBoot();
@@ -609,6 +609,8 @@
 
   // ---------- energia: telas do Windows 11 (fundo preto, pontinhos girando) ----------
   const BOOT_KEY = "oslab.boot.v1";
+  // Windows 10 e Windows 7 têm entrada, erro de senha e "Bem-vindo" próprios
+  const legacyShell = () => (OSLab.win10?.isActive() ? OSLab.win10 : OSLab.win7?.isActive?.() ? OSLab.win7 : null);
   function powerScreen(markup) {
     let screen = $("#power-screen");
     if (!screen) { screen = document.createElement("div"); screen.id = "power-screen"; screen.className = "power-screen"; screen.setAttribute("role", "status"); document.body.appendChild(screen); }
@@ -647,7 +649,7 @@
     sessionStorage.removeItem(BOOT_KEY);
     const seconds = OSLab.processManager.estimateBootTime();
     if (bootInfo) bootInfo.seconds = seconds;
-    const screen = powerScreen(`<img class="boot-logo" src="${OSLab.win10?.isActive() ? "assets/win10/logo-boot.svg" : "logow11.png"}" alt="Windows" />${spinner}<p class="boot-status" data-boot-status aria-live="polite"></p>`);
+    const screen = powerScreen(`<img class="boot-logo" src="${OSLab.win7?.isActive?.() ? "assets/win7/flag.png" : OSLab.win10?.isActive() ? "assets/win10/logo-boot.svg" : "logow11.png"}" alt="Windows" />${spinner}<p class="boot-status" data-boot-status aria-live="polite"></p>`);
     screen.classList.add("is-boot");
     loginScreen.classList.add("is-booting");
     const status = screen.querySelector("[data-boot-status]");
@@ -714,7 +716,7 @@
 
     const result = await OSLab.users.authenticate(OSLab.users.getSelected().id, passwordInput.value);
     if (!result.ok) {
-      if (OSLab.win10?.isActive()) { OSLab.win10.loginError(); return; }
+      if (legacyShell()) { legacyShell().loginError(); return; }
       loginMessage.textContent = "Senha incorreta. Tente novamente.";
       loginMessage.classList.add("is-error");
       passwordInput.select();
@@ -722,7 +724,7 @@
     }
 
     void requestFullscreen();
-    if (OSLab.win10?.isActive()) { OSLab.win10.welcome().then(showDesktop); return; }
+    if (legacyShell()) { legacyShell().welcome().then(showDesktop); return; }
     showDesktop();
   });
 
@@ -731,7 +733,13 @@
   const W11 = "assets/icons/win11/";
   const HAS_256 = new Set(["folder", "desktop-folder", "documents-folder", "downloads", "pictures-folder", "music-folder", "videos-folder", "recycle-empty", "recycle-full", "this-pc", "drive-c", "zip", "text", "file", "image-file", "users-folder", "file-explorer"]);
   const W10 = "assets/win10/icons/"; // modo Windows 10: os mesmos nomes no conjunto do Windows 10 (todos têm 16/48/256)
-  const winIcon = (name, size = 48) => (document.documentElement.dataset.os === "win10" ? (name === "home" ? `${W10}quick-access.svg` : `${W10}${name}-${size}.png`) : `${W11}${name}-${size === 256 && !HAS_256.has(name) ? 48 : size}.png`);
+  const W7 = "assets/win7/icons/", W7_ALIAS = { home: "libraries", gallery: "pictures", "onedrive-folder": "folder", objects3d: "folder", store: "file" }; // Windows 7: mesmos nomes; os do 10/11 que ele não tem viram o parecido
+  const isW7 = () => document.documentElement.dataset.os === "win7";
+  const pcName = () => (isW7() ? "Computador" : "Este Computador");
+  const winIcon = (name, size = 48) => {
+    if (isW7()) { const n = W7_ALIAS[name] || name; return `${W7}${n}-${size === 256 && !HAS_256.has(n) ? 48 : size}.png`; }
+    return document.documentElement.dataset.os === "win10" ? (name === "home" ? `${W10}quick-access.svg` : `${W10}${name}-${size}.png`) : `${W11}${name}-${size === 256 && !HAS_256.has(name) ? 48 : size}.png`;
+  };
   // ícone de arquivo em tamanho grande: troca -48 por -256 quando o Windows tem a versão grande
   const sizedIcon = (src, size) => { const name = (String(src).startsWith(W11) || String(src).startsWith(W10)) && String(src).match(/\/([a-z0-9-]+)-48\.png$/)?.[1]; return name ? winIcon(name, size) : src; };
   const fxIc = (name) => `<i class="fx-ic" style="-webkit-mask-image:url(assets/icons/taskmanager/fluent/${name}.svg);mask-image:url(assets/icons/taskmanager/fluent/${name}.svg)" aria-hidden="true"></i>`;
@@ -793,13 +801,13 @@
   function sidebarMarkup(active) {
     const item = (key, label, icon, attrs, pin = false) => `<button type="button" class="${active === key ? "is-active" : ""}" ${attrs}><img src="${icon}" alt="" /><span>${label}</span>${pin ? fxIc("fx-pin") : ""}</button>`;
     return `<aside class="fx-side" aria-label="Navegação do Explorador">
-      ${item("home", "Início", winIcon("home", 16), 'data-explorer-view="home"')}
+      ${item("home", isW7() ? "Bibliotecas" : "Início", winIcon("home", 16), 'data-explorer-view="home"')}
       ${item("gallery", "Galeria", winIcon("gallery", 16), 'data-fx-go="gallery"')}
       <hr />
       ${folders.map((folder) => item(folder.id, folder.name, winIcon(folder.small, 16), `data-folder="${folder.id}"`, true)).join("")}
       ${item("recycle", "Lixeira", recycleIcon(16), 'data-explorer-view="recycle"', true)}
       <hr />
-      <button type="button" class="fx-tree ${active === "computer" ? "is-active" : ""}" data-explorer-view="computer">${fxIc("chevron-down")}<img src="${winIcon("this-pc", 16)}" alt="" /><span>Este Computador</span></button>
+      <button type="button" class="fx-tree ${active === "computer" ? "is-active" : ""}" data-explorer-view="computer">${fxIc("chevron-down")}<img src="${winIcon("this-pc", 16)}" alt="" /><span>${pcName()}</span></button>
       <button type="button" class="fx-tree is-child" data-explorer-view="computer">${fxIc("chevron-right")}<img src="${winIcon("drive-c", 16)}" alt="" /><span>Disco Local (C:)</span></button>
     </aside>`;
   }
@@ -866,7 +874,7 @@
     record.currentFolderId = null;
     const homes = OSLab.users.list();
     record.content.innerHTML = explorerFrame(record, {
-      title: "Este Computador", icon: winIcon("this-pc", 16), crumbs: [["Este Computador", "computer"]], active: "computer", count: 1 + homes.length, commands: lockedCommands(record),
+      title: pcName(), icon: winIcon("this-pc", 16), crumbs: [[pcName(), "computer"]], active: "computer", count: 1 + homes.length, commands: lockedCommands(record),
       body: `<section class="fx-section"><h3>${fxIc("chevron-down")}Dispositivos e unidades</h3><div class="fx-drives"><button type="button" class="fx-drive" data-folder="${OSLab.fileSystem.roots.desktop}"><img src="${winIcon("drive-c", 48)}" alt="" /><span><strong>Disco Local (C:)</strong><span class="fx-bar${diskPercent >= 90 ? " is-full" : ""}" aria-label="${diskPercent}% do disco utilizado"><i style="width:${diskPercent}%"></i></span><small>${OSLab.systemTools.formatBytes(disk.freeBytes)} livres de ${OSLab.systemTools.formatBytes(disk.totalBytes)}</small></span></button></div></section>
         <section class="fx-section"><h3>${fxIc("chevron-down")}Usuários (C:\\Usuários)</h3><div class="fx-drives">${homes.map((account) => `<button type="button" class="fx-drive" data-user-home="${escapeHtml(account.id)}"><img src="${winIcon("users-folder", 48)}" alt="" /><span><strong>${escapeHtml(account.username)}</strong><small>${account.id === currentUser.id ? "Seu perfil" : "Pasta pessoal protegida"}</small></span></button>`).join("")}</div></section>`,
     });
@@ -1119,7 +1127,7 @@
   }
 
   function renderTextEditor(record) {
-    const title = record.options?.title || "Editor de Texto";
+    const title = record.options?.title || appDefinitions.texteditor?.title || "Editor de Texto";
     record.title.textContent = record.frozen ? `${title} (Não respondendo)` : title;
     record.element.classList.toggle("is-not-responding", Boolean(record.frozen));
     record.address.textContent = record.frozen ? "Não respondendo" : "Documento sem título";
@@ -1522,6 +1530,7 @@
     if (record.appId === "progslab") OSLab.progTrailApp.render(record);
     if (record.appId === "extlab") OSLab.extTrailApp.render(record);
     if (record.appId === "w10lab") OSLab.w10TrailApp.render(record);
+    if (record.appId === "w7lab") OSLab.w7TrailApp.render(record);
     if (record.appId === "browsertrail") OSLab.browserTrailsApp.renderTrail(record);
     if (record.appId === "browsermuseum") OSLab.browserTrailsApp.renderMuseum(record);
     if (record.appId === "whatsapp") OSLab.zapApp.render(record);
@@ -1600,7 +1609,7 @@
     record.address.textContent = definition.address;
     record.toolbar.classList.toggle("browser-toolbar", ["google", "edge", "firefox", "brave", "opera"].includes(appId));
     element.classList.toggle("settings-window", appId === "settings");
-    record.toolbar.classList.toggle("is-hidden", ["settings", "taskmanager", "missions", "exercises", "vpn", "vpnlab", "installlab", "browsertrail", "digitallife", "userspermissions", "wifilab", "driverslab", "printer", "devicemanager", "sysinfo", "driverinstaller", "audiolab", "aulaonline", "audioinstaller", "tasklab", "discord", "msstore", "storelab", "progslab", "extlab", "w10lab", "chatgpt", "spotify", "netflix", "ibispaint", "calculator", "todo", "clock", "stickynotes", "browsermuseum", "controlpanel", "installer", "appjavafx", "word", "excel", "slides", "texteditor", "whatsapp"].includes(appId));
+    record.toolbar.classList.toggle("is-hidden", ["settings", "taskmanager", "missions", "exercises", "vpn", "vpnlab", "installlab", "browsertrail", "digitallife", "userspermissions", "wifilab", "driverslab", "printer", "devicemanager", "sysinfo", "driverinstaller", "audiolab", "aulaonline", "audioinstaller", "tasklab", "discord", "msstore", "storelab", "progslab", "extlab", "w10lab", "w7lab", "chatgpt", "spotify", "netflix", "ibispaint", "calculator", "todo", "clock", "stickynotes", "browsermuseum", "controlpanel", "installer", "appjavafx", "word", "excel", "slides", "texteditor", "whatsapp"].includes(appId));
     record.settingsSearch.classList.toggle("is-hidden", appId !== "settings" && appId !== "taskmanager");
     element.classList.toggle("taskmanager-window", appId === "taskmanager");
     element.classList.toggle("missions-window", appId === "missions");
@@ -1612,7 +1621,7 @@
     element.classList.toggle("userspermissions-window", appId === "userspermissions");
     element.classList.toggle("wifilab-window", appId === "wifilab");
     element.classList.toggle("drivers-window", Boolean(OSLab.driversApps?.ids.has(appId) || OSLab.audioApps?.ids.has(appId)));
-    element.classList.toggle("driverslab-window", appId === "driverslab" || appId === "audiolab" || appId === "tasklab" || appId === "storelab" || appId === "progslab" || appId === "extlab" || appId === "w10lab");
+    element.classList.toggle("driverslab-window", appId === "driverslab" || appId === "audiolab" || appId === "tasklab" || appId === "storelab" || appId === "progslab" || appId === "extlab" || appId === "w10lab" || appId === "w7lab");
     element.classList.toggle("discord-window", appId === "discord");
     element.classList.toggle("store-app-window", Boolean(OSLab.storeApps?.ids.has(appId)) && appId !== "msstore");
     element.classList.toggle("store-app-" + appId, Boolean(OSLab.storeApps?.ids.has(appId)));
@@ -1636,7 +1645,7 @@
     positionWindow(record);
     wireWindow(record);
     renderApp(record);
-    if (["settings", "taskmanager", "missions", "exercises", "vpnlab", "installlab", "browsertrail", "digitallife", "userspermissions", "wifilab", "driverslab", "audiolab", "tasklab", "storelab", "progslab", "extlab", "w10lab", "msstore", "browsermuseum", "whatsapp"].includes(appId)) {
+    if (["settings", "taskmanager", "missions", "exercises", "vpnlab", "installlab", "browsertrail", "digitallife", "userspermissions", "wifilab", "driverslab", "audiolab", "tasklab", "storelab", "progslab", "extlab", "w10lab", "w7lab", "msstore", "browsermuseum", "whatsapp"].includes(appId)) {
       element.classList.add("is-maximized");
       record.maximizeIcon.src = "assets/icons/ui/restore.png";
       record.maximizeIcon.closest("button").setAttribute("aria-label", "Restaurar");
@@ -2266,7 +2275,7 @@
   }
 
   function closeFlyouts(except = null) {
-    [startMenu, searchPanel, quickPanel, calendarPanel, powerMenu, profileMenu, contextMenu, itemContextMenu, taskbarContextMenu, ...$$(".w10-flyout")].forEach((panel) => {
+    [startMenu, searchPanel, quickPanel, calendarPanel, powerMenu, profileMenu, contextMenu, itemContextMenu, taskbarContextMenu, ...$$(".w10-flyout, .w7-flyout")].forEach((panel) => {
       if (panel !== except) panel.classList.add("is-hidden");
     });
     startButton.setAttribute("aria-expanded", String(!startMenu.classList.contains("is-hidden")));

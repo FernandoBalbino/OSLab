@@ -1,0 +1,411 @@
+/* Modo Windows 7 (Ultimate SP1, tema Aero). Tudo fica preso a :root[data-os="win7"], então o Windows 10 e o 11 não mudam.
+   Medidas de capturas do Windows 7 a 100%: barra de 40px, orbe de 40px, Iniciar de 400 × 535px, botões de legenda 27/45 × 20px.
+   Cores dos botões, janelas e menus: 7.css (MIT, Khang Nguyen Duy). O vidro não usa blur nas janelas para rodar liso no Chromebook. */
+:root[data-os="win7"] {
+  --taskbar-height: 40px;
+  --w7-font: "Segoe UI", Selawik, system-ui, sans-serif;
+  --w7-glass: linear-gradient(to right, rgba(255, 255, 255, .38), rgba(0, 0, 0, .08) 45%, rgba(255, 255, 255, .22)), linear-gradient(118deg, transparent 18%, rgba(255, 255, 255, .16) 19%, transparent 32%, transparent 58%, rgba(255, 255, 255, .12) 59%, transparent 72%), rgba(66, 122, 189, .94);
+  --w7-glass-off: linear-gradient(to right, rgba(255, 255, 255, .5), rgba(255, 255, 255, .15) 45%, rgba(255, 255, 255, .35)), rgba(160, 190, 222, .95);
+  --w7-bar: linear-gradient(rgba(255, 255, 255, .2), rgba(255, 255, 255, .07) 48%, rgba(0, 0, 0, .06) 52%, rgba(0, 0, 0, .2)), rgba(24, 52, 88, .66);
+  --w7-hover-line: #7da2ce;
+  --w7-hover: linear-gradient(#f2f7fe, #d6e8fd);
+  /* Explorer sempre claro no Windows 7 */
+  --fx-strip: transparent; --fx-tab: transparent; --fx-field: #fff; --fx-field-line: #8e9eb4; --fx-body: #fff; --fx-line: #d5dfe9;
+  --fx-text: #000; --fx-muted: #5a6779; --fx-hover: #e5f3fb; --fx-sel: #cce8ff; --fx-sel-line: #99d1ff; --fx-accent: #3c7fb1; --fx-menu: #f0f0f0; --fx-ic: #1e395b;
+}
+:root[data-os="win7"] body { font-family: var(--w7-font); }
+:root[data-os="win7"] .w7-hide { display: none !important; }
+:root:not([data-os="win7"]) :is(.w7-tray, .w7-start, .w7-calendar, .w7-login-extra, .w7-login-bottom, .w7-flyout, .w7-menu, .w7-dialog) { display: none !important; }
+:root:not([data-os="win7"]) :is(.desktop-shortcut, #start-apps button)[data-app="w7lab"] { display: none; }
+@keyframes w7-pop { from { opacity: 0; transform: translateY(6px); } }
+@keyframes w7-rot { to { transform: rotate(360deg); } }
+@keyframes w7-window-in { from { opacity: 0; transform: scale(.94); } }
+@keyframes w7-glow { 50% { opacity: .55; } }
+
+/* ---------- botões e links (7.css) ---------- */
+.w7-btn { min-width: 75px; height: 23px; border: 1px solid #707070; border-radius: 3px; padding: 0 10px; color: #000; background: linear-gradient(#f2f2f2 45%, #ebebeb 45%, #cfcfcf); font: 12px var(--w7-font); cursor: pointer; }
+.w7-btn:hover:not(:disabled) { border-color: #3c7fb1; background: linear-gradient(#eaf6fd 45%, #bee6fd 45%, #a7d9f5); }
+.w7-btn:active:not(:disabled) { border-color: #2c628b; background: linear-gradient(#e5f4fc, #c4e5f6 30% 50%, #98d1ef 50%, #68b3db); }
+.w7-btn:focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+.w7-btn:disabled { color: #838383; border-color: #adb2b5; background: #f4f4f4; cursor: default; }
+.w7-link { border: 0; padding: 0; color: #0066cc; background: none; font: 12px var(--w7-font); text-align: left; cursor: pointer; }
+.w7-link:hover { color: #3399ff; text-decoration: underline; }
+.w7-spin, :root[data-os="win7"] .win-spinner { display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: conic-gradient(rgba(140, 210, 255, 0) 0deg, rgba(140, 210, 255, .2) 120deg, #bfe6ff 300deg, rgba(140, 210, 255, 0) 301deg); -webkit-mask: radial-gradient(circle, transparent 46%, #000 49%); mask: radial-gradient(circle, transparent 46%, #000 49%); animation: w7-rot .9s linear infinite; }
+:root[data-os="win7"] .win-spinner i { display: none; }
+
+/* ---------- inicialização, Reiniciando, Desligando ---------- */
+:root[data-os="win7"] .power-screen { font: 400 20px var(--w7-font); gap: 16px; text-shadow: 0 1px 3px rgba(0, 0, 0, .5); }
+:root[data-os="win7"] .power-screen:not(.is-boot):not(.is-off) { grid-auto-flow: column; align-items: center; background: #1c5a9a url("../assets/win7/wallpapers/logon.jpg") center / cover no-repeat; }
+:root[data-os="win7"] .power-screen:not(.is-boot):not(.is-off) p::after { content: "..."; }
+:root[data-os="win7"] .power-screen.is-boot { background: #000; }
+:root[data-os="win7"] .boot-logo { position: absolute; top: 40%; left: 50%; width: clamp(80px, 15vh, 140px); height: auto; margin: 0; transform: translate(-50%, -50%); filter: drop-shadow(0 0 24px rgba(120, 190, 255, .45)); animation: w7-glow 2.4s ease-in-out infinite; }
+:root[data-os="win7"] .power-screen.is-boot::before { position: absolute; top: 60%; left: 0; right: 0; content: "Iniciando o Windows"; font-size: max(18px, 3vh); text-align: center; }
+:root[data-os="win7"] .power-screen.is-boot::after { position: absolute; left: 0; right: 0; bottom: 4vh; content: "© Microsoft Corporation"; color: rgba(255, 255, 255, .55); font-size: 13px; text-align: center; }
+:root[data-os="win7"] .power-screen.is-boot .win-spinner { display: none; }
+:root[data-os="win7"] .power-screen.is-boot .boot-status { position: absolute; top: calc(60% + 40px); left: 0; right: 0; color: rgba(255, 255, 255, .55); font-size: 13px; text-align: center; }
+:root[data-os="win7"] .power-screen.is-updating .boot-logo { display: block; }
+:root[data-os="win7"] .power-screen.is-updating::before { content: "Configurando as atualizações do Windows"; }
+
+/* ---------- logon ---------- */
+:root[data-os="win7"] .login-screen { background: #1c5a9a url("../assets/win7/wallpapers/logon.jpg") center / cover no-repeat; font-family: var(--w7-font); }
+:root[data-os="win7"] .login-backdrop, :root[data-os="win7"] .login-screen::after, :root[data-os="win7"] :is(.login-message, .fullscreen-login-button, .login-system-icons) { display: none !important; }
+:root[data-os="win7"] .login-card { width: 300px; transform: translateY(-4vh); }
+:root[data-os="win7"] .login-avatar { width: 126px; height: 126px; border: 1px solid rgba(255, 255, 255, .8); border-radius: 5px; padding: 0; background: #fff; box-shadow: 0 0 0 7px rgba(255, 255, 255, .3), 0 0 0 8px rgba(0, 0, 0, .25), 0 4px 18px 8px rgba(0, 0, 0, .25); object-fit: cover; }
+:root[data-os="win7"] .login-card h1 { margin: 22px 0 14px; font-size: 25px; font-weight: 400; text-shadow: 0 1px 5px rgba(0, 0, 0, .7); }
+:root[data-os="win7"] .password-row { width: auto; height: 28px; gap: 6px; overflow: visible; border: 0; border-radius: 0; align-items: center; background: none; box-shadow: none; }
+:root[data-os="win7"] .password-row input { width: 226px; height: 25px; flex: none; border: 1px solid #5d7fa9; border-radius: 2px; padding: 0 6px; color: #000; background: #fff; font: 13px var(--w7-font); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .2); outline: 0; }
+:root[data-os="win7"] .password-row input:focus { border-color: #3d7bad; }
+:root[data-os="win7"] .password-row input::placeholder { color: #6d6d6d; font-style: italic; }
+:root[data-os="win7"] .login-submit { position: relative; width: 28px; height: 28px; flex: none; border: 1px solid rgba(0, 0, 0, .55); border-radius: 50%; background: radial-gradient(circle at 50% 30%, #9ad8ff, #2b82d4 55%, #0c4c94); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .7), 0 1px 3px rgba(0, 0, 0, .4); cursor: pointer; }
+:root[data-os="win7"] .login-submit:hover { background: radial-gradient(circle at 50% 30%, #c4ebff, #45a1ec 55%, #135ead); }
+:root[data-os="win7"] .login-submit img { display: none; }
+:root[data-os="win7"] .login-submit::before { position: absolute; inset: 6px; content: ""; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 6.6h7.2L6.3 3.7 7.9 2l6 6-6 6-1.6-1.7 2.9-2.9H2z' fill='white'/%3E%3C/svg%3E") center / contain no-repeat; }
+:root[data-os="win7"] .login-card.is-error .password-row, :root[data-os="win7"] .login-card.is-welcome :is(.password-row, .login-avatar, h1) { display: none; }
+.w7-login-extra { display: contents; }
+.w7-login-error { display: grid; justify-items: center; gap: 16px; font-size: 14px; text-shadow: 0 1px 4px rgba(0, 0, 0, .6); }
+.w7-login-error p { margin: 0; }
+.w7-login-error[hidden], .w7-login-welcome[hidden] { display: none; }
+.w7-login-welcome { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 300; text-shadow: 0 1px 5px rgba(0, 0, 0, .6); }
+.w7-switch-user { display: none; margin-top: 48px; min-width: 150px; height: 30px; border-color: rgba(255, 255, 255, .45); color: #fff; background: linear-gradient(rgba(255, 255, 255, .25), rgba(255, 255, 255, .05)); font-size: 14px; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.w7-switch-user:hover:not(:disabled) { border-color: rgba(255, 255, 255, .8); background: linear-gradient(rgba(255, 255, 255, .4), rgba(255, 255, 255, .12)); }
+:root[data-os="win7"] .login-screen.w7-many .login-card:not(.is-welcome):not(.is-error) .w7-switch-user { display: block; }
+:root[data-os="win7"] .login-user-list { display: none; }
+:root[data-os="win7"] .login-screen.w7-picking .login-card { display: none; }
+:root[data-os="win7"] .login-screen.w7-picking .login-user-list { position: absolute; inset: 0 0 90px; z-index: 3; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 30px; }
+:root[data-os="win7"] .login-user-list button { display: grid; justify-items: center; gap: 14px; min-width: 0; min-height: 0; border: 1px solid transparent; border-radius: 4px; padding: 12px 16px; color: #fff; background: transparent; font-family: var(--w7-font); cursor: pointer; backdrop-filter: none; }
+:root[data-os="win7"] .login-user-list button:hover { border-color: rgba(255, 255, 255, .45); background: rgba(255, 255, 255, .12); }
+:root[data-os="win7"] .login-user-list img { width: 96px; height: 96px; border: 1px solid rgba(255, 255, 255, .8); border-radius: 4px; background: #fff; box-shadow: 0 0 0 6px rgba(255, 255, 255, .28), 0 3px 12px 6px rgba(0, 0, 0, .25); object-fit: cover; }
+:root[data-os="win7"] .login-user-list strong { font-size: 18px; font-weight: 400; text-shadow: 0 1px 4px rgba(0, 0, 0, .6); }
+:root[data-os="win7"] .login-user-list small { display: none; }
+.w7-login-bottom { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; height: 92px; align-items: center; justify-content: space-between; padding: 0 30px; }
+.w7-ease { width: 34px; height: 34px; border: 1px solid rgba(0, 0, 0, .4); border-radius: 50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='4.2' r='2' fill='white'/%3E%3Cpath d='M3.5 7.2l6.5 1.4 6.5-1.4M10 8.6v4.2l-3 5m3-5l3 5' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / 20px no-repeat, radial-gradient(circle at 50% 30%, #6fc0f5, #1765b3 70%); box-shadow: inset 0 1px rgba(255, 255, 255, .55); cursor: pointer; }
+.w7-brand { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 30px; font-weight: 300; text-shadow: 0 1px 6px rgba(0, 0, 0, .55); }
+.w7-brand img { width: 42px; height: 42px; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .4)); }
+.w7-brand sup { font-size: 12px; }
+.w7-brand b { margin-left: 4px; font-size: 22px; font-weight: 400; }
+.w7-login-power { display: flex; }
+.w7-shut, .w7-shut-arrow { height: 28px; border: 1px solid rgba(0, 0, 0, .6); background: linear-gradient(#f39d91, #d9442d 48%, #b8230e 52%, #e05a3c); box-shadow: inset 0 1px rgba(255, 255, 255, .5); cursor: pointer; }
+.w7-shut { width: 34px; border-radius: 4px 0 0 4px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 4.2a5 5 0 1 0 6 0' stroke='white' stroke-width='1.8' fill='none'/%3E%3Cpath d='M8 1.5v6' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E") center / 15px no-repeat, linear-gradient(#f39d91, #d9442d 48%, #b8230e 52%, #e05a3c); }
+.w7-shut-arrow { width: 16px; border-left: 0; border-radius: 0 4px 4px 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2 1l4 3-4 3z' fill='white'/%3E%3C/svg%3E") center / 8px no-repeat, linear-gradient(#f39d91, #d9442d 48%, #b8230e 52%, #e05a3c); }
+.w7-shut:hover, .w7-shut-arrow:hover { filter: brightness(1.12); }
+.w7-login-menu { right: 30px; bottom: 70px; }
+
+/* ---------- menus (7.css) ---------- */
+.w7-menu, :root[data-os="win7"] :is(.context-menu, .context-submenu, .item-context-menu, .taskbar-context-menu, .power-menu) {
+  position: absolute; z-index: 160; display: grid; width: auto; min-width: 180px; overflow: visible; border: 1px solid #979797; border-radius: 0; padding: 2px;
+  color: #000; background: linear-gradient(to right, #f1f1f1 26px, #e2e3e3 26px 27px, #fff 27px 28px, #f0f0f0 28px); box-shadow: 4px 4px 3px -2px rgba(0, 0, 0, .5);
+  -webkit-backdrop-filter: none; backdrop-filter: none; font: 12px var(--w7-font); animation: none;
+}
+:root[data-os="win7"] .power-menu { position: fixed; z-index: 170; width: auto; min-width: 170px; left: auto; }
+.w7-menu.is-hidden { display: none; }
+.w7-menu button, :root[data-os="win7"] :is(.context-menu, .item-context-menu, .taskbar-context-menu, .power-menu) button {
+  display: flex; width: 100%; min-height: 22px; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 3px; padding: 2px 20px 2px 32px; position: relative;
+  color: #000; background: transparent; font: 12px var(--w7-font); text-align: left; white-space: nowrap; cursor: default;
+}
+.w7-menu button:hover:not(:disabled), :root[data-os="win7"] :is(.context-menu, .item-context-menu, .taskbar-context-menu, .power-menu) button:hover:not(:disabled), :root[data-os="win7"] .has-submenu:hover > button { border-color: #aaddfa; background: linear-gradient(rgba(255, 255, 255, .6), rgba(230, 236, 245, .8) 90%, rgba(255, 255, 255, .8)); box-shadow: none; }
+.w7-menu button:disabled, :root[data-os="win7"] :is(.context-menu, .taskbar-context-menu) button:disabled { color: #8d8d8d; }
+.w7-menu button.is-default, :root[data-os="win7"] .item-context-menu .is-default span { font-weight: 700; }
+.w7-menu > i, :root[data-os="win7"] :is(.context-menu, .context-submenu, .item-context-menu, .taskbar-context-menu, .power-menu) > i { display: block; height: 2px; margin: 3px 0 3px 29px; background: linear-gradient(#e2e3e3 50%, #fff 50%); }
+:root[data-os="win7"] :is(.context-menu, .item-context-menu, .taskbar-context-menu) button > img { position: absolute; left: 6px; width: 16px; height: 16px; }
+:root[data-os="win7"] :is(.context-menu, .item-context-menu, .taskbar-context-menu) button > small { margin-left: auto; padding-left: 24px; color: #000; font-size: 12px; }
+:root[data-os="win7"] .context-menu button > b, :root[data-os="win7"] .item-context-menu button > b { display: none; }
+.w7-sub-arrow { position: absolute; right: 8px; width: 0; height: 0; border: 4px solid transparent; border-left-color: #000; border-right: 0; }
+:root[data-os="win7"] .context-menu button > b.w7-sub-arrow, :root[data-os="win7"] .taskbar-context-menu button > b.w7-sub-arrow { display: block; }
+.w7-check { position: absolute; left: 9px; width: 9px; height: 5px; border-left: 2px solid #000; border-bottom: 2px solid #000; transform: rotate(-45deg) translate(1px, -1px); }
+:root[data-os="win7"] .context-submenu { position: absolute; top: -3px; left: calc(100% - 3px); display: none; min-width: 170px; }
+:root[data-os="win7"] .has-submenu:hover > .context-submenu, :root[data-os="win7"] .has-submenu:focus-within > .context-submenu { display: grid; }
+:root[data-os="win7"] .context-menu.open-left .context-submenu { right: calc(100% - 3px); left: auto; }
+:root[data-os="win7"] .context-submenu button { padding-left: 32px; }
+:root[data-os="win7"] .item-context-actions { display: none; }
+:root[data-os="win7"] .taskbar-context-menu { position: absolute; min-width: 230px; max-height: none; }
+:root[data-os="win7"] .taskbar-context-menu.is-jumplist { width: max-content; min-width: 270px; max-width: 360px; padding: 0 0 4px; border-color: rgba(0, 0, 0, .7); border-radius: 4px; background: linear-gradient(#fff, #fff calc(100% - 60px), #e9f0f8); box-shadow: 2px 3px 12px rgba(0, 0, 0, .45); }
+:root[data-os="win7"] .taskbar-context-menu.is-jumplist button { min-height: 28px; margin: 0 4px; width: calc(100% - 8px); padding-left: 32px; }
+.w7-jump-title { margin: 0; padding: 8px 10px 4px; color: #1e395b; font-size: 12px; font-weight: 400; }
+.w7-x { position: absolute; left: 9px; width: 12px; height: 12px; background: linear-gradient(45deg, transparent 42%, #b02121 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, #b02121 42% 58%, transparent 58%); }
+.w7-start-ctx { position: fixed; z-index: 1200; }
+.w7-computer-menu { position: fixed; z-index: 1200; }
+
+/* ---------- área de trabalho ---------- */
+:root[data-os="win7"] .desktop { background-image: url("../assets/win7/wallpapers/harmony.jpg"); background-position: center; background-size: cover; }
+:root[data-os="win7"] .desktop-icons { top: 4px; left: 2px; grid-template-rows: repeat(auto-fill, 88px); grid-auto-columns: 78px; gap: 2px; }
+:root[data-os="win7"] .desktop-shortcut { width: 76px; height: auto; min-height: 72px; gap: 3px; border: 1px solid transparent; border-radius: 3px; padding: 3px 2px; }
+:root[data-os="win7"] .desktop-shortcut img { width: 48px; height: 48px; filter: none; }
+:root[data-os="win7"] .desktop-shortcut span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; font: 12px/15px var(--w7-font); text-shadow: 0 0 2px #000, 0 1px 2px #000, 0 0 6px rgba(0, 0, 0, .7); -webkit-line-clamp: 2; }
+:root[data-os="win7"] .desktop-shortcut:hover { border-color: rgba(255, 255, 255, .45); background: linear-gradient(rgba(255, 255, 255, .26), rgba(255, 255, 255, .1)); }
+:root[data-os="win7"] .desktop-shortcut.is-selected { border-color: rgba(255, 255, 255, .6); background: linear-gradient(rgba(190, 225, 255, .5), rgba(130, 185, 240, .35)); }
+
+/* ---------- janelas Aero ---------- */
+:root[data-os="win7"] .app-window { border: 1px solid rgba(0, 0, 0, .7); border-radius: 7px 7px 4px 4px; padding: 0 7px 7px; background: var(--w7-glass-off); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), 2px 4px 16px rgba(0, 0, 0, .45); animation: w7-window-in .2s ease-out; }
+:root[data-os="win7"] .app-window.is-focused { background: var(--w7-glass); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 3px 6px 22px rgba(0, 0, 0, .6); }
+:root[data-os="win7"] .app-window.is-maximized { padding: 0 2px 2px; border: 0; border-radius: 0; box-shadow: none; }
+:root[data-os="win7"] .app-window .window-titlebar, :root[data-os="win7"] .app-window:not(.is-focused) .window-titlebar { height: 30px; flex: 0 0 30px; align-items: flex-start; color: #000 !important; background: transparent !important; box-shadow: none !important; border: 0 !important; }
+:root[data-os="win7"] .app-window .window-identity { height: 30px; padding-left: 2px; gap: 6px; font: 12px var(--w7-font); text-shadow: 0 0 10px #fff, 0 0 10px #fff, 0 0 8px #fff, 0 0 6px #fff; }
+:root[data-os="win7"] .app-window .window-identity img { width: 16px; height: 16px; filter: none !important; }
+:root[data-os="win7"] .window-controls { height: 20px; flex: none; margin-right: -1px; overflow: hidden; border: 1px solid rgba(0, 0, 0, .65); border-top: 0; border-radius: 0 0 5px 5px; box-shadow: 0 1px 0 rgba(255, 255, 255, .55); }
+:root[data-os="win7"] .window-controls button { position: relative; width: 27px; height: 19px; border: 0; border-left: 1px solid rgba(0, 0, 0, .45); border-radius: 0; background: linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, .3) 45%, rgba(0, 0, 0, .1) 50%, rgba(0, 0, 0, .1) 75%, rgba(255, 255, 255, .5)); }
+:root[data-os="win7"] .window-controls button:first-child { border-left: 0; }
+:root[data-os="win7"] .window-controls button img { display: none; }
+:root[data-os="win7"] .window-controls button::before { position: absolute; inset: 0; content: ""; background: url("../assets/win7/caption/minimize.png") center no-repeat; filter: drop-shadow(0 0 1px rgba(0, 0, 0, .9)); }
+:root[data-os="win7"] .window-controls [data-window-action="maximize"]::before { background-image: url("../assets/win7/caption/maximize.png"); }
+:root[data-os="win7"] .app-window.is-maximized .window-controls [data-window-action="maximize"]::before { background-image: url("../assets/win7/caption/restore.png"); }
+:root[data-os="win7"] .window-controls .close-control { width: 45px; background: radial-gradient(circle at -60% 50%, rgba(0, 0, 0, .45) 5% 10%, transparent 50%), radial-gradient(circle at 160% 50%, rgba(0, 0, 0, .45) 5% 10%, transparent 50%), linear-gradient(rgba(224, 161, 151, .9), #cf796a 25% 50%, #d54f36 50%); }
+:root[data-os="win7"] .window-controls .close-control::before { background-image: url("../assets/win7/caption/close.png"); }
+:root[data-os="win7"] .window-controls button:hover { background: radial-gradient(circle at bottom, #2aceda, transparent 65%), linear-gradient(#b6d9ee 50%, #1a6ca1 50%); }
+:root[data-os="win7"] .window-controls .close-control:hover { background: radial-gradient(circle at 50% 170%, #f4e676 10% 20%, transparent 60%), radial-gradient(circle at -60% 50%, #000a 5% 10%, transparent 50%), radial-gradient(circle at 160% 50%, #000a 5% 10%, transparent 50%), linear-gradient(#fb9d8b, #ee6d56 25% 50%, #d42809 50%); }
+:root[data-os="win7"] .window-controls button:active { filter: brightness(.85); }
+:root[data-os="win7"] .app-window:not(.is-focused) .window-controls button:not(:hover) { background: linear-gradient(rgba(255, 255, 255, .6), rgba(255, 255, 255, .35)); }
+:root[data-os="win7"] .window-toolbar { box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); }
+:root[data-os="win7"] .window-content { box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); font-family: var(--w7-font); }
+:root[data-os="win7"] .resize-handle { right: -6px; bottom: -6px; }
+body.w7-peek .app-window:not(.is-minimized) { opacity: .1; transition: opacity .25s ease; }
+:root[data-os="win7"] .w10-snap-preview { border: 1px solid rgba(255, 255, 255, .75); border-radius: 6px; background: linear-gradient(rgba(255, 255, 255, .35), rgba(160, 200, 240, .2)); box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
+
+/* Windows Explorer: endereço e pesquisa no vidro, barra de comandos azul, painel de navegação */
+:root[data-os="win7"] .fx-window .window-titlebar { height: 22px !important; flex-basis: 22px !important; }
+:root[data-os="win7"] .fx-window .fx-tabs, :root[data-os="win7"] .fx-window .fx-newtab { display: none; }
+:root[data-os="win7"] .fx-window .window-content { background: transparent !important; box-shadow: none; }
+:root[data-os="win7"] .fx { grid-template-rows: 36px 32px minmax(0, 1fr) 30px; font: 12px var(--w7-font); }
+:root[data-os="win7"] .fx-nav { padding: 0 0 4px; background: transparent; }
+:root[data-os="win7"] .fx-nav > button { width: 26px; height: 26px; border: 1px solid rgba(0, 0, 0, .55); border-radius: 50%; background: radial-gradient(circle at 50% 30%, #a8dcfb, #2c7ccb 60%, #164f94); box-shadow: inset 0 1px rgba(255, 255, 255, .6); }
+:root[data-os="win7"] .fx-nav > button:hover:not(:disabled) { background: radial-gradient(circle at 50% 30%, #d0efff, #48a3f0 60%, #1b62b4); }
+:root[data-os="win7"] .fx-nav > button:disabled { background: radial-gradient(circle at 50% 30%, #e8eef5, #a9b9cc 60%, #8597ad); }
+:root[data-os="win7"] .fx-nav > button .fx-ic { background: #fff; }
+:root[data-os="win7"] :is(.fx-address, .fx-search) { height: 24px; border-color: rgba(0, 0, 0, .5); border-radius: 2px; background: rgba(255, 255, 255, .94); }
+:root[data-os="win7"] .fx-address button { font-size: 12px; }
+:root[data-os="win7"] .fx-search input { font: 12px var(--w7-font); font-style: italic; }
+:root[data-os="win7"] .fx-cmd { border: 1px solid #8ca0b9; border-bottom-color: #a0afc3; background: linear-gradient(#f6f9fd, #dce7f4 50%, #d0dded 50%, #dae6f4); }
+:root[data-os="win7"] .fx-cmd button { color: #1e395b; }
+:root[data-os="win7"] .fx-body { border: 1px solid #8ca0b9; border-top: 0; border-bottom: 0; background: #fff; }
+:root[data-os="win7"] .fx-side { border-right-color: #d5dfe9; background: #fff; }
+:root[data-os="win7"] .fx-side button { height: 22px; border: 1px solid transparent; border-radius: 3px; color: #1e395b; }
+:root[data-os="win7"] .fx-side button:hover, :root[data-os="win7"] .fx-side button.is-active { border-color: #a3d3f4; background: linear-gradient(#f2f9fd, #dcf0fc); }
+:root[data-os="win7"] .fx-side button[data-fx-go="gallery"], :root[data-os="win7"] .fx-cmd :is(.fx-icbtn, .fx-sep) { display: none; }
+:root[data-os="win7"] .fx-status { border: 1px solid #8ca0b9; color: #1e395b; background: linear-gradient(#f3f7fb, #dfe8f2); }
+
+/* ---------- superbar ---------- */
+:root[data-os="win7"] .taskbar { height: 40px; border-top: 1px solid rgba(0, 0, 0, .65); color: #fff; background: var(--w7-bar); box-shadow: inset 0 1px rgba(255, 255, 255, .35); -webkit-backdrop-filter: blur(10px) saturate(1.3); backdrop-filter: blur(10px) saturate(1.3); font-family: var(--w7-font); }
+:root[data-os="win7"] .taskbar-center { left: 0; gap: 1px; transform: none; }
+:root[data-os="win7"] #search-button, :root[data-os="win7"] #quick-settings-button { display: none !important; }
+:root[data-os="win7"] .taskbar-button { width: 60px; height: 38px; margin-top: 1px; border: 1px solid transparent; border-radius: 3px; background: transparent; transition: none; }
+:root[data-os="win7"] .taskbar-button img { width: 32px; height: 32px; }
+:root[data-os="win7"] .taskbar-button.is-open::after { display: none; }
+:root[data-os="win7"] .taskbar-button:hover { border-color: rgba(255, 255, 255, .35); background: radial-gradient(ellipse at 50% 110%, rgba(140, 220, 255, .55), transparent 70%), linear-gradient(rgba(255, 255, 255, .25), rgba(255, 255, 255, .06) 50%, transparent 50%, rgba(255, 255, 255, .1)); box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); }
+:root[data-os="win7"] .taskbar-button.is-open { border-color: rgba(255, 255, 255, .3); background: linear-gradient(rgba(255, 255, 255, .2), rgba(255, 255, 255, .05) 50%, transparent 50%, rgba(255, 255, 255, .08)); box-shadow: 0 0 0 1px rgba(0, 0, 0, .5); }
+:root[data-os="win7"] .taskbar-button.is-active { border-color: rgba(255, 255, 255, .5); background: radial-gradient(ellipse at 50% 110%, rgba(170, 230, 255, .45), transparent 70%), linear-gradient(rgba(255, 255, 255, .34), rgba(255, 255, 255, .12) 50%, rgba(255, 255, 255, .04) 50%, rgba(255, 255, 255, .18)); }
+:root[data-os="win7"] .taskbar-button:active img { transform: none; }
+:root[data-os="win7"] #start-button { width: 54px; height: 40px; margin: 0 4px 0 0; border: 0; overflow: visible; background: none; box-shadow: none; }
+.w7-orb { width: 40px !important; height: 40px !important; transform: scale(1.12); transition: filter .15s; }
+:root[data-os="win7"] #start-button:hover .w7-orb, :root[data-os="win7"] #start-button[aria-expanded="true"] .w7-orb { filter: brightness(1.18) saturate(1.2) drop-shadow(0 0 6px rgba(120, 210, 255, .8)); }
+:root[data-os="win7"] .taskbar .task-app.w7-unpinned:not(.is-open) { display: none; }
+:root[data-os="win7"] .taskbar-right { gap: 0; }
+.w7-tray { display: flex; height: 40px; align-items: center; padding: 0 2px; }
+.w7-tray button { display: grid; height: 30px; border: 1px solid transparent; border-radius: 3px; place-items: center; padding: 0; color: #fff; background: transparent; font: 11px var(--w7-font); cursor: pointer; }
+.w7-tray button:hover, .w7-tray button[aria-expanded="true"] { border-color: rgba(255, 255, 255, .3); background: linear-gradient(rgba(255, 255, 255, .22), rgba(255, 255, 255, .06)); }
+.w7-tray-lang { width: 26px; margin-right: 6px; }
+.w7-tray-chevron { width: 18px; }
+.w7-tray-chevron::before { width: 0; height: 0; border: 4px solid transparent; border-bottom: 5px solid #fff; border-top: 0; content: ""; filter: drop-shadow(0 0 1px #000); }
+.w7-tray-icon { width: 24px; }
+.w7-tray-icon img, .w7-tray-icon svg { width: 16px; height: 16px; filter: drop-shadow(0 0 1px rgba(0, 0, 0, .7)); }
+.w7-tray-icon span { display: grid; }
+.w7-bars { position: relative; display: inline-flex; width: 16px; height: 13px; flex: none; align-items: flex-end; gap: 1px; }
+.w7-bars b { width: 2.2px; background: #c6d2df; }
+.w7-bars b:nth-child(1) { height: 22%; } .w7-bars b:nth-child(2) { height: 40%; } .w7-bars b:nth-child(3) { height: 58%; } .w7-bars b:nth-child(4) { height: 78%; } .w7-bars b:nth-child(5) { height: 100%; }
+.w7-bars[data-level="1"] b:nth-child(-n+1), .w7-bars[data-level="2"] b:nth-child(-n+2), .w7-bars[data-level="3"] b:nth-child(-n+3), .w7-bars[data-level="4"] b:nth-child(-n+4), .w7-bars[data-level="5"] b { background: linear-gradient(#5fc34a, #237d17); }
+.w7-bars.is-big { width: 26px; height: 22px; gap: 2px; }
+.w7-bars.is-big b { width: 4px; }
+.w7-bars.is-tray b { background: rgba(255, 255, 255, .3); box-shadow: 0 0 1px rgba(0, 0, 0, .8); }
+.w7-bars.is-tray:not(.is-off):not(.is-available)[data-level] b:nth-child(-n+5) { background: #fff; }
+.w7-bars.is-tray[data-level="1"] b:nth-child(n+2), .w7-bars.is-tray[data-level="2"] b:nth-child(n+3), .w7-bars.is-tray[data-level="3"] b:nth-child(n+4), .w7-bars.is-tray[data-level="4"] b:nth-child(5) { background: rgba(255, 255, 255, .3) !important; }
+.w7-bars.is-available::after, .w7-bars.is-off::after { position: absolute; right: -3px; bottom: -2px; width: 9px; height: 9px; content: ""; }
+.w7-bars.is-available::after { background: radial-gradient(circle, #ffe04a 35%, #e0a400 60%, transparent 62%); }
+.w7-bars.is-off::after { border-radius: 50%; background: linear-gradient(45deg, transparent 40%, #fff 40% 60%, transparent 60%), linear-gradient(-45deg, transparent 40%, #fff 40% 60%, transparent 60%), #d0261b; }
+:root[data-os="win7"] .task-clock { min-width: 70px; width: auto; height: 36px; border: 1px solid transparent; border-radius: 3px; align-items: center; padding: 0 6px; color: #fff; font: 12px/15px var(--w7-font); text-shadow: 0 0 3px rgba(0, 0, 0, .6); }
+:root[data-os="win7"] .task-clock:hover, :root[data-os="win7"] .task-clock[aria-expanded="true"] { border-color: rgba(255, 255, 255, .3); background: linear-gradient(rgba(255, 255, 255, .22), rgba(255, 255, 255, .06)); }
+:root[data-os="win7"] .show-desktop { width: 15px; margin-left: 4px; border: 0; border-left: 1px solid rgba(0, 0, 0, .5); background: linear-gradient(90deg, rgba(255, 255, 255, .35), rgba(255, 255, 255, .12) 30%, rgba(255, 255, 255, .06)); box-shadow: inset 1px 0 rgba(255, 255, 255, .35); }
+:root[data-os="win7"] .show-desktop:hover { background: linear-gradient(90deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, .3)); }
+:root[data-os="win7"] .vpn-indicator { border-radius: 3px; }
+
+/* ---------- Menu Iniciar ---------- */
+:root[data-os="win7"] .start-menu {
+  display: block; left: 0; bottom: 40px; width: min(400px, 100vw); height: min(536px, calc(100dvh - 72px)); min-height: 0; max-height: none; padding: 0; overflow: visible;
+  border: 1px solid rgba(0, 0, 0, .75); border-radius: 7px 7px 0 0; transform: none;
+  background: linear-gradient(rgba(255, 255, 255, .16), rgba(255, 255, 255, .03) 35%), rgba(28, 58, 98, .78); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35), 3px -2px 14px rgba(0, 0, 0, .45);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4);
+  animation: w7-pop .16s ease-out; font-family: var(--w7-font);
+}
+:root[data-os="win7"] .start-menu > :not(.w7-start) { display: none !important; }
+.w7-start { display: grid; height: 100%; grid-template-columns: 252px minmax(0, 1fr); }
+.w7-start-left { display: flex; min-height: 0; flex-direction: column; padding: 8px 0 8px 8px; }
+.w7-start-programs { min-height: 0; flex: 1; overflow-x: hidden; overflow-y: auto; border: 1px solid rgba(0, 0, 0, .55); border-bottom: 0; border-radius: 4px 4px 0 0; padding: 6px 4px; background: #fff; scrollbar-width: thin; }
+.w7-start-programs > i { display: block; height: 1px; margin: 5px 6px; background: linear-gradient(90deg, transparent, #c9d3df 20%, #c9d3df 80%, transparent); }
+.w7-prog { display: flex; width: 100%; min-height: 38px; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 3px; padding: 2px 6px; color: #000; background: transparent; font: 12px var(--w7-font); text-align: left; cursor: pointer; }
+.w7-prog img { width: 32px; height: 32px; flex: none; object-fit: contain; }
+.w7-prog span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w7-prog:hover, .w7-start-all:hover { border-color: var(--w7-hover-line); background: var(--w7-hover); }
+.w7-start.is-all .w7-prog, .w7-start.is-searching .w7-prog { min-height: 24px; }
+.w7-start.is-all .w7-prog img, .w7-start.is-searching .w7-prog img { width: 16px; height: 16px; }
+.w7-folder-items { display: none; }
+.w7-folder.is-open > .w7-folder-items { display: block; padding-left: 16px; }
+.w7-prog.is-empty { color: #6d6d6d; cursor: default; }
+.w7-prog.is-empty:hover { border-color: transparent; background: none; }
+.w7-start-programs h4 { margin: 6px 6px 2px; padding-bottom: 2px; border-bottom: 1px solid #dbe4ee; color: #1e395b; font-size: 12px; font-weight: 400; }
+.w7-start-empty { margin: 14px 8px; color: #6d6d6d; }
+.w7-more { margin-top: 10px; }
+.w7-start-all { display: flex; height: 32px; flex: none; align-items: center; gap: 8px; border: 1px solid rgba(0, 0, 0, .55); border-top: 1px solid #dbe4ee; border-radius: 0 0 4px 4px; padding: 0 12px; color: #000; background: #fff; font: 12px var(--w7-font); cursor: pointer; }
+.w7-start-all i { width: 0; height: 0; border: 4px solid transparent; border-left: 5px solid #000; border-right: 0; }
+.w7-start.is-all .w7-start-all i { border-left: 0; border-right: 5px solid #000; }
+.w7-start.is-searching .w7-start-all { display: none; }
+.w7-start.is-searching .w7-start-programs { border-bottom: 1px solid rgba(0, 0, 0, .55); border-radius: 4px; }
+.w7-start-search { position: relative; display: block; margin: 12px 6px 4px 4px; }
+.w7-start-search input { width: 100%; height: 26px; border: 1px solid rgba(0, 0, 0, .5); border-radius: 2px; padding: 0 28px 0 8px; color: #000; background: #fff; font: 12px var(--w7-font); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .15), 0 1px 0 rgba(255, 255, 255, .3); outline: 0; }
+.w7-start-search input::placeholder { color: #6d6d6d; font-style: italic; }
+.w7-start-search i { position: absolute; top: 7px; right: 9px; width: 9px; height: 9px; border: 2px solid #3d5d84; border-radius: 50%; }
+.w7-start-search i::after { position: absolute; right: -5px; bottom: -5px; width: 2px; height: 6px; content: ""; background: #3d5d84; transform: rotate(-45deg); }
+.w7-start-right { position: relative; display: flex; min-height: 0; flex-direction: column; padding: 46px 8px 10px 10px; color: #fff; }
+.w7-start-pic { position: absolute; top: -30px; left: 50%; display: grid; width: 66px; height: 66px; border: 1px solid rgba(0, 0, 0, .6); border-radius: 6px; place-items: center; background: linear-gradient(rgba(255, 255, 255, .7), rgba(220, 235, 250, .35) 50%, rgba(190, 215, 245, .5)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 2px 6px rgba(0, 0, 0, .4); transform: translateX(-50%); }
+.w7-start-pic img { width: 48px; height: 48px; border-radius: 2px; background: #fff; object-fit: cover; }
+.w7-start-places { display: grid; min-height: 0; flex: 1; align-content: start; gap: 1px; overflow: auto; padding-top: 6px; }
+.w7-start-places button { height: 31px; border: 1px solid transparent; border-radius: 3px; padding: 0 10px; color: #fff; background: transparent; font: 12px var(--w7-font); text-align: left; text-shadow: 0 0 4px rgba(0, 0, 0, .8), 0 1px 2px rgba(0, 0, 0, .7); cursor: pointer; }
+.w7-start-places button:hover { border-color: rgba(255, 255, 255, .45); background: linear-gradient(rgba(255, 255, 255, .3), rgba(255, 255, 255, .1) 50%, rgba(255, 255, 255, .03) 50%, rgba(255, 255, 255, .15)); box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
+.w7-start-places > i { display: block; height: 1px; margin: 4px 6px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent); }
+.w7-start-power { display: flex; align-self: flex-end; margin-top: 8px; }
+.w7-shutdown, .w7-shutdown-arrow { height: 26px; border: 1px solid rgba(0, 0, 0, .65); color: #fff; background: linear-gradient(rgba(255, 255, 255, .35), rgba(255, 255, 255, .12) 50%, rgba(0, 0, 0, .08) 50%, rgba(255, 255, 255, .15)), rgba(60, 100, 150, .6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); font: 12px var(--w7-font); text-shadow: 0 1px 2px rgba(0, 0, 0, .7); cursor: pointer; }
+.w7-shutdown { min-width: 84px; border-radius: 3px 0 0 3px; padding: 0 14px; }
+.w7-shutdown-arrow { width: 22px; border-left: 0; border-radius: 0 3px 3px 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2 1l4 3-4 3z' fill='white'/%3E%3C/svg%3E"), linear-gradient(rgba(255, 255, 255, .35), rgba(255, 255, 255, .12) 50%, rgba(0, 0, 0, .08) 50%, rgba(255, 255, 255, .15)); background-position: center, 0 0; background-repeat: no-repeat; background-size: 8px, auto; }
+.w7-shutdown:hover, .w7-shutdown-arrow:hover { background-color: rgba(70, 150, 220, .85); }
+
+/* ---------- área de notificação: painéis ---------- */
+.w7-flyout { position: absolute; z-index: 125; bottom: 46px; border: 1px solid rgba(0, 0, 0, .6); border-radius: 5px; color: #000; background: linear-gradient(#fff, #f4f7fb); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 2px 4px 14px rgba(0, 0, 0, .45); font: 12px var(--w7-font); animation: w7-pop .15s ease-out; }
+.w7-flyout.is-hidden { display: none; }
+.w7-flyout h3 { margin: 0 0 4px; color: #1e395b; font-size: 12px; font-weight: 400; }
+.w7-flyout footer { border-top: 1px solid #d6e0eb; border-radius: 0 0 5px 5px; padding: 9px 12px; background: linear-gradient(#f1f5fb, #e2eaf4); }
+.w7-network { width: 262px; }
+.w7-net-current { padding: 10px 12px 8px; border-bottom: 1px solid #d6e0eb; }
+.w7-net-now { display: flex; align-items: center; gap: 10px; padding: 4px 4px 0; }
+.w7-net-now strong { display: block; font-weight: 700; }
+.w7-net-now small { color: #5a6779; font-size: 12px; }
+.w7-net-now.is-off { padding-left: 4px; }
+.w7-net-list { max-height: 260px; overflow: auto; padding: 8px 8px 10px; }
+.w7-net-list h3 { padding: 0 4px 4px; border-bottom: 1px solid #dbe4ee; }
+.w7-net-item { border: 1px solid transparent; border-radius: 3px; }
+.w7-net-item.is-open { border-color: var(--w7-hover-line); background: var(--w7-hover); }
+.w7-net-row { position: relative; display: flex; width: 100%; height: 28px; align-items: center; gap: 6px; border: 1px solid transparent; border-radius: 3px; padding: 0 6px; color: #000; background: transparent; font: 12px var(--w7-font); text-align: left; cursor: pointer; }
+.w7-net-row:hover { border-color: var(--w7-hover-line); background: var(--w7-hover); }
+.w7-net-row > span { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w7-net-row small { color: #1e395b; font-size: 12px; }
+.w7-net-lock { position: relative; width: 8px; height: 7px; margin-top: 4px; border-radius: 1px; background: #c69a2b; }
+.w7-net-lock::before { position: absolute; left: 1.5px; top: -4px; width: 5px; height: 5px; box-sizing: border-box; border: 1.5px solid #8b6a14; border-bottom: 0; border-radius: 3px 3px 0 0; content: ""; }
+.w7-net-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 6px 8px; }
+.w7-net-actions label { display: flex; align-items: center; gap: 4px; }
+.w7-net-empty { margin: 8px 4px; color: #5a6779; }
+.w7-volume { display: grid; width: 82px; justify-items: center; gap: 8px; padding: 10px 6px 8px; }
+.w7-vol-device { margin: 0; color: #1e395b; font-size: 11px; }
+.w7-vslider { width: 26px; height: 120px; accent-color: #3c7fb1; writing-mode: vertical-lr; direction: rtl; cursor: pointer; }
+.w7-vol-mute, .w7-mix-icon { display: grid; width: 28px; height: 24px; border: 1px solid transparent; border-radius: 3px; place-items: center; padding: 0; background: #5b7ea6; cursor: pointer; }
+.w7-vol-mute:hover { border-color: var(--w7-hover-line); background: #4a6f9b; }
+.w7-vol-mute svg, .w7-mix-icon svg { width: 16px; height: 16px; }
+.w7-action { width: 300px; }
+.w7-ac-head { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 12px; border-bottom: 1px solid #d6e0eb; color: #1e395b; }
+.w7-ac-msg { display: flex; width: calc(100% - 16px); align-items: flex-start; gap: 10px; margin: 8px; border: 1px solid transparent; border-radius: 3px; padding: 6px 8px; background: transparent; font: 12px var(--w7-font); text-align: left; cursor: pointer; }
+.w7-ac-msg:hover { border-color: var(--w7-hover-line); background: var(--w7-hover); }
+.w7-ac-msg span { display: grid; gap: 2px; }
+.w7-ac-msg small { color: #5a6779; font-size: 12px; }
+.w7-overflow { display: grid; gap: 6px; padding: 8px; }
+.w7-overflow-icons { display: flex; gap: 4px; }
+.w7-overflow-icons button { display: grid; width: 28px; height: 28px; border: 1px solid transparent; border-radius: 3px; place-items: center; background: transparent; cursor: pointer; }
+.w7-overflow-icons button:hover { border-color: var(--w7-hover-line); background: var(--w7-hover); }
+.w7-overflow-icons img { width: 16px; height: 16px; }
+
+/* ---------- calendário e relógio analógico ---------- */
+:root[data-os="win7"] .calendar-panel { right: 4px; bottom: 46px; width: 400px; padding: 0; border: 1px solid rgba(0, 0, 0, .6); border-radius: 5px; color: #000; background: linear-gradient(#fff, #eef3f9); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 2px 4px 14px rgba(0, 0, 0, .45); -webkit-backdrop-filter: none; backdrop-filter: none; animation: w7-pop .15s ease-out; font-family: var(--w7-font); }
+:root[data-os="win7"] .calendar-panel > :not(.w7-calendar) { display: none !important; }
+.w7-calendar { display: grid; }
+.w7-cal-today { justify-self: center; margin: 12px 0 6px; font-size: 13px; }
+.w7-cal-body { display: grid; grid-template-columns: 210px 1fr; align-items: center; gap: 8px; padding: 4px 14px 12px; }
+.w7-cal-month { border: 1px solid #c4d0de; border-radius: 3px; padding: 4px 6px 6px; background: #fff; }
+.w7-cal-month header { display: flex; height: 26px; align-items: center; justify-content: space-between; }
+.w7-cal-month header strong { color: #1e395b; font-size: 12px; font-weight: 400; }
+.w7-cal-month header button { width: 20px; height: 20px; border: 1px solid transparent; border-radius: 3px; background: transparent; cursor: pointer; }
+.w7-cal-month header button::before { display: block; width: 0; height: 0; margin: auto; border: 5px solid transparent; border-right: 6px solid #3d5d84; border-left: 0; content: ""; }
+.w7-cal-month header button + strong + button::before { border-right: 0; border-left: 6px solid #3d5d84; }
+.w7-cal-month header button:hover { border-color: var(--w7-hover-line); background: var(--w7-hover); }
+.w7-cal-week, .w7-cal-days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+.w7-cal-week span { padding: 3px 0; border-bottom: 1px solid #dbe4ee; color: #1e395b; font-size: 11px; }
+.w7-cal-days span { display: grid; height: 22px; border: 1px solid transparent; border-radius: 2px; place-items: center; font-size: 12px; }
+.w7-cal-days span:hover { border-color: var(--w7-hover-line); background: var(--w7-hover); }
+.w7-cal-days .is-other { color: #9aa6b4; }
+.w7-cal-days .is-today { border-color: #3c7fb1; color: #fff; background: linear-gradient(#5ea5e2, #2c6fb3); }
+.w7-cal-clock { display: grid; justify-items: center; gap: 8px; }
+.w7-cal-clock strong { color: #1e395b; font-size: 14px; font-weight: 400; }
+.w7-clock { position: relative; width: 130px; height: 130px; border: 3px solid #b9c7d8; border-radius: 50%; background: radial-gradient(circle, #fff 55%, #e6eef7 72%, #c8d6e6); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .18), 0 1px 3px rgba(0, 0, 0, .25); }
+.w7-clock::before { position: absolute; inset: 8px; border-radius: 50%; content: ""; background: repeating-conic-gradient(from -1deg, #4a5d73 0 2deg, transparent 2deg 30deg); -webkit-mask: radial-gradient(circle, transparent 82%, #000 83%); mask: radial-gradient(circle, transparent 82%, #000 83%); }
+.w7-clock::after { position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; content: ""; background: #1e395b; }
+.w7-clock i { position: absolute; bottom: 50%; left: 50%; border-radius: 2px; transform-origin: 50% 100%; }
+.w7-clock .is-h { width: 4px; height: 30px; margin-left: -2px; background: #1e395b; }
+.w7-clock .is-m { width: 3px; height: 46px; margin-left: -1.5px; background: #2c4f78; }
+.w7-clock .is-s { width: 1px; height: 52px; background: #c42b1c; }
+.w7-clock.is-dialog { width: 110px; height: 110px; }
+.w7-clock.is-dialog .is-m { height: 38px; } .w7-clock.is-dialog .is-s { height: 44px; } .w7-clock.is-dialog .is-h { height: 26px; }
+.w7-calendar footer { border-top: 1px solid #d6e0eb; padding: 9px 12px; text-align: center; background: linear-gradient(#f1f5fb, #e2eaf4); border-radius: 0 0 5px 5px; }
+
+/* ---------- diálogos (Data e Hora, Mixer de Volume, Conectar-se a uma Rede) ---------- */
+.w7-dialog { position: absolute; z-index: 60; top: 42%; left: 50%; width: min(440px, calc(100vw - 24px)); border: 1px solid rgba(0, 0, 0, .7); border-radius: 7px 7px 4px 4px; padding: 0 7px 7px; background: var(--w7-glass); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 3px 6px 22px rgba(0, 0, 0, .6); font: 12px var(--w7-font); transform: translate(-50%, -50%); animation: w7-window-in .18s ease-out; }
+.w7-dialog-title { display: flex; height: 30px; align-items: flex-start; justify-content: space-between; }
+.w7-dialog-title span { padding: 7px 2px; text-shadow: 0 0 10px #fff, 0 0 10px #fff, 0 0 8px #fff; }
+.w7-cap-close { position: relative; width: 45px; height: 20px; border: 1px solid rgba(0, 0, 0, .65); border-top: 0; border-radius: 0 0 5px 5px; background: radial-gradient(circle at -60% 50%, rgba(0, 0, 0, .45) 5% 10%, transparent 50%), radial-gradient(circle at 160% 50%, rgba(0, 0, 0, .45) 5% 10%, transparent 50%), linear-gradient(rgba(224, 161, 151, .9), #cf796a 25% 50%, #d54f36 50%); cursor: pointer; }
+.w7-cap-close::before { position: absolute; inset: 0; content: ""; background: url("../assets/win7/caption/close.png") center no-repeat; filter: drop-shadow(0 0 1px #000); }
+.w7-cap-close:hover { background: linear-gradient(#fb9d8b, #ee6d56 25% 50%, #d42809 50%); }
+.w7-dialog-body { padding: 12px 14px; background: #f0f0f0; box-shadow: 0 0 0 1px rgba(0, 0, 0, .45); }
+.w7-dialog-body footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.w7-dialog h2 { margin: 0 0 14px; color: #1e395b; font-size: 15px; font-weight: 400; }
+.w7-key-row { display: flex; align-items: center; gap: 10px; }
+.w7-key-row input { width: 220px; height: 22px; border: 1px solid #abadb3; border-radius: 2px; padding: 0 4px; font: 12px var(--w7-font); outline: 0; }
+.w7-key-row input:focus { border-color: #3d7bad; }
+.w7-key-hide { display: flex; align-items: center; gap: 5px; margin: 8px 0 0 104px; }
+.w7-key-error { margin: 10px 0 0; color: #c42b1c; }
+.w7-tabs { display: flex; margin: -4px 0 10px; border-bottom: 1px solid #8e8f8f; }
+.w7-tabs button { height: 22px; margin-bottom: -1px; border: 1px solid #8e8f8f; border-left-width: 0; padding: 0 8px; background: linear-gradient(#f2f2f2, #e3e3e3); font: 12px var(--w7-font); }
+.w7-tabs button:first-child { border-left-width: 1px; }
+.w7-tabs button.is-active { border-bottom-color: #fff; background: #fff; }
+.w7-dt { display: grid; grid-template-columns: 120px 1fr; gap: 10px 16px; padding: 10px; border: 1px solid #8e8f8f; border-top: 0; background: #fff; }
+.w7-dt dl { display: grid; grid-template-columns: auto 1fr; align-content: start; gap: 6px 8px; margin: 0; }
+.w7-dt dd { margin: 0; }
+.w7-dt > .w7-btn { grid-column: 2; justify-self: start; }
+.w7-dt fieldset { grid-column: 1 / -1; margin: 0; border: 1px solid #d5dfe9; border-radius: 3px; }
+.w7-dt fieldset legend { color: #1e395b; }
+.w7-dt fieldset p { margin: 4px 0 8px; }
+.w7-mixer { display: flex; gap: 14px; }
+.w7-mixer section { padding: 8px 12px; border: 1px solid #d5dfe9; border-radius: 3px; background: #fff; }
+.w7-mix-channel { display: grid; justify-items: center; gap: 6px; width: 110px; }
+.w7-mix-channel img { width: 32px; height: 32px; }
+.w7-mix-channel strong { font-weight: 400; }
+.w7-mixer-dialog { width: 330px; }
+
+/* ---------- Painel de Controle › Sistema (Windows 7) ---------- */
+.cpl-system7 h2 { margin: 18px 0 6px; color: #1e395b; font-size: 13px; font-weight: 400; }
+.cpl-sys { display: grid; max-width: 640px; margin: 0 0 0 18px; grid-template-columns: 210px minmax(0, 1fr); gap: 5px 10px; font-size: 12px; }
+.cpl-sys dt { color: #5a6779; }
+.cpl-sys dd { margin: 0; }
+.cpl-sys-edition { position: relative; display: flex; max-width: 700px; align-items: flex-start; justify-content: space-between; }
+.cpl-sys-edition .cpl-sys { grid-template-columns: 0 1fr; gap: 5px 0; }
+.cpl-sys-edition img { width: 88px; height: 88px; margin: -18px 10px 0 0; }
+.cpl-wei { display: inline-grid; min-width: 26px; height: 18px; margin-right: 6px; border-radius: 3px; place-items: center; color: #fff; background: linear-gradient(#5c9ad9, #2c64a8); font-weight: 700; }
+.cpl-see { margin-top: auto; padding-top: 24px; color: #5a6779; }
+.cpl-sys-change { margin: 6px 0 0 18px; }
+
+/* trilha "Windows 7 na prática": print do simulador no robô (reaproveita o estilo do Windows 10) */
+:root[data-os="win7"] body:has(.w7-tray-flyout:not(.is-hidden), #calendar-panel:not(.is-hidden)) .learning-assistant.is-w7-lab { right: auto; left: 14px; }
+
+@media (max-width: 700px) {
+  .w7-start { grid-template-columns: minmax(0, 1fr) 132px; }
+  :root[data-os="win7"] .taskbar-button { width: 46px; }
+  .w7-tray-lang, .w7-tray-chevron { display: none !important; }
+  :root[data-os="win7"] .calendar-panel { width: calc(100vw - 8px); }
+  .w7-cal-body { grid-template-columns: 1fr; }
+  .w7-cal-clock { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-os="win7"] :is(.start-menu, .calendar-panel, .app-window), .w7-flyout, .w7-dialog, :root[data-os="win7"] .boot-logo { animation: none !important; }
+  .w7-spin, :root[data-os="win7"] .win-spinner { animation-duration: 2.4s; }
+  body.w7-peek .app-window:not(.is-minimized), .w7-orb { transition: none; }
+}

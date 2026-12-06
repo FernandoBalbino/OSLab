@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Windows 11, 10 e 7 — o que muda na tela</title>
+<meta name="description" content="Slides para a TV: área de trabalho, Menu Iniciar e barra de tarefas do Windows 11, do Windows 10 e do Windows 7, com prints reais." />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../assets/icons/pwa-192.png" />
+<style>
+  @font-face { font-family: "Nunito Sans"; src: url("../assets/fonts/NunitoSans-Variable.ttf") format("truetype"); font-weight: 200 1000; font-display: swap; }
+  :root {
+    --ink: #ffffff; --muted: #b6c3dc; --line: rgba(255, 255, 255, .14); --panel: rgba(255, 255, 255, .06);
+    --w11: #5cc8ff; --w10: #8aa8ff; --w7: #8bd450; --pin: #ffd23f;
+    --font: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    display: grid; grid-template-rows: 52px 1fr 58px; overflow: hidden; color: var(--ink); font-family: var(--font);
+    background: radial-gradient(60% 60% at 10% -10%, rgba(43, 120, 255, .45), transparent 70%), radial-gradient(50% 60% at 95% 110%, rgba(92, 200, 255, .22), transparent 70%), #08101f;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--w11); outline-offset: 3px; border-radius: 6px; }
+
+  .top { display: flex; align-items: center; gap: 12px; padding: 0 4vw; border-bottom: 1px solid var(--line); }
+  .top img { width: 26px; height: 26px; }
+  .top strong { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .top .grow { flex: 1; }
+  .icon-btn { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; }
+  .icon-btn:hover { background: var(--panel); }
+  .icon-btn svg { width: 22px; height: 22px; stroke: var(--ink); fill: none; stroke-width: 2; }
+
+  main { position: relative; overflow: hidden; }
+  .slide { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 1.6vh; padding: 2.2vh 4vw 1.6vh; opacity: 0; visibility: hidden; transform: translateX(24px); transition: opacity .35s ease, transform .35s ease, visibility 0s .35s; }
+  .slide.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .35s ease, transform .35s ease; }
+  .slide.is-back { transform: translateX(-24px); }
+  .slide.is-on .stagger > * { animation: up .5s both; }
+  .slide.is-on .stagger > *:nth-child(2) { animation-delay: .1s; } .slide.is-on .stagger > *:nth-child(3) { animation-delay: .2s; }
+  .slide.is-on .stagger > *:nth-child(4) { animation-delay: .3s; } .slide.is-on .stagger > *:nth-child(5) { animation-delay: .4s; }
+  @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .kicker { margin: 0; font-size: min(1.1vw, 2vh); font-weight: 900; letter-spacing: .16em; text-transform: uppercase; color: var(--w11); }
+  h1, h2 { margin: 0; font-weight: 900; line-height: 1.02; letter-spacing: -.02em; }
+  h2 { font-size: min(3.4vw, 5.4vh); }
+  .lead { margin: 0; color: var(--muted); font-size: min(1.6vw, 2.7vh); line-height: 1.35; }
+  .lead b { color: var(--ink); }
+
+  /* nome do Windows bem destacado */
+  .os-head { display: flex; align-items: center; gap: 1.4vw; flex: none; }
+  .os-head .logo { width: min(5.4vw, 8.4vh); height: min(5.4vw, 8.4vh); flex: none; }
+  .os-name { margin: 0; color: var(--c); font-size: min(6vw, 9.4vh); font-weight: 900; line-height: .95; letter-spacing: -.03em; text-shadow: 0 0 40px color-mix(in srgb, var(--c) 45%, transparent); }
+  .os-meta { display: grid; gap: .8vh; }
+  .chip { justify-self: start; padding: .5vh 1vw; border-radius: 99px; background: var(--c); color: #061226; font-size: min(1.15vw, 2vh); font-weight: 900; letter-spacing: .04em; }
+  .os-meta p { margin: 0; max-width: 54vw; color: var(--muted); font-size: min(1.45vw, 2.5vh); line-height: 1.3; }
+  .is-w11 { --c: var(--w11); } .is-w10 { --c: var(--w10); } .is-w7 { --c: var(--w7); }
+
+  /* print real com setas */
+  .stage { position: relative; flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
+  .shot { position: relative; width: min(100cqw, 100cqh * var(--ar)); aspect-ratio: var(--ar); margin: 0; }
+  .shot > img { display: block; width: 100%; height: 100%; border-radius: 10px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--c, #fff) 60%, transparent), 0 24px 60px rgba(0, 0, 0, .55); }
+  .shot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .shot .ring { fill: none; stroke: var(--pin); transform-box: fill-box; transform-origin: center; }
+  .shot .line { stroke: var(--pin); fill: none; stroke-linecap: round; }
+  .shot .under { stroke: rgba(0, 0, 0, .55); fill: none; stroke-linecap: round; }
+  .pin { position: absolute; left: calc(var(--lx) * 100%); top: calc(var(--ly) * 100%); z-index: 2; max-width: 17em; padding: .3em .75em; transform: translate(-50%, -50%); border-radius: .9em; background: var(--pin); color: #141414; font-size: min(1.2vw, 2.1vh); font-weight: 900; line-height: 1.15; text-align: center; box-shadow: 0 6px 18px rgba(0, 0, 0, .45); }
+  .pin small { display: block; font-weight: 700; opacity: .8; }
+  .slide.is-on .pin, .slide.is-on .arrow { animation: pop .45s both; animation-delay: calc(var(--i) * .22s + .35s); }
+  .slide.is-on .ring { animation: pop .45s both calc(var(--i) * .22s + .35s), pulse 1.8s ease-in-out calc(var(--i) * .22s + .8s) infinite; }
+  @keyframes pop { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pulse { 50% { transform: scale(1.35); opacity: .55; } }
+  .real { flex: none; margin: 0; color: var(--muted); font-size: min(1vw, 1.8vh); text-align: center; opacity: .85; }
+
+  /* capa e linha do tempo */
+  .center { justify-content: center; }
+  .cover h1 { font-size: min(7vw, 11vh); }
+  .cover h1 span { background: linear-gradient(90deg, var(--w11), var(--w10) 50%, var(--w7)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2vw; margin-top: 3vh; }
+  .trio article { display: flex; align-items: center; gap: 1.2vw; padding: 2.2vh 1.6vw; border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 2vh; background: var(--panel); }
+  .trio .logo { width: min(4.4vw, 7vh); height: min(4.4vw, 7vh); flex: none; }
+  .trio strong { display: block; color: var(--c); font-size: min(2.6vw, 4.2vh); font-weight: 900; line-height: 1; }
+  .trio small { display: block; margin-top: .6vh; color: var(--muted); font-size: min(1.25vw, 2.2vh); line-height: 1.3; }
+  .timeline { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2vw; margin-top: 4vh; }
+  .timeline::before { content: ""; position: absolute; left: 4%; right: 4%; top: 3.4vh; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--w7), var(--w10), var(--w11)); }
+  .timeline article { position: relative; padding-top: 8vh; }
+  .timeline article::before { content: ""; position: absolute; top: 1.6vh; left: 0; width: 4vh; height: 4vh; border: 5px solid #08101f; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px var(--c); }
+  .timeline .year { display: block; color: var(--c); font-size: min(4.6vw, 7.4vh); font-weight: 900; line-height: 1; }
+  .timeline h3 { margin: .6vh 0 1vh; font-size: min(2.4vw, 3.8vh); font-weight: 900; }
+  .timeline p { margin: 0; color: var(--muted); font-size: min(1.4vw, 2.4vh); line-height: 1.35; }
+  .timeline .end { display: inline-block; margin-top: 1.2vh; padding: .5vh .9vw; border-radius: 99px; background: rgba(255, 90, 90, .18); color: #ffb4b4; font-size: min(1.2vw, 2.1vh); font-weight: 800; }
+  .timeline .end.is-ok { background: rgba(139, 212, 80, .18); color: #c9f2a7; }
+  .callout { margin-top: 4vh; padding: 1.8vh 1.6vw; border-left: 5px solid var(--pin); border-radius: 1.2vh; background: var(--panel); font-size: min(1.5vw, 2.6vh); line-height: 1.35; }
+  .callout b { color: var(--pin); }
+
+  /* Menu Iniciar lado a lado */
+  .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2vw; }
+  .col { display: flex; flex-direction: column; gap: 1.2vh; min-height: 0; padding: 1.6vh 1.2vw; border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 2vh; background: var(--panel); }
+  .col .name { display: flex; align-items: center; gap: .8vw; color: var(--c); font-size: min(2.6vw, 4.4vh); font-weight: 900; line-height: 1; }
+  .col .name .logo { width: min(2.4vw, 4vh); height: min(2.4vw, 4vh); }
+  .col .pic { flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
+  .col .pic img { max-width: 100cqw; max-height: 100cqh; border-radius: 8px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 55%, transparent), 0 14px 40px rgba(0, 0, 0, .5); }
+  .col ul { margin: 0; padding-left: 1.1em; color: var(--muted); font-size: min(1.3vw, 2.2vh); line-height: 1.35; }
+  .col li b { color: var(--ink); }
+
+  /* barras de tarefas */
+  .bars { flex: 1; min-height: 0; display: grid; align-content: space-evenly; gap: 2vh; }
+  .bar { display: grid; grid-template-columns: min(15vw, 24vh) minmax(0, 1fr); align-items: end; gap: 1.6vw; }
+  .bar .name { color: var(--c); font-size: min(2.4vw, 4vh); font-weight: 900; line-height: 1; }
+  .bar .shot { width: 100%; margin-top: 7.5vh; }
+  .bar .shot > img { border-radius: 4px; }
+
+  /* tabela */
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: min(1.35vw, 2.3vh); line-height: 1.3; }
+  th, td { padding: 1.15vh 1vw; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  thead th { color: var(--c); font-size: min(2vw, 3.3vh); font-weight: 900; border-bottom: 3px solid var(--c); }
+  tbody th { width: 17%; color: var(--muted); font-weight: 800; }
+  td { color: var(--ink); }
+  td.bad { color: #ffb4b4; } td.ok { color: #c9f2a7; }
+
+  /* como descobrir */
+  .split { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 4vw; }
+  .ways { display: grid; gap: 1.8vh; margin: 0; padding: 0; list-style: none; }
+  .ways li { padding: 1.6vh 1.4vw; border: 1px solid var(--line); border-left: 6px solid var(--c, var(--pin)); border-radius: 1.4vh; background: var(--panel); font-size: min(1.5vw, 2.6vh); line-height: 1.35; }
+  .ways li strong { display: block; margin-bottom: .4vh; color: var(--c, var(--pin)); font-size: 1.15em; }
+  kbd { padding: .1em .45em; border: 1px solid rgba(255, 255, 255, .4); border-bottom-width: 3px; border-radius: .4em; background: rgba(255, 255, 255, .1); font: inherit; font-weight: 800; }
+  .split figure { margin: 0; }
+  .split figure img { display: block; width: 100%; border-radius: 10px; box-shadow: 0 0 0 2px rgba(92, 200, 255, .6), 0 24px 60px rgba(0, 0, 0, .55); }
+  .split figcaption { margin-top: 1vh; color: var(--muted); font-size: min(1.1vw, 1.9vh); text-align: center; }
+  .url { display: inline-block; padding: .3vh .8vw; border-radius: 1vh; background: rgba(255, 255, 255, .95); color: #0a1f44; font-weight: 900; white-space: nowrap; }
+  .url span { color: #0a5bd3; }
+
+  .bottom { display: flex; align-items: center; gap: 16px; padding: 0 4vw; border-top: 1px solid var(--line); }
+  .bottom .notes-btn { border: 0; background: none; color: var(--muted); font-size: 14px; }
+  .dots { display: flex; flex: 1; justify-content: center; gap: 8px; }
+  .dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .25); transition: width .25s, background .25s; }
+  .dots button.on { width: 28px; background: var(--w11); }
+  .nav { width: 44px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 20px; }
+  .nav:disabled { opacity: .35; cursor: default; }
+  .count { min-width: 64px; color: var(--muted); font-size: 14px; text-align: center; }
+  .count b { color: var(--ink); }
+  .notes { position: fixed; left: 4vw; bottom: 70px; z-index: 5; width: min(600px, calc(100vw - 32px)); padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: #101b33; box-shadow: 0 18px 50px rgba(0, 0, 0, .5); font-size: 16px; line-height: 1.5; }
+  .notes[hidden] { display: none; }
+  .notes small { display: block; margin-bottom: 6px; color: var(--w11); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide, .slide.is-on { transition: none; transform: none; }
+    .slide.is-on .stagger > *, .slide.is-on .pin, .slide.is-on .arrow, .slide.is-on .ring { animation: none; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo-w11" viewBox="0 0 32 32"><g fill="#5cc8ff"><rect x="1" y="1" width="14" height="14" rx="1"/><rect x="17" y="1" width="14" height="14" rx="1"/><rect x="1" y="17" width="14" height="14" rx="1"/><rect x="17" y="17" width="14" height="14" rx="1"/></g></symbol>
+    <symbol id="logo-w10" viewBox="0 0 32 32"><g fill="#8aa8ff"><path d="M1 5.2 13.4 3.5V15H1z"/><path d="M15 3.3 31 1v14H15z"/><path d="M1 17h12.4v11.5L1 26.8z"/><path d="M15 17h16v14l-16-2.3z"/></g></symbol>
+  </defs>
+</svg>
+<header class="top">
+  <img src="../assets/icons/pwa-192.png" alt="" />
+  <strong>OSLab · Windows 11, 10 e 7</strong>
+  <span class="grow"></span>
+  <button class="icon-btn" id="fs" type="button" aria-label="Tela cheia (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</header>
+
+<main id="deck" aria-live="polite">
+  <section class="slide cover center" data-note="Abertura. Pergunte: quem já usou cada um desses Windows? Em muitos computadores que chegam para manutenção ainda aparecem o 7 e o 10. Todas as telas dos próximos slides são prints reais do Windows.">
+    <div class="stagger">
+      <p class="kicker">Aula · Sistemas Operacionais</p>
+      <h1><span>Windows 11, 10 e 7</span></h1>
+      <p class="lead" style="margin-top:2vh">O que muda de um para o outro: <b>área de trabalho, Menu Iniciar, barra de tarefas e área de notificação</b>. Todas as telas são prints reais do Windows.</p>
+      <div class="trio">
+        <article class="is-w11"><svg class="logo"><use href="#logo-w11"/></svg><div><strong>Windows 11</strong><small>o atual, lançado em 2021</small></div></article>
+        <article class="is-w10"><svg class="logo"><use href="#logo-w10"/></svg><div><strong>Windows 10</strong><small>lançado em 2015</small></div></article>
+        <article class="is-w7"><img class="logo" src="../assets/win7/flag.png" alt="" /><div><strong>Windows 7</strong><small>lançado em 2009</small></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide center" data-note="Linha do tempo. Sem suporte quer dizer sem atualizações de segurança: o computador fica exposto a vírus e falhas. Entre o 7 e o 10 existiu o Windows 8 (2012), que quase ninguém usa hoje.">
+    <div class="stagger">
+      <p class="kicker">Linha do tempo</p>
+      <h2>Do Windows 7 ao Windows 11</h2>
+      <div class="timeline">
+        <article class="is-w7"><span class="year">2009</span><h3>Windows 7</h3><p>Lançado em outubro de 2009.</p><span class="end">Suporte encerrado em janeiro de 2020</span></article>
+        <article class="is-w10"><span class="year">2015</span><h3>Windows 10</h3><p>Lançado em julho de 2015.</p><span class="end">Suporte encerrado em outubro de 2025</span></article>
+        <article class="is-w11"><span class="year">2021</span><h3>Windows 11</h3><p>Lançado em outubro de 2021.</p><span class="end is-ok">Atual: recebe atualizações</span></article>
+      </div>
+      <p class="callout"><b>Sem suporte = sem atualizações de segurança.</b> O técnico recomenda atualizar o Windows (se o computador aguentar) ou trocar o equipamento.</p>
+    </div>
+  </section>
+
+  <section class="slide is-w11" data-note="Windows 11. Destaque o botão Iniciar no centro, os cantos arredondados e as Configurações rápidas: rede, som e bateria viraram um botão só. O print está em inglês: Pinned = Fixados, All = Todos, Search = Pesquisar.">
+    <div class="os-head"><svg class="logo"><use href="#logo-w11"/></svg><div class="os-meta"><h2 class="os-name">Windows 11</h2><span class="chip">2021 · o atual</span></div><div class="os-meta"><p>Tudo mais arredondado, o <b>botão Iniciar no centro</b> da barra e rede, som e bateria juntos.</p></div></div>
+    <div class="stage"><figure class="shot" data-shot="w11"><img src="img/w11-desktop.jpg" alt="Print real da área de trabalho do Windows 11 com o Menu Iniciar aberto" /></figure></div>
+    <p class="real">Print real do Windows 11 (em inglês). No Brasil, os nomes aparecem em português.</p>
+  </section>
+
+  <section class="slide is-w10" data-note="Windows 10. O Menu Iniciar tem a lista de aplicativos com letras e os blocos à direita. A caixa de pesquisa fica na barra. À direita está aberta a Central de Ações, com as notificações e os botões rápidos (Wi-Fi, Modo avião, Luz noturna).">
+    <div class="os-head"><svg class="logo"><use href="#logo-w10"/></svg><div class="os-meta"><h2 class="os-name">Windows 10</h2><span class="chip">2015 · suporte encerrado em 2025</span></div><div class="os-meta"><p>Iniciar no canto esquerdo com <b>lista de letras e blocos</b>, pesquisa na barra e a <b>Central de Ações</b>.</p></div></div>
+    <div class="stage"><figure class="shot" data-shot="w10"><img src="img/w10-desktop.jpg" alt="Print real da área de trabalho do Windows 10 com o Menu Iniciar e a Central de Ações abertos" /></figure></div>
+    <p class="real">Print real do Windows 10 (em inglês). No Brasil: Type here to search = Digite aqui para pesquisar.</p>
+  </section>
+
+  <section class="slide is-w7" data-note="Windows 7. O botão Iniciar é a bola com a bandeira. O Menu Iniciar tem duas colunas: programas à esquerda e pastas e Painel de Controle à direita. A barra e as janelas são de vidro transparente (Aero). No canto direito, depois do relógio, fica o botão Mostrar área de trabalho.">
+    <div class="os-head"><img class="logo" src="../assets/win7/flag.png" alt="" /><div class="os-meta"><h2 class="os-name">Windows 7</h2><span class="chip">2009 · suporte encerrado em 2020</span></div><div class="os-meta"><p>Botão Iniciar redondo, <b>Menu Iniciar em duas colunas</b> e barra de vidro transparente (Aero).</p></div></div>
+    <div class="stage"><figure class="shot" data-shot="w7"><img src="img/w7-desktop.jpg" alt="Print real da área de trabalho do Windows 7 com o Menu Iniciar aberto" /></figure></div>
+    <p class="real">Print real do Windows 7 (em inglês). No Brasil: All Programs = Todos os Programas, Control Panel = Painel de Controle.</p>
+  </section>
+
+  <section class="slide" data-note="Menu Iniciar lado a lado. Peça para a turma achar o Painel de Controle em cada um: no 7 está na coluna da direita; no 10 e no 11, o jeito mais rápido é pesquisar.">
+    <div><p class="kicker">Comparando</p><h2>O Menu Iniciar</h2></div>
+    <div class="cols stagger">
+      <article class="col is-w11"><div class="name"><svg class="logo"><use href="#logo-w11"/></svg>Windows 11</div><div class="pic"><img src="img/w11-start.jpg" alt="Menu Iniciar do Windows 11" /></div><ul><li><b>Fixados</b>, Recentes e <b>Todos</b> por categoria</li><li>Pesquisa no alto do menu</li></ul></article>
+      <article class="col is-w10"><div class="name"><svg class="logo"><use href="#logo-w10"/></svg>Windows 10</div><div class="pic"><img src="img/w10-start.jpg" alt="Menu Iniciar do Windows 10" /></div><ul><li><b>Lista com letras</b> à esquerda</li><li><b>Blocos</b> (alguns animados) à direita</li></ul></article>
+      <article class="col is-w7"><div class="name"><img class="logo" src="../assets/win7/flag.png" alt="" />Windows 7</div><div class="pic"><img src="img/w7-start.jpg" alt="Menu Iniciar do Windows 7" /></div><ul><li><b>Duas colunas</b>: programas e pastas</li><li><b>Todos os Programas</b> e a pesquisa embaixo</li></ul></article>
+    </div>
+  </section>
+
+  <section class="slide" data-note="Barra de tarefas. Mostre que o botão Iniciar foi para o centro no 11, que a pesquisa virou caixa no 10 e que no 7 a barra é de vidro com ícones grandes. Na direita de todas fica a área de notificação com rede, som e relógio.">
+    <div><p class="kicker">Comparando</p><h2>A barra de tarefas</h2></div>
+    <div class="bars">
+      <div class="bar is-w11"><span class="name">Windows 11</span><figure class="shot" data-shot="w11bar"><img src="img/w11-taskbar.jpg" alt="Barra de tarefas do Windows 11" /></figure></div>
+      <div class="bar is-w10"><span class="name">Windows 10</span><figure class="shot" data-shot="w10bar"><img src="img/w10-taskbar.jpg" alt="Barra de tarefas do Windows 10" /></figure></div>
+      <div class="bar is-w7"><span class="name">Windows 7</span><figure class="shot" data-shot="w7bar"><img src="img/w7-taskbar.jpg" alt="Barra de tarefas do Windows 7" /></figure></div>
+    </div>
+  </section>
+
+  <section class="slide" data-note="Resumo. Leia linha por linha e peça exemplos. Ponto do técnico: no Windows 11 e 10 quase tudo fica nas Configurações; no 7, no Painel de Controle.">
+    <div><p class="kicker">Resumo</p><h2>As diferenças que mais aparecem</h2></div>
+    <table class="stagger">
+      <thead><tr><th></th><th class="is-w11">Windows 11</th><th class="is-w10">Windows 10</th><th class="is-w7">Windows 7</th></tr></thead>
+      <tbody>
+        <tr><th>Botão Iniciar</th><td>No centro da barra</td><td>Canto esquerdo, logotipo do Windows</td><td>Canto esquerdo, a bola (orbe)</td></tr>
+        <tr><th>Menu Iniciar</th><td>Fixados, Recentes e Todos</td><td>Lista com letras e blocos</td><td>Duas colunas e Todos os Programas</td></tr>
+        <tr><th>Pesquisa</th><td>Pesquisar na barra e no alto do Iniciar</td><td>Caixa Digite aqui para pesquisar, na barra</td><td>Pesquisar programas e arquivos, dentro do Iniciar</td></tr>
+        <tr><th>Visual</th><td>Cantos arredondados</td><td>Plano, cantos retos</td><td>Vidro transparente (Aero)</td></tr>
+        <tr><th>Wi-Fi, som e bateria</th><td>Juntos: Configurações rápidas</td><td>Ícones separados e a Central de Ações</td><td>Ícones separados na área de notificação</td></tr>
+        <tr><th>Configurar o PC</th><td>Configurações</td><td>Configurações e Painel de Controle</td><td>Painel de Controle</td></tr>
+        <tr><th>Suporte</th><td class="ok">Atual</td><td class="bad">Encerrado em outubro de 2025</td><td class="bad">Encerrado em janeiro de 2020</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="slide" data-note="Como descobrir a versão. O comando winver funciona nos três e é o mais rápido no atendimento: Windows + R, digite winver e Enter. O print é real, de um Windows 11 em alemão.">
+    <div><p class="kicker">No atendimento</p><h2>Qual Windows este computador tem?</h2></div>
+    <div class="split">
+      <ul class="ways stagger">
+        <li><strong>Nos três: winver</strong>Aperte <kbd>Windows</kbd> + <kbd>R</kbd>, digite <b>winver</b> e aperte <kbd>Enter</kbd>. Abre a janela Sobre o Windows.</li>
+        <li class="is-w11" style="--c:var(--w11)"><strong>Windows 11 e 10</strong>Iniciar › Configurações › Sistema › Sobre.</li>
+        <li class="is-w7" style="--c:var(--w7)"><strong>Windows 7</strong>Botão direito em Computador › Propriedades.</li>
+      </ul>
+      <figure><img src="img/w11-winver.jpg" alt="Janela Sobre o Windows mostrando Windows 11" /><figcaption>Janela Sobre o Windows (winver): print real de um Windows 11 em alemão</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="slide center" data-note="Encerramento. No OSLab, ao recarregar a página aparece a tela azul Escolher um sistema operacional: escolham Windows 10 ou Windows 7 e façam a trilha de 15 missões daquele Windows.">
+    <div class="stagger">
+      <p class="kicker">Agora é com vocês</p>
+      <h2 style="font-size:min(4.6vw,7.4vh)">Pratique os três no OSLab</h2>
+      <p class="lead" style="margin-top:2vh">Abra <span class="url">fernandobalbino.github.io<span>/OSLab</span></span>, recarregue a página e escolha o Windows na tela azul <b>Escolher um sistema operacional</b>.</p>
+      <div class="trio">
+        <article class="is-w11"><svg class="logo"><use href="#logo-w11"/></svg><div><strong>Windows 11</strong><small>o OSLab de sempre, com todas as trilhas</small></div></article>
+        <article class="is-w10"><svg class="logo"><use href="#logo-w10"/></svg><div><strong>Windows 10</strong><small>trilha Windows 10 na prática: 15 missões</small></div></article>
+        <article class="is-w7"><img class="logo" src="../assets/win7/flag.png" alt="" /><div><strong>Windows 7</strong><small>trilha Windows 7 na prática: 15 missões</small></div></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<aside class="notes" id="notes" hidden><small>Notas da aula</small><span id="note-text"></span></aside>
+<footer class="bottom">
+  <button class="notes-btn" id="notes-btn" type="button" aria-expanded="false">Notas da aula (N)</button>
+  <nav class="dots" id="dots" aria-label="Slides"></nav>
+  <button class="nav" id="prev" type="button" aria-label="Slide anterior">←</button>
+  <span class="count" id="count"></span>
+  <button class="nav next" id="next" type="button" aria-label="Próximo slide">→</button>
+</footer>
+
+<script>
+(() => {
+  // setas sobre os prints: [alvo x, alvo y, rótulo x, rótulo y, texto], em pixels do print original
+  const PINS = {
+    w11: { w: 724, h: 406, pins: [
+      [278, 397, 118, 352, "Botão Iniciar no centro"],
+      [318, 397, 600, 352, "Pesquisar"],
+      [16, 396, 86, 292, "Widgets: clima e notícias"],
+      [238, 97, 104, 118, "Fixados: os apps preferidos"],
+      [240, 233, 104, 214, "Todos: apps por categoria"],
+      [516, 62, 622, 62, "Cantos arredondados"],
+      [670, 397, 630, 268, "Wi-Fi, som e bateria juntos<small>Configurações rápidas</small>"],
+    ] },
+    w10: { w: 724, h: 407, pins: [
+      [9, 399, 390, 362, "Botão Iniciar"],
+      [62, 399, 390, 318, "Caixa de pesquisa na barra"],
+      [28, 187, 390, 176, "Lista de apps com letras"],
+      [180, 205, 390, 226, "Blocos"],
+      [157, 399, 390, 272, "Visão de Tarefas"],
+      [650, 132, 492, 96, "Central de Ações<small>notificações</small>"],
+      [632, 318, 524, 248, "Botões rápidos<small>Wi-Fi, Modo avião...</small>"],
+    ] },
+    w7: { w: 640, h: 480, pins: [
+      [16, 16, 112, 40, "Lixeira"],
+      [165, 340, 396, 238, "Coluna da direita<small>Documentos, Computador, Painel de Controle</small>"],
+      [28, 425, 330, 330, "Todos os Programas"],
+      [62, 444, 330, 382, "Pesquisar programas e arquivos"],
+      [14, 469, 330, 430, "Botão Iniciar (a bola)"],
+      [575, 469, 556, 378, "Área de notificação e relógio"],
+      [636, 469, 590, 300, "Mostrar área de trabalho"],
+    ] },
+    w11bar: { w: 724, h: 20, pins: [[14, 10, 70, -40, "Widgets"], [278, 10, 278, -40, "Iniciar no centro"], [312, 10, 430, -40, "Pesquisar"], [672, 10, 640, -40, "Configurações rápidas"]] },
+    w10bar: { w: 724, h: 16, pins: [[9, 8, 40, -32, "Iniciar"], [62, 8, 210, -32, "Digite aqui para pesquisar"], [157, 8, 380, -32, "Visão de Tarefas"], [650, 8, 600, -32, "Área de notificação"], [712, 8, 712, -32, "Central de Ações"]] },
+    w7bar: { w: 800, h: 40, pins: [[28, 20, 60, -60, "Botão Iniciar (bola)"], [150, 20, 250, -60, "Programas fixados"], [275, 20, 430, -60, "Programa aberto"], [700, 20, 620, -60, "Área de notificação"], [794, 20, 780, -60, "Mostrar área de trabalho"]] },
+  };
+  const NS = "http://www.w3.org/2000/svg";
+  document.querySelectorAll(".shot[data-shot]").forEach((fig) => {
+    const spec = PINS[fig.dataset.shot];
+    if (!spec) return;
+    const { w, h, pins } = spec, u = w / 724; // tamanho das setas proporcional ao print
+    fig.style.setProperty("--ar", `${w} / ${h}`);
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    svg.setAttribute("aria-hidden", "true");
+    const id = `head-${fig.dataset.shot}`;
+    svg.innerHTML = `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="${11 * u}" markerHeight="${11 * u}" orient="auto"><path d="M0 0 10 5 0 10z" fill="#ffd23f"/></marker></defs>`;
+    pins.forEach(([tx, ty, lx, ly, text], i) => {
+      const r = 7 * u, dx = tx - lx, dy = ty - ly, len = Math.hypot(dx, dy) || 1;
+      const ex = tx - (dx / len) * (r + 3 * u), ey = ty - (dy / len) * (r + 3 * u);
+      const g = document.createElementNS(NS, "g");
+      g.setAttribute("class", "arrow"); g.style.setProperty("--i", i);
+      g.innerHTML = `<line class="under" x1="${lx}" y1="${ly}" x2="${ex}" y2="${ey}" stroke-width="${4.6 * u}"/><line class="line" x1="${lx}" y1="${ly}" x2="${ex}" y2="${ey}" stroke-width="${2.2 * u}" marker-end="url(#${id})"/><circle class="ring" cx="${tx}" cy="${ty}" r="${r}" stroke-width="${2.2 * u}" style="--i:${i}"/>`;
+      svg.append(g);
+      const label = document.createElement("span");
+      label.className = "pin"; label.innerHTML = text;
+      label.style.cssText = `--lx:${lx / w};--ly:${ly / h};--i:${i}`;
+      fig.append(label);
+    });
+    fig.append(svg);
+  });
+
+  const slides = [...document.querySelectorAll(".slide")];
+  const dots = document.getElementById("dots"), count = document.getElementById("count");
+  const prev = document.getElementById("prev"), next = document.getElementById("next");
+  const notes = document.getElementById("notes"), noteText = document.getElementById("note-text"), notesBtn = document.getElementById("notes-btn");
+  let index = 0;
+  slides.forEach((_, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `Ir para o slide ${i + 1}`); b.addEventListener("click", () => go(i)); dots.appendChild(b); });
+  function go(i) {
+    const to = Math.max(0, Math.min(slides.length - 1, i)), back = to < index;
+    slides.forEach((s, n) => { s.classList.toggle("is-on", n === to); s.classList.toggle("is-back", back && n !== to); s.setAttribute("aria-hidden", n !== to); });
+    [...dots.children].forEach((d, n) => { d.classList.toggle("on", n === to); d.setAttribute("aria-current", n === to ? "step" : "false"); });
+    index = to;
+    count.innerHTML = `<b>${String(to + 1).padStart(2, "0")}</b> / ${slides.length}`;
+    prev.disabled = to === 0; next.disabled = to === slides.length - 1;
+    noteText.textContent = slides[to].dataset.note || "";
+    history.replaceState(null, "", `#${to + 1}`);
+  }
+  prev.addEventListener("click", () => go(index - 1));
+  next.addEventListener("click", () => go(index + 1));
+  notesBtn.addEventListener("click", () => toggleNotes());
+  function toggleNotes() { notes.hidden = !notes.hidden; notesBtn.setAttribute("aria-expanded", String(!notes.hidden)); }
+  document.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(index + 1); }
+    if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(index - 1); }
+    if (e.key === "Home") go(0);
+    if (e.key === "End") go(slides.length - 1);
+    if (e.key.toLowerCase() === "n") toggleNotes();
+    if (e.key.toLowerCase() === "f") fullscreen();
+  });
+  let startX = null;
+  document.getElementById("deck").addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  document.getElementById("deck").addEventListener("touchend", (e) => { if (startX === null) return; const dx = e.changedTouches[0].clientX - startX; if (Math.abs(dx) > 60) go(index + (dx < 0 ? 1 : -1)); startX = null; });
+  function fullscreen() { if (document.fullscreenElement) document.exitFullscreen?.(); else document.documentElement.requestFullscreen?.().catch(() => {}); }
+  document.getElementById("fs").addEventListener("click", fullscreen);
+  go(Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+})();
+</script>
+</body>
+</html>

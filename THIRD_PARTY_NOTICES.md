@@ -80,6 +80,23 @@ O OSLab não é afiliado à Microsoft. A interface é uma simulação educaciona
 - `assets/w10lab/prints/*.jpg`: capturas do próprio simulador OSLab, feitas para a trilha Windows 10 na prática. `assets/w10lab/trail-icon.svg`: desenhado para o OSLab.
 - Os ícones, glifos, imagens e o logotipo do Windows são propriedade da Microsoft e aparecem aqui só para simular fielmente o Windows 10 em uma atividade educacional sem fins lucrativos.
 
+## Simulador do Windows 7
+
+- `css/win7.css`: cores, degradês e medidas dos botões, menus e janelas baseados no [7.css](https://github.com/khang-nd/7.css) (MIT, © 2021 Khang Nguyen Duy). `assets/win7/caption/*.png`: botões de minimizar, maximizar, restaurar e fechar do mesmo 7.css (`gui/icon`).
+- `assets/win7/icons/*.png`: ícones do Windows 7 (Computador, pastas, Lixeira, Windows Explorer, Bloco de Notas, Painel de Controle, Central de Ações e outros) convertidos dos arquivos `.ico` extraídos do Windows 7 e publicados em [visnalize/resources](https://github.com/visnalize/resources) (do autor do Win7 Simu).
+- `assets/win7/orb.png` (bola do Iniciar) e `assets/win7/flag.png` (bandeira): do tema [B00merang-Artwork/Windows-7](https://github.com/B00merang-Artwork/Windows-7).
+- `assets/win7/wallpapers/harmony.jpg` (papel de parede padrão) e `logon.jpg` (fundo do logon): imagens do Windows 7 baixadas da Windows Wallpaper Wiki (`static.wikitide.net/windowswallpaperwiki`).
+- `assets/w7lab/prints/*.jpg`: capturas do próprio simulador OSLab, feitas para a trilha Windows 7 na prática. `assets/w7lab/trail-icon.svg` e `assets/win10/bootmgr-win7.svg`: desenhados para o OSLab.
+- Os ícones, imagens e o logotipo do Windows são propriedade da Microsoft e aparecem aqui só para simular fielmente o Windows 7 em uma atividade educacional sem fins lucrativos.
+
+## Slides Windows 11, 10 e 7
+
+- `slidewindows/img/w11-desktop.jpg`, `w11-start.jpg` e `w11-taskbar.jpg`: recortes de [File:Windows 11 Desktop.png](https://en.wikipedia.org/wiki/File:Windows_11_Desktop.png) (Wikipédia em inglês, captura de tela não livre usada sob uso justo).
+- `slidewindows/img/w10-desktop.jpg`, `w10-start.jpg` e `w10-taskbar.jpg`: recortes de [File:Windows 10 desktop.png](https://en.wikipedia.org/wiki/File:Windows_10_desktop.png) (Wikipédia em inglês, uso justo).
+- `slidewindows/img/w7-desktop.jpg` e `w7-start.jpg`: recortes de [File:Windows 7 SP1 screenshot.png](https://en.wikipedia.org/wiki/File:Windows_7_SP1_screenshot.png); `w7-taskbar.jpg`: [File:Windows 7 Taskbar.png](https://en.wikipedia.org/wiki/File:Windows_7_Taskbar.png) (Wikipédia em inglês, uso justo).
+- `slidewindows/img/w11-winver.jpg`: recorte de [File:Win11ScreenshotMenu.png](https://commons.wikimedia.org/wiki/File:Win11ScreenshotMenu.png) (Wikimedia Commons, marcado como domínio público; captura da Microsoft).
+- As imagens foram ampliadas e convertidas para JPEG. São capturas de tela do Windows, propriedade da Microsoft, usadas só para comparar as versões em uma aula sem fins lucrativos.
+
 ## Microsoft Store do OSLab
 
 - `assets/store/*-icon.webp`, `*-poster.webp`, `*-hero.webp` e `*-shot*.webp`: ícones, pôsteres, imagens de destaque e capturas de tela dos produtos, baixados do catálogo público da Microsoft Store para o Brasil (`displaycatalog.mp.microsoft.com` e `storeedgefd.dsx.mp.microsoft.com`) em 22/11/2026 e convertidos para WebP menores. Título, editor, categoria, nota e preço também vêm desse catálogo (`js/store/store-catalog.js`).

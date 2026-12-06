@@ -25,7 +25,12 @@
     ["seguranca-manutencao", "Segurança e Manutenção"], ["sistema", "Sistema"], ["solucao-problemas", "Solução de problemas"],
     ["som", "Som"], ["teclado", "Teclado"], ["telefone-modem", "Telefone e Modem"],
   ];
-  const itemName = (id) => ITEMS.find(([key]) => key === id)?.[1] || id;
+  // Windows 7: os mesmos itens com os nomes da época, sem os que vieram depois (Histórico de Arquivos, Espaços de Armazenamento...)
+  const w7 = () => Boolean(O.win7?.isActive?.());
+  const W7_NAMES = { firewall: "Firewall do Windows", "seguranca-manutencao": "Central de Ações", "opcoes-explorador": "Opções de Pasta", "barra-tarefas": "Barra de Tarefas e Menu Iniciar", backup: "Backup e Restauração", "solucao-problemas": "Solução de Problemas" };
+  const W7_HIDE = new Set(["historico-arquivos", "espacos-armazenamento", "pastas-trabalho"]);
+  const itemName = (id) => (w7() && W7_NAMES[id]) || ITEMS.find(([key]) => key === id)?.[1] || id;
+  const shownItems = () => ITEMS.filter(([id]) => !(w7() && W7_HIDE.has(id))).map(([id]) => [id, itemName(id)]);
 
   // categorias da página inicial: links com "!" na frente levam o escudo do Controle de Conta de Usuário
   const CATS = [
@@ -85,7 +90,20 @@
       ["reconhecimento-fala", "Reconhecimento de Fala", ["Iniciar o reconhecimento de fala", "Configurar um microfone"]],
     ],
   };
-  const catOf = (id) => CATS.find((cat) => cat.id === id);
+  const W7_CATS = {
+    sistema: ["Sistema e Segurança", "Verificar o status do computador", "Fazer backup do computador", "Localizar e corrigir problemas"],
+    rede: ["Rede e Internet", "Exibir o status e as tarefas da rede", "Escolher opções de grupo doméstico e de compartilhamento"],
+    hardware: ["Hardware e Sons", "Exibir impressoras e dispositivos", "Adicionar um dispositivo"],
+    programas: ["Programas", "Desinstalar um programa"],
+    contas: ["Contas de Usuário e Segurança Familiar", "!Adicionar ou remover contas de usuário", "Configurar a Proteção para a Família para qualquer usuário"],
+    aparencia: ["Aparência e Personalização", "Alterar o tema", "Alterar a tela de fundo da área de trabalho", "Ajustar a resolução da tela"],
+    relogio: ["Relógio, Idioma e Região", "Alterar teclados ou outros métodos de entrada", "Alterar idioma de exibição"],
+    acesso: ["Facilidade de Acesso", "Permitir que o Windows sugira configurações", "Otimizar a exibição visual"],
+  };
+  const catList = () => (w7() ? CATS.map((cat) => ({ ...cat, title: W7_CATS[cat.id][0], links: W7_CATS[cat.id].slice(1) })) : CATS);
+  const catOf = (id) => catList().find((cat) => cat.id === id);
+  const pageEntries = (id) => PAGES[id].filter(([icon]) => !(w7() && W7_HIDE.has(icon))).map(([icon, title, links]) => [icon, (w7() && W7_NAMES[icon]) || title, links]);
+  const heading = () => `${w7() ? "Ajustar" : "Ajuste"} as configurações do computador`;
 
   // o que cada link ou item abre no OSLab (o resto mostra um aviso)
   const ACTIONS = {
@@ -93,7 +111,7 @@
     "Exibir o status e as tarefas da rede": "central-rede", "Central de Rede e Compartilhamento": "central-rede", "central-rede": "central-rede",
     "Sistema": "about", "sistema": "about", "Exibir quantidade de RAM e velocidade do processador": "about", "Ver o nome deste computador": "about",
     "Gerenciador de Dispositivos": "devicemanager", "gerenciador-dispositivos": "devicemanager",
-    "Alterar o tipo de conta": "accounts", "Contas de Usuário": "accounts", "contas-usuario": "accounts", "Remover contas de usuário": "accounts",
+    "Alterar o tipo de conta": "accounts", "Adicionar ou remover contas de usuário": "accounts", "Contas de Usuário": "accounts", "contas-usuario": "accounts", "Remover contas de usuário": "accounts",
     "Ajustar o volume do sistema": "sound", "Som": "sound", "som": "sound", "Gerenciar dispositivos de áudio": "sound",
   };
 
@@ -112,6 +130,7 @@
     if (v === "features") parts.push(["programas", "Programas"], ["features", "Programas e Recursos"]);
     if (v === "central-rede") parts.push(["rede", "Rede e Internet"], ["central-rede", "Central de Rede e Compartilhamento"]);
     if (v === "search") parts.push(["search", "Resultados da pesquisa"]);
+    if (v === "sistema7") parts.push(["sistema", catOf("sistema").title], ["sistema7", "Sistema"]);
     return parts;
   }
   function barMarkup(record) {
@@ -123,21 +142,21 @@
     return `<div class="cpl-viewby"><span>Exibir por:</span><button type="button" class="cpl-link" data-cpl-viewby-menu aria-haspopup="true" aria-expanded="${record.cplMenu ? "true" : "false"}">${VIEW_LABEL[by]}${glyph("chevron-down-small")}</button>${record.cplMenu ? `<div class="cpl-menu" role="menu">${Object.entries(VIEW_LABEL).map(([key, label]) => `<button type="button" role="menuitemradio" aria-checked="${key === by}" data-cpl-viewby="${key}"><b>${key === by ? "●" : ""}</b>${label}</button>`).join("")}</div>` : ""}</div>`;
   }
   function sideMarkup(active) {
-    return `<nav class="cpl-side" aria-label="Painel de Controle"><button type="button" class="cpl-link" data-cpl-go="home">Início do Painel de Controle</button>${CATS.map((cat) => (cat.id === active ? `<strong>${safe(cat.title)}</strong>` : `<button type="button" class="cpl-link" data-cpl-go="${cat.id}">${safe(cat.title)}</button>`)).join("")}</nav>`;
+    return `<nav class="cpl-side" aria-label="Painel de Controle"><button type="button" class="cpl-link" data-cpl-go="home">Início do Painel de Controle</button>${catList().map((cat) => (cat.id === active ? `<strong>${safe(cat.title)}</strong>` : `<button type="button" class="cpl-link" data-cpl-go="${cat.id}">${safe(cat.title)}</button>`)).join("")}</nav>`;
   }
 
   function homeMarkup(record) {
     const col = (cats) => cats.map((cat) => `<article class="cpl-cat${cat.id === "programas" ? highlighted("uninstall-button") : ""}"><img src="${A}cat/${cat.icon}.png" alt="" /><div><button type="button" class="cpl-title" data-cpl-go="${cat.id}">${safe(cat.title)}</button>${cat.links.map((text) => link(text)).join("")}</div></article>`).join("");
-    return `<div class="cpl-page cpl-home"><header><h1>Ajuste as configurações do computador</h1>${viewByMarkup(record)}</header><div class="cpl-cats"><div>${col(CATS.slice(0, 4))}</div><div>${col(CATS.slice(4))}</div></div></div>`;
+    return `<div class="cpl-page cpl-home"><header><h1>${heading()}</h1>${viewByMarkup(record)}</header><div class="cpl-cats"><div>${col(catList().slice(0, 4))}</div><div>${col(catList().slice(4))}</div></div></div>`;
   }
   function allMarkup(record) {
     const small = record.cplViewBy === "pequenos";
-    const sorted = [...ITEMS].sort((a, b) => a[1].localeCompare(b[1], "pt-BR"));
-    return `<div class="cpl-page cpl-all"><header><h1>Ajuste as configurações do computador</h1>${viewByMarkup(record)}</header><div class="cpl-grid ${small ? "is-small" : "is-large"}">${sorted.map(([id, name]) => `<button type="button" class="cpl-item${id === "programas-recursos" ? highlighted("uninstall-button") : ""}" data-cpl-item="${id}"><img src="${A}items/${id}-${small ? 16 : 32}.png" alt="" /><span>${safe(name)}</span></button>`).join("")}</div></div>`;
+    const sorted = shownItems().sort((a, b) => a[1].localeCompare(b[1], "pt-BR"));
+    return `<div class="cpl-page cpl-all"><header><h1>${heading()}</h1>${viewByMarkup(record)}</header><div class="cpl-grid ${small ? "is-small" : "is-large"}">${sorted.map(([id, name]) => `<button type="button" class="cpl-item${id === "programas-recursos" ? highlighted("uninstall-button") : ""}" data-cpl-item="${id}"><img src="${A}items/${id}-${small ? 16 : 32}.png" alt="" /><span>${safe(name)}</span></button>`).join("")}</div></div>`;
   }
   function categoryMarkup(record) {
     const cat = catOf(record.controlView);
-    return `<div class="cpl-split">${sideMarkup(cat.id)}<div class="cpl-page cpl-cat-page">${PAGES[cat.id].map(([icon, title, links]) => `<article class="cpl-entry${title === "Programas e Recursos" ? highlighted("uninstall-button") : ""}"><img src="${A}items/${icon}-32.png" alt="" /><div><button type="button" class="cpl-title" data-cpl-link="${safe(title)}" data-cpl-item="${icon}">${safe(title)}</button><p>${links.map((text) => link(text)).join('<span class="cpl-pipe">|</span>')}</p></div></article>`).join("")}</div></div>`;
+    return `<div class="cpl-split">${sideMarkup(cat.id)}<div class="cpl-page cpl-cat-page">${pageEntries(cat.id).map(([icon, title, links]) => `<article class="cpl-entry${title === "Programas e Recursos" ? highlighted("uninstall-button") : ""}"><img src="${A}items/${icon}-32.png" alt="" /><div><button type="button" class="cpl-title" data-cpl-link="${safe(title)}" data-cpl-item="${icon}">${safe(title)}</button><p>${links.map((text) => link(text)).join('<span class="cpl-pipe">|</span>')}</p></div></article>`).join("")}</div></div>`;
   }
   function searchMarkup(record) {
     const q = String(record.cplQuery || "").trim(); const fold = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -172,16 +191,24 @@
     return `<div class="cpl-split">${side}<div class="cpl-page cpl-features programs-features"><h1>Desinstalar ou alterar um programa</h1><p>Para desinstalar um programa, selecione-o na lista e clique em Desinstalar, Alterar ou Reparar.</p><div class="cpl-cmd programs-command${highlighted("uninstall-button")}"><button type="button" class="cpl-organize">Organizar ${glyph("chevron-down-small")}</button><button type="button" data-program-uninstall ${canRemove && !record.uninstalling ? "" : "disabled"}>${record.uninstalling ? "Desinstalando..." : "Desinstalar"}</button></div>${record.uninstalling ? `<div class="uninstall-progress"><i></i><span>Aguarde enquanto ${safe(O.software.getProgram(record.uninstalling)?.name || "o programa")} é desinstalado...</span></div>` : ""}<div class="cpl-table">${table}</div>${details}</div></div>`;
   }
 
+  /** Windows 7: Sistema ("Exibir informações básicas sobre o computador"), aberto por Computador › Propriedades */
+  function system7Markup() {
+    const row = (key, value) => `<dt>${key}</dt><dd>${value}</dd>`;
+    const side = `<nav class="cpl-side"><button type="button" class="cpl-link" data-cpl-go="home">Início do Painel de Controle</button>${link("!Gerenciador de Dispositivos")}${link("!Configurações remotas")}${link("!Proteção do sistema")}${link("!Configurações avançadas do sistema")}<small class="cpl-see">Consulte também</small>${link("Central de Ações")}${link("Windows Update")}${link("Informações e Ferramentas de Desempenho")}</nav>`;
+    return `<div class="cpl-split">${side}<div class="cpl-page cpl-system7"><h1>Exibir informações básicas sobre o computador</h1><h2>Edição do Windows</h2><div class="cpl-sys-edition"><dl class="cpl-sys">${row("", "Windows 7 Ultimate")}${row("", "Copyright © 2009 Microsoft Corporation. Todos os direitos reservados.")}${row("", "Service Pack 1")}</dl><img src="assets/win7/flag.png" alt="Windows 7" /></div><h2>Sistema</h2><dl class="cpl-sys">${row("Classificação:", '<span class="cpl-wei">5,9</span> Índice de Experiência do Windows')}${row("Processador:", "Intel(R) Core(TM) i5-2400 CPU @ 3.10GHz&nbsp;&nbsp;3.10 GHz")}${row("Memória instalada (RAM):", "4,00 GB (utilizável: 3,90 GB)")}${row("Tipo de sistema:", "Sistema Operacional de 64 Bits")}${row("Caneta e Toque:", "Nenhuma Entrada à Caneta ou por Toque disponível para este vídeo")}</dl><h2>Configurações de nome do computador, domínio e grupo de trabalho</h2><dl class="cpl-sys">${row("Nome do computador:", "OSLAB-ALUNO")}${row("Nome completo do computador:", "OSLAB-ALUNO")}${row("Descrição do computador:", "")}${row("Grupo de trabalho:", "WORKGROUP")}</dl>${link("!Alterar configurações", " cpl-sys-change")}<h2>Ativação do Windows</h2><dl class="cpl-sys">${row("", "O Windows está ativado")}${row("Identificação do Produto:", "00426-OEM-8992662-00006")}</dl></div></div>`;
+  }
+
   function contentMarkup(record) {
     const v = record.controlView;
     if (v === "features") return featuresMarkup(record);
+    if (v === "sistema7") return system7Markup();
     if (v === "central-rede") return networkMarkup(record);
     if (v === "search") return searchMarkup(record);
     if (catOf(v)) return categoryMarkup(record);
     if (v === "all") return allMarkup(record);
     return homeMarkup(record);
   }
-  const ADDRESS = { features: "Painel de Controle › Programas › Programas e Recursos", "central-rede": "Painel de Controle › Rede e Internet › Central de Rede e Compartilhamento", all: "Painel de Controle › Todos os Itens do Painel de Controle", search: "Painel de Controle › Resultados da pesquisa" };
+  const ADDRESS = { sistema7: "Painel de Controle › Sistema e Segurança › Sistema", features: "Painel de Controle › Programas › Programas e Recursos", "central-rede": "Painel de Controle › Rede e Internet › Central de Rede e Compartilhamento", all: "Painel de Controle › Todos os Itens do Painel de Controle", search: "Painel de Controle › Resultados da pesquisa" };
 
   function render(record) {
     if (!record.cplHistory) {
@@ -211,6 +238,7 @@
     const action = ACTIONS[key] || ACTIONS[label];
     O.events.emit("control-panel:link", { text: label || key, action: action || null }, "controlPanel");
     if (action === "features" || action === "central-rede") return go(record, action);
+    if (action === "about" && w7()) return go(record, "sistema7");
     if (action === "about") return O.shell.openSettings(O.win10?.isActive?.() ? "w10-about" : "system");
     if (action === "accounts") return O.shell.openSettings("other-users");
     if (action === "sound") return O.shell.openSettings("sound");
@@ -282,5 +310,5 @@
     });
   }
 
-  O.controlPanel = { render, ITEMS, CATS, PAGES };
+  O.controlPanel = { render, go, ITEMS, CATS, PAGES };
 })(window);
