@@ -84,6 +84,8 @@
       }, { once: true });
     },
     map: Object.freeze({ ...iconMap }),
+    /** o modo Windows 10 troca os ícones de arquivo e pasta pelos do Windows 10 */
+    override(map) { Object.assign(iconMap, map); },
   };
 
   OSLab.diagnostics = OSLab.diagnostics || [];

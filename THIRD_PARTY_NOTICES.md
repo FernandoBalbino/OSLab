@@ -67,6 +67,16 @@ O OSLab não é afiliado à Microsoft. A interface é uma simulação educaciona
 - São propriedade da Microsoft e aparecem aqui só para simular fielmente o Windows 11 em uma atividade educacional sem fins lucrativos, como os ícones do Gerenciador de Dispositivos.
 - Os botões da barra de comandos do Explorador (`assets/icons/taskmanager/fluent/fx-*.svg`) vêm do pacote Fluent UI System Icons (MIT), listado acima.
 
+## Simulador do Windows 10
+
+- `assets/win10/icons/*.png`: ícones do Windows 10 (Este Computador, pastas, Lixeira, Explorador, Bloco de Notas, Painel de Controle, Prompt de Comando e outros) do pacote [B00merang-Artwork/Windows-10](https://github.com/B00merang-Artwork/Windows-10) (GPL-3.0), que reúne os ícones extraídos do próprio Windows 10. O ícone do Gerenciador de Tarefas vem de [FadeMind/W-ICO](https://github.com/FadeMind/W-ICO), extraído dos arquivos do Windows.
+- `assets/win10/glyphs/*.svg`: glifos da fonte Segoe MDL2 Assets do Windows 10 (Wi-Fi, volume, bateria, Central de Ações, botões de janela etc.), convertidos em SVG.
+- `assets/win10/icons/settings.svg` e `settings-light.svg`: a engrenagem da Segoe MDL2 Assets sobre o azul `#0078d7` do bloco de Configurações.
+- `assets/win10/wallpapers/img0.jpg` (papel de parede “Hero” padrão) e `lockscreen.jpg` (tela de bloqueio): imagens do Windows 10 baixadas da Windows Wallpaper Wiki (`static.wikitide.net/windowswallpaperwiki`). `lockscreen-blur.jpg` é a mesma imagem desfocada para a tela de entrada.
+- `assets/win10/fonts/selawk*.woff2`: fonte Selawik da Microsoft (SIL Open Font License 1.1, texto em `assets/win10/fonts/OFL-Selawik.txt`), substituta métrica da Segoe UI para Chromebooks.
+- `assets/win10/logo-boot.svg`, `start.svg`, `bootmgr-win10.svg`, `bootmgr-win11.svg`, `icons/quick-access.svg` e o ícone da Microsoft Store: redesenhados para o OSLab a partir do logotipo do Windows e dos ícones originais.
+- Os ícones, glifos, imagens e o logotipo do Windows são propriedade da Microsoft e aparecem aqui só para simular fielmente o Windows 10 em uma atividade educacional sem fins lucrativos.
+
 ## Microsoft Store do OSLab
 
 - `assets/store/*-icon.webp`, `*-poster.webp`, `*-hero.webp` e `*-shot*.webp`: ícones, pôsteres, imagens de destaque e capturas de tela dos produtos, baixados do catálogo público da Microsoft Store para o Brasil (`displaycatalog.mp.microsoft.com` e `storeedgefd.dsx.mp.microsoft.com`) em 22/11/2026 e convertidos para WebP menores. Título, editor, categoria, nota e preço também vêm desse catálogo (`js/store/store-catalog.js`).

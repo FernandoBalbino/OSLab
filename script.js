@@ -559,7 +559,7 @@
     renderInstalledStartApps();
     updateClock();
     launchStartupApps();
-    if (!state.themeChosen) window.setTimeout(showThemeChooser, 600);
+    if (!state.themeChosen && !OSLab.win10?.isActive()) window.setTimeout(showThemeChooser, 600);
     if (!missionsResumed) {
       missionsResumed = true;
       OSLab.missions.resumeAfterBoot();
@@ -647,7 +647,7 @@
     sessionStorage.removeItem(BOOT_KEY);
     const seconds = OSLab.processManager.estimateBootTime();
     if (bootInfo) bootInfo.seconds = seconds;
-    const screen = powerScreen(`<img class="boot-logo" src="logow11.png" alt="Windows" />${spinner}<p class="boot-status" data-boot-status aria-live="polite"></p>`);
+    const screen = powerScreen(`<img class="boot-logo" src="${OSLab.win10?.isActive() ? "assets/win10/logo-boot.svg" : "logow11.png"}" alt="Windows" />${spinner}<p class="boot-status" data-boot-status aria-live="polite"></p>`);
     screen.classList.add("is-boot");
     loginScreen.classList.add("is-booting");
     const status = screen.querySelector("[data-boot-status]");
@@ -658,7 +658,9 @@
       else status.textContent = `Preparando o OSLab ${percent(done, total)}%`;
     };
     const minimum = new Promise((resolve) => window.setTimeout(resolve, bootInfo ? Math.min(6500, 1400 + seconds * 90) : 2400));
-    const check = new Promise((resolve) => document.addEventListener("DOMContentLoaded", () => Promise.resolve(window.OSLabPWA?.check?.(progress) || { status: "unsupported" }).then(resolve, () => resolve({ status: "failed" })), { once: true }));
+    // o menu de inicialização pode segurar o boot até depois do DOMContentLoaded: aí a verificação começa na hora
+    const domReady = document.readyState === "loading" ? new Promise((resolve) => document.addEventListener("DOMContentLoaded", resolve, { once: true })) : Promise.resolve();
+    const check = domReady.then(() => Promise.resolve(window.OSLabPWA?.check?.(progress) || { status: "unsupported" }).catch(() => ({ status: "failed" })));
     const limit = new Promise((resolve) => window.setTimeout(() => resolve({ status: "slow" }), 45000));
     Promise.all([minimum, Promise.race([check, limit])]).then(([, result]) => {
       if (result?.status === "updating") { status.textContent = "Reiniciando"; window.setTimeout(() => window.location.reload(), 8000); return; }
@@ -712,6 +714,7 @@
 
     const result = await OSLab.users.authenticate(OSLab.users.getSelected().id, passwordInput.value);
     if (!result.ok) {
+      if (OSLab.win10?.isActive()) { OSLab.win10.loginError(); return; }
       loginMessage.textContent = "Senha incorreta. Tente novamente.";
       loginMessage.classList.add("is-error");
       passwordInput.select();
@@ -719,6 +722,7 @@
     }
 
     void requestFullscreen();
+    if (OSLab.win10?.isActive()) { OSLab.win10.welcome().then(showDesktop); return; }
     showDesktop();
   });
 
@@ -726,9 +730,10 @@
   // Ícones extraídos do Windows 11 (imageres.dll, shell32.dll e explorer.exe); comandos com Fluent UI System Icons.
   const W11 = "assets/icons/win11/";
   const HAS_256 = new Set(["folder", "desktop-folder", "documents-folder", "downloads", "pictures-folder", "music-folder", "videos-folder", "recycle-empty", "recycle-full", "this-pc", "drive-c", "zip", "text", "file", "image-file", "users-folder", "file-explorer"]);
-  const winIcon = (name, size = 48) => `${W11}${name}-${size === 256 && !HAS_256.has(name) ? 48 : size}.png`;
+  const W10 = "assets/win10/icons/"; // modo Windows 10: os mesmos nomes no conjunto do Windows 10 (todos têm 16/48/256)
+  const winIcon = (name, size = 48) => (document.documentElement.dataset.os === "win10" ? (name === "home" ? `${W10}quick-access.svg` : `${W10}${name}-${size}.png`) : `${W11}${name}-${size === 256 && !HAS_256.has(name) ? 48 : size}.png`);
   // ícone de arquivo em tamanho grande: troca -48 por -256 quando o Windows tem a versão grande
-  const sizedIcon = (src, size) => { const name = String(src).startsWith(W11) && String(src).match(/win11\/(.+)-48\.png$/)?.[1]; return name ? winIcon(name, size) : src; };
+  const sizedIcon = (src, size) => { const name = (String(src).startsWith(W11) || String(src).startsWith(W10)) && String(src).match(/\/([a-z0-9-]+)-48\.png$/)?.[1]; return name ? winIcon(name, size) : src; };
   const fxIc = (name) => `<i class="fx-ic" style="-webkit-mask-image:url(assets/icons/taskmanager/fluent/${name}.svg);mask-image:url(assets/icons/taskmanager/fluent/${name}.svg)" aria-hidden="true"></i>`;
   const EXPLORER_APPS = new Set(["explorer", "computer", "recycle"]);
   const isExplorerApp = (record) => EXPLORER_APPS.has(record?.appId);
@@ -1834,6 +1839,7 @@
     persist: saveState,
     notify(title, message, kind = "info") { return OSLab.ui.notify(title, message, kind); },
     closeFlyouts,
+    power(kind) { if (kind === "sleep") sleepComputer(); else powerOff(kind); },
     getRunnableApps() { return Object.entries(appDefinitions).filter(([id]) => !["computer", "recycle", "texteditor"].includes(id)).map(([id, app]) => ({ id, title: app.title, icon: app.icon })); },
   };
 
@@ -2256,7 +2262,7 @@
   }
 
   function closeFlyouts(except = null) {
-    [startMenu, searchPanel, quickPanel, calendarPanel, powerMenu, profileMenu, contextMenu, itemContextMenu, taskbarContextMenu].forEach((panel) => {
+    [startMenu, searchPanel, quickPanel, calendarPanel, powerMenu, profileMenu, contextMenu, itemContextMenu, taskbarContextMenu, ...$$(".w10-flyout")].forEach((panel) => {
       if (panel !== except) panel.classList.add("is-hidden");
     });
     startButton.setAttribute("aria-expanded", String(!startMenu.classList.contains("is-hidden")));
@@ -2657,7 +2663,8 @@
   });
   applyAppearance();
   window.OSLabBootAt = Date.now();
-  bootScreen();
+  // menu de inicialização (Windows 11 ou Windows 10) antes do logotipo; ?os=win10 e o reinício pulam o menu
+  (OSLab.win10?.choose?.() || Promise.resolve()).then(bootScreen);
   OSLab.wifiLab.initialize();
   saveState();
   updateClock();
