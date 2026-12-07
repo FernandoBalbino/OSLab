@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1f3b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%95%B5%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<title>Detetive Windows · 7, 10 e 11</title>
+<meta name="description" content="Atividade: descubra as diferenças entre o Windows 7, o Windows 10 e o Windows 11. Feita para celular.">
+<meta property="og:title" content="Detetive Windows · 7, 10 e 11">
+<meta property="og:description" content="9 pistas para descobrir as diferenças entre o Windows 7, 10 e 11. Pode pesquisar na internet!">
+<style>
+@font-face{font-family:"Nunito";src:url("fonts/nunito-latin-wght-normal.woff2") format("woff2");font-weight:200 1000;font-style:normal;font-display:swap}
+:root{
+  --tinta:#1b1f3b;--tinta2:#2c3163;--papel:#f6f1e7;--amarelo:#ffc93c;--amarelo2:#e9a800;
+  --c7:#e0662f;--c7e:#a9461a;--c10:#1f6fd6;--c10e:#134a95;--c11:#7b4fe0;--c11e:#5331a8;
+  --ok:#14945a;--okc:#dff6ea;--erro:#e11d48;--erroc:#ffe4ea;--cinza:#5f6480;--borda:#e8dfcc;--raio:18px;
+  --topo-h:0px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--papel);color:var(--tinta);min-height:100vh;min-height:100dvh;line-height:1.4;font-size:16px;
+  background-image:radial-gradient(circle at 1px 1px,rgba(27,31,59,.08) 1px,transparent 0);background-size:18px 18px;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+b,strong{font-weight:900}
+.t7{color:var(--c7)}.t10{color:var(--c10)}.t11{color:var(--c11)}
+.c7{--cor:var(--c7);--escura:var(--c7e)}.c10{--cor:var(--c10);--escura:var(--c10e)}.c11{--cor:var(--c11);--escura:var(--c11e)}
+
+/* ---------- topo ---------- */
+.topo{position:sticky;top:0;z-index:30;background:var(--tinta);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.topo-linha{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 14px 8px}
+.topo-marca{flex:1;font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topo-pontos{background:var(--tinta2);border-radius:999px;padding:4px 10px;font-weight:800;font-size:15px;white-space:nowrap;transition:transform .2s}
+.topo-pontos.pulo{transform:scale(1.25)}
+.topo-pesq{background:var(--amarelo);color:var(--tinta);font-weight:900;border-radius:999px;padding:5px 11px;font-size:13px;text-decoration:none;white-space:nowrap}
+.trilha{max-width:560px;margin:0 auto;display:flex;gap:4px;padding:0 14px 10px}
+.trilha i{flex:1;height:6px;border-radius:3px;background:#3a3f72}
+.trilha i.feita{background:var(--amarelo)}.trilha i.atual{background:#fff}
+
+main{max-width:560px;margin:0 auto;padding:16px 14px 48px}
+
+/* ---------- comuns ---------- */
+.cartao{background:#fff;border:2px solid var(--borda);border-radius:var(--raio);box-shadow:0 3px 0 var(--borda)}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;background:var(--tinta);color:#fff;box-shadow:0 5px 0 #0a0d27;transition:transform .08s,box-shadow .08s;text-align:center;text-decoration:none}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #0a0d27}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-grande{font-size:19px;padding:16px 18px}
+.btn-amarelo{background:var(--amarelo);color:var(--tinta);box-shadow:0 5px 0 var(--amarelo2)}
+.btn-amarelo:active{box-shadow:0 1px 0 var(--amarelo2)}
+.btn-claro{background:#fff;color:var(--tinta);border:2px solid var(--borda);box-shadow:0 4px 0 var(--borda)}
+.btn-claro:active{box-shadow:0 1px 0 var(--borda)}
+.selo-os{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:999px;background:var(--cor);color:#fff;font-weight:900;font-size:15px;line-height:1}
+
+/* ---------- capa ---------- */
+.capa-topo{text-align:center;padding:8px 4px 4px}
+.capa-lupa{font-size:64px;line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.08))}
+.capa-sobre{display:inline-block;margin-top:10px;background:var(--tinta);color:#fff;font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px;letter-spacing:.3px}
+.capa h1{font-size:42px;line-height:1;margin:12px 0 8px;font-weight:1000;letter-spacing:-.5px}
+.capa h1 span{display:inline-block;background:var(--amarelo);padding:0 10px;border-radius:12px;transform:rotate(-2deg)}
+.capa-sub{font-size:18px;color:#2a2e4f;max-width:420px;margin:0 auto}
+.suspeitos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 18px}
+.suspeito{background:var(--cor);color:#fff;border-radius:16px;padding:12px 6px 10px;text-align:center;box-shadow:0 5px 0 var(--escura)}
+.suspeito b{display:block;font-size:34px;line-height:1}
+.suspeito span{font-size:13px;font-weight:800;opacity:.95}
+.suspeito small{display:block;font-size:11px;font-weight:700;opacity:.85;margin-top:2px}
+.aviso-pesquisa{display:flex;gap:12px;align-items:flex-start;background:#fff6d6;border:3px solid var(--amarelo);border-radius:var(--raio);padding:14px;font-size:15.5px;box-shadow:0 4px 0 var(--amarelo2)}
+.aviso-pesquisa .icone{font-size:30px;line-height:1}
+.aviso-pesquisa big{display:block;font-size:19px;font-weight:1000;margin-bottom:2px}
+.regras{list-style:none;margin:18px 2px;display:grid;gap:8px;font-size:15.5px}
+.regras li{display:flex;gap:10px}
+.campo{display:block;margin:18px 0 14px}
+.campo span{display:block;font-weight:900;margin-bottom:6px}
+.campo input{width:100%;font:inherit;font-size:18px;font-weight:700;padding:14px 14px;border-radius:14px;border:2px solid var(--borda);background:#fff;color:var(--tinta);outline:none}
+.campo input:focus{border-color:var(--tinta)}
+.continuar{padding:14px;margin-top:18px;display:grid;gap:10px}
+.continuar p{font-weight:800}
+
+/* ---------- pista ---------- */
+.pista-cab{margin-bottom:14px}
+.pista-num{display:inline-block;background:var(--tinta);color:var(--amarelo);font-weight:900;font-size:13px;padding:3px 10px;border-radius:999px;letter-spacing:.4px;text-transform:uppercase}
+.pista-cab h2{font-size:27px;line-height:1.1;margin:8px 0 6px;font-weight:1000}
+.missao{font-size:16.5px}
+.como{margin-top:8px;font-size:14px;color:var(--cinza);font-weight:700;background:#fff;border:2px dashed var(--borda);border-radius:12px;padding:7px 10px}
+.pesquisar{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:22px;padding:12px;border-radius:14px;background:#fff6d6;border:2px solid var(--amarelo);color:var(--tinta);text-decoration:none;font-size:15px;text-align:center}
+.pergunta{font-weight:900;font-size:19px;margin:14px 0 10px;text-align:center}
+
+/* quiz */
+.rodada-info{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--cinza);font-size:14px;margin-bottom:10px;min-height:10px}
+.pontinhos{display:flex;gap:6px}
+.pontinhos i{width:10px;height:10px;border-radius:50%;background:#d9d1bf}
+.pontinhos i.feito{background:var(--tinta)}.pontinhos i.agora{background:var(--amarelo);box-shadow:0 0 0 2px var(--tinta)}
+.foto{position:relative;display:block;width:100%;border:0;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 4px 0 rgba(0,0,0,.18);padding:0}
+.foto img{width:100%}
+.foto .lupa-zoom{position:absolute;right:8px;bottom:8px;background:rgba(27,31,59,.85);color:#fff;font-size:12.5px;font-weight:800;padding:4px 9px;border-radius:999px}
+.opcoes{display:grid;gap:10px}
+.opcoes-tela,.opcoes-fala{grid-template-columns:repeat(3,1fr)}
+.op{border:0;border-radius:16px;padding:14px 8px;font-weight:900;font-size:16px;transition:transform .08s,box-shadow .08s,opacity .2s;position:relative}
+.op:active{transform:translateY(4px)}
+.op-os{background:var(--cor);color:#fff;box-shadow:0 5px 0 var(--escura);line-height:1.1}
+.op-os b{display:block;font-size:28px}
+.op-os:active{box-shadow:0 1px 0 var(--escura)}
+.opcoes-mito{grid-template-columns:1fr 1fr}
+.op-mito,.op-verdade{font-size:21px;padding:18px 8px;color:#fff}
+.op-mito{background:#e2485f;box-shadow:0 5px 0 #a12338}
+.op-verdade{background:#18a467;box-shadow:0 5px 0 #0c6b42}
+.op-texto{background:#fff;border:2px solid var(--borda);box-shadow:0 4px 0 var(--borda);text-align:left;font-weight:800;font-size:15.5px;padding:13px 14px 13px 48px;line-height:1.3}
+.op-texto::before{content:attr(data-letra);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;font-size:14px}
+.op.certa{outline:4px solid var(--ok);outline-offset:2px}
+.op.op-texto.certa{background:var(--okc);border-color:var(--ok)}
+.op.errada{outline:4px solid var(--erro);outline-offset:2px}
+.op.op-texto.errada{background:var(--erroc);border-color:var(--erro)}
+.op.apagada{opacity:.35}
+.op:disabled{cursor:default}
+.op.certa::after,.op.errada::after{position:absolute;top:-10px;right:-8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:900}
+.op.certa::after{content:"✓";background:var(--ok)}
+.op.errada::after{content:"✗";background:var(--erro)}
+.conversa{display:flex;gap:12px;align-items:flex-start;margin:6px 0}
+.avatar{flex:none;width:60px;height:60px;border-radius:50%;background:var(--tinta);color:var(--amarelo);display:grid;place-items:center;font-size:30px;font-weight:1000;box-shadow:0 4px 0 #0a0d27;transition:background .3s}
+.avatar.revelado{background:var(--cor);color:#fff;box-shadow:0 4px 0 var(--escura);font-size:24px}
+.balao{position:relative;background:#fff;border:2px solid var(--borda);border-radius:18px;border-top-left-radius:4px;padding:12px 14px;font-size:17px;font-weight:700;box-shadow:0 3px 0 var(--borda)}
+.frase{padding:22px 18px 20px;font-size:20px;font-weight:800;line-height:1.35;position:relative;margin:4px 0 16px;text-align:center}
+.frase .aspas{display:block;font-size:52px;line-height:.6;color:var(--amarelo2);font-family:Georgia,serif;height:24px}
+.cliente{display:flex;gap:12px;align-items:flex-start}
+.cliente-emoji{flex:none;width:62px;height:62px;border-radius:50%;background:#fff;border:2px solid var(--borda);display:grid;place-items:center;font-size:36px}
+.cliente .nome{font-weight:900;font-size:15px;margin:2px 0 6px;color:var(--cinza)}
+.opcoes-tecnico{margin-top:4px}
+
+/* ligar */
+.pecas{position:sticky;top:calc(var(--topo-h) + 6px);z-index:5;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px;background:rgba(246,241,231,.96);border-radius:16px;border:2px solid var(--borda);margin-bottom:12px;min-height:58px}
+.pecas:empty::after{content:"Tudo encaixado! 🎉";font-weight:900;align-self:center}
+.peca{background:var(--tinta);color:#fff;font-weight:900;font-size:16px;padding:10px 14px;border-radius:12px;box-shadow:0 4px 0 #0a0d27;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:grab}
+.peca.ano{font-size:20px;padding:10px 18px}
+.alvos{display:grid;gap:10px}
+.alvo{background:#fff;border:2px solid var(--borda);border-radius:16px;padding:12px;box-shadow:0 3px 0 var(--borda);transition:transform .15s,border-color .15s,background .15s}
+.alvo-txt{font-weight:800;font-size:15.5px;display:flex;gap:10px;align-items:center}
+.alvo.os .alvo-txt{font-size:18px;font-weight:900}
+.encaixe{margin-top:10px;border:2px dashed #cfc5ae;border-radius:12px;padding:9px;text-align:center;color:#9a917c;font-weight:800;font-size:14px;transition:all .15s}
+.alvo.sobre,.zona.sobre{transform:scale(1.03);border-color:var(--tinta)}
+.alvo.sobre .encaixe{border-color:var(--tinta);color:var(--tinta);background:#fff6d6}
+.alvo.ok{border-color:var(--ok);background:var(--okc)}
+.alvo.ok .encaixe{border-style:solid;border-color:var(--ok);background:var(--ok);color:#fff;font-size:16px}
+.esperando .alvo:not(.ok) .encaixe{border-color:var(--amarelo2);color:var(--tinta);background:#fff6d6}
+
+/* classificar */
+.monte{margin-bottom:12px}
+.monte.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.monte.carrossel{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc(50% - 5px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;overscroll-behavior-x:contain;scrollbar-width:thin}
+.item{position:relative;background:#fff;border:2px solid var(--borda);border-radius:14px;box-shadow:0 3px 0 var(--borda);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:grab;transition:transform .15s,opacity .2s}
+.monte.carrossel .item{touch-action:pan-x;scroll-snap-align:start}
+.item-texto{padding:11px 11px;font-weight:800;font-size:14.5px;line-height:1.25;min-height:84px;display:flex;align-items:center}
+.item-img{padding:6px 6px 5px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.item-fig{width:100%;height:74px;display:grid;place-items:center;border-radius:10px;overflow:hidden;background:#eef1f6}
+.item-fig.escuro{background:#1f2d46}
+.item-fig img{max-height:100%;max-width:100%;object-fit:contain;pointer-events:none}
+.item-img.iniciar .item-fig img{height:52px;width:52px}
+.item-img.menu .item-fig{height:100px;background:#dfe6ef}
+.item-img.largo{grid-column:1/-1;flex-direction:row;gap:10px;padding:6px 8px}
+.item-img.largo .item-fig{height:40px;flex:1;background:#fff;border:1px solid #e3e7ee}
+.item-img.largo .item-fig img{height:34px;width:100%;max-width:100%;object-fit:contain}
+.item-img.largo .item-txt{width:74px;text-align:left}
+.item-txt{font-size:12.5px;font-weight:900;color:var(--cinza)}
+.zoom{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(27,31,59,.85);color:#fff;font-size:14px;display:grid;place-items:center;touch-action:manipulation}
+.item.sel{border-color:var(--amarelo2);box-shadow:0 0 0 4px var(--amarelo),0 3px 0 var(--borda);transform:translateY(-2px)}
+.levantado{opacity:.3}
+.fantasma{position:fixed;left:0;top:0;z-index:100;pointer-events:none;opacity:.95;box-shadow:0 14px 30px rgba(0,0,0,.28)!important;transition:none!important}
+body.arrastando{cursor:grabbing}
+.carrossel-info{display:flex;justify-content:space-between;font-weight:900;font-size:14px;margin-bottom:6px;color:var(--cinza)}
+.zonas{position:sticky;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(246,241,231,0),var(--papel) 14px)}
+.zona{background:#fff;border:3px dashed var(--cor);border-radius:16px;padding:8px 6px;text-align:center;min-height:96px;transition:transform .15s,background .2s}
+.zona-cab{font-weight:900;font-size:13.5px;color:var(--escura);display:flex;flex-direction:column;align-items:center;gap:3px}
+.zona-num{display:inline-block;margin-top:5px;font-weight:900;font-size:13px;background:#f2eee4;border-radius:999px;padding:2px 9px}
+.zona-mini{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:5px}
+.zona-mini img{width:24px;height:24px;object-fit:contain;border-radius:4px;background:#eef1f6}
+.zona-mini i{width:9px;height:9px;border-radius:50%;background:var(--cor)}
+.esperando .zona{background:#fff6d6;border-style:solid}
+.zona.sobre{background:var(--cor)}
+.zona.sobre .zona-cab{color:#fff}
+.zona.flash-ok{animation:flashok .5s}
+@keyframes flashok{50%{background:var(--okc);transform:scale(1.06)}}
+.chacoalha{animation:chacoalha .4s}
+@keyframes chacoalha{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.resumo{display:grid;gap:10px;margin:14px 0 4px;text-align:left}
+.resumo-grupo{border-left:6px solid var(--cor);background:#faf8f3;border-radius:10px;padding:8px 10px}
+.resumo-grupo h4{font-size:15px;color:var(--escura);margin-bottom:4px}
+.resumo-grupo ul{padding-left:18px;font-size:14px;font-weight:700}
+.resumo-figs{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.resumo-figs img{height:34px;width:auto;max-width:150px;object-fit:contain;border-radius:6px;background:#eef1f6}
+
+/* diferenças */
+.dif-bloco{margin-bottom:12px}
+.dif-rotulo{display:inline-block;background:var(--cor);color:#fff;font-weight:900;font-size:14px;padding:3px 10px;border-radius:10px 10px 0 0}
+.dif-rotulo small{font-weight:800;opacity:.9}
+.esquema{display:block;width:100%;height:auto;border-radius:0 12px 12px 12px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.dif-toque{position:relative;cursor:crosshair}
+.dif-toque .esquema{outline:3px solid var(--c11);outline-offset:-1px}
+.dif-status{text-align:center;font-weight:900;font-size:17px;margin:10px 0 6px}
+.dif-status b{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--amarelo);margin-right:4px}
+.dif-lista{list-style:none;display:grid;gap:8px;margin:8px 0 12px;counter-reset:d}
+.dif-lista li{counter-increment:d;background:var(--okc);border:2px solid var(--ok);border-radius:12px;padding:9px 10px 9px 44px;position:relative;font-size:15px;font-weight:700}
+.dif-lista li::before{content:counter(d);position:absolute;left:10px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}
+.dif-lista li.revelada{background:#fff3f5;border-color:#f08aa0}.dif-lista li.revelada::before{background:#e8657f}
+.nota-desenho{font-size:12.5px;color:var(--cinza);text-align:center;margin-top:10px}
+
+/* conclusão */
+.concluida{padding:20px 16px 16px;text-align:center;animation:surge .35s ease-out}
+@keyframes surge{from{transform:translateY(12px) scale(.97);opacity:0}}
+.concluida .selo{font-size:56px;line-height:1}
+.concluida h3{font-size:26px;font-weight:1000;margin:6px 0 4px}
+.placar{font-size:17px}
+.saiba{text-align:left;background:#fff6d6;border-radius:14px;padding:12px 14px;margin:14px 0 4px;font-size:15.5px;border:2px solid #f3dc8f}
+.concluida .btn{margin-top:16px}
+
+/* folha de resposta */
+.folha-fundo{position:fixed;inset:0;z-index:60;background:rgba(15,18,40,.45);display:flex;align-items:flex-end;justify-content:center}
+.folha-fundo[hidden]{display:none}
+.folha{width:100%;max-width:560px;background:#fff;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));animation:sobe .25s ease-out;border-top:6px solid var(--tom,var(--ok))}
+@keyframes sobe{from{transform:translateY(100%)}}
+.folha.erro{--tom:var(--erro)}
+.folha-titulo{font-size:24px;font-weight:1000;color:var(--tom,var(--ok))}
+.folha-resposta{font-weight:900;font-size:17px;margin-top:2px}
+.folha-texto{font-size:16px;margin:10px 0 16px}
+
+/* lupa */
+.lupa-fundo{position:fixed;inset:0;z-index:80;background:rgba(10,12,30,.94);display:flex;flex-direction:column}
+.lupa-fundo[hidden]{display:none}
+.lupa-fechar{margin:10px 10px 6px auto;border:0;border-radius:999px;background:#fff;color:var(--tinta);font-weight:900;padding:9px 16px;font-size:15px}
+.lupa-rolagem{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:center}
+.lupa-rolagem img{max-width:none;margin:auto}
+.lupa-dica{color:#cfd3ff;text-align:center;font-size:13.5px;padding:8px 10px 16px;font-weight:700}
+
+/* toast */
+.toast{position:fixed;left:50%;top:calc(var(--topo-h) + 10px);transform:translate(-50%,-30px);z-index:90;background:var(--tinta);color:#fff;font-weight:800;padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;transition:all .25s;pointer-events:none;max-width:92vw;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.toast.ver{opacity:1;transform:translate(-50%,0)}
+.toast.erro{background:var(--erro)}.toast.ok{background:var(--ok)}
+.mais1{position:fixed;z-index:95;font-weight:1000;font-size:22px;color:var(--ok);pointer-events:none;animation:mais1 .9s ease-out forwards;text-shadow:0 2px 0 #fff}
+@keyframes mais1{to{transform:translateY(-50px);opacity:0}}
+
+/* final */
+.certificado{padding:18px 16px 14px;text-align:center;border-width:3px;border-color:var(--tinta);box-shadow:0 5px 0 var(--tinta);position:relative;overflow:hidden}
+.certificado::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:linear-gradient(90deg,var(--c7) 0 33.3%,var(--c10) 0 66.6%,var(--c11) 0)}
+.cert-sobre{font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:13px;color:var(--cinza);margin-top:4px}
+.cert-medalha{font-size:58px;line-height:1.1}
+.cert-nome{font-size:27px;font-weight:1000;line-height:1.1;margin:4px 0 2px;word-break:break-word}
+.cert-rank{display:inline-block;background:var(--amarelo);font-weight:900;padding:3px 12px;border-radius:999px;font-size:15px}
+.cert-pontos{margin:10px 0 4px}
+.cert-pontos b{font-size:46px;line-height:1;font-weight:1000}
+.cert-pontos span{display:block;font-weight:800;color:var(--cinza)}
+.cert-barra{height:12px;background:#eee7d6;border-radius:999px;overflow:hidden;margin:6px 10px}
+.cert-barra i{display:block;height:100%;background:linear-gradient(90deg,var(--c7),var(--c10),var(--c11));border-radius:999px}
+.cert-data{font-size:13.5px;color:var(--cinza);font-weight:700;margin:6px 0 8px}
+.cert-tabela{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+.cert-tabela td{padding:4px 2px;border-top:1px solid #f0ead9}
+.cert-tabela td:last-child{text-align:right;font-weight:900;white-space:nowrap}
+.aviso-print{margin:16px 0;background:#fff6d6;border:3px solid var(--amarelo);border-radius:16px;padding:13px 14px;font-size:16px;box-shadow:0 4px 0 var(--amarelo2)}
+.cola-tit{font-size:22px;font-weight:1000;margin:22px 0 4px}
+.cola-sub{font-size:14.5px;color:var(--cinza);margin-bottom:10px}
+.cola{padding:4px 12px}
+.cola-linha{padding:10px 0;border-bottom:1px solid #f0ead9}
+.cola-linha:last-child{border-bottom:0}
+.cola-linha h4{font-size:15px;font-weight:1000;margin-bottom:5px}
+.cola-linha p{display:flex;gap:8px;align-items:baseline;font-size:14.5px;font-weight:700;margin:3px 0}
+.cola-linha .selo-os{min-width:28px;height:22px;font-size:12.5px;flex:none}
+.final .btn-claro{margin-top:18px}
+.confete{position:fixed;top:-12px;z-index:70;width:9px;height:14px;pointer-events:none;animation:cai linear forwards}
+@keyframes cai{to{transform:translateY(105vh) rotate(720deg)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (min-width:600px){main{padding-top:24px}}
+</style>
+</head>
+<body>
+<header class="topo" id="topo" hidden>
+  <div class="topo-linha">
+    <span class="topo-marca">🕵️ <span id="topo-pista">Pista 1 de 9</span></span>
+    <span class="topo-pontos" id="topo-pontos-box">⭐ <b id="topo-pontos">0</b></span>
+    <a class="topo-pesq" id="topo-pesq" target="_blank" rel="noopener" href="https://www.google.com">🔎 Pode pesquisar</a>
+  </div>
+  <div class="trilha" id="trilha"></div>
+</header>
+
+<main id="app"><noscript>Ative o JavaScript para fazer a atividade.</noscript></main>
+
+<div class="folha-fundo" id="folha" hidden>
+  <div class="folha" role="dialog" aria-modal="true" aria-labelledby="folha-titulo">
+    <div class="folha-titulo" id="folha-titulo"></div>
+    <div class="folha-resposta" id="folha-resposta"></div>
+    <p class="folha-texto" id="folha-texto"></p>
+    <button class="btn btn-grande" id="folha-ok">Continuar</button>
+  </div>
+</div>
+
+<div class="lupa-fundo" id="lupa" hidden>
+  <button class="lupa-fechar" id="lupa-fechar">✕ Fechar</button>
+  <div class="lupa-rolagem"><img id="lupa-img" alt=""></div>
+  <p class="lupa-dica">Arraste para olhar os cantos da imagem · Dica: gire o celular 📱</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+'use strict';
+
+/* ================= CONTEÚDO ================= */
+var OS = {
+  '7':  { nome: 'Windows 7',  cor: 'c7' },
+  '10': { nome: 'Windows 10', cor: 'c10' },
+  '11': { nome: 'Windows 11', cor: 'c11' }
+};
+
+var PISTAS = [
+  {
+    tipo: 'ligar', titulo: 'Ano de lançamento', icone: '📅', classePeca: 'ano',
+    missao: 'Todo detetive começa pelas datas! Cada Windows foi lançado em um ano diferente. Leve cada ano até o Windows certo.',
+    como: 'Arraste o ano até o Windows. Ou toque no ano e depois no Windows.',
+    busca: 'em que ano foi lançado o Windows 7, o Windows 10 e o Windows 11',
+    pecas: [{ id: '2009', txt: '2009' }, { id: '2015', txt: '2015' }, { id: '2021', txt: '2021' }],
+    alvos: [{ id: '2009', titulo: 'Windows 7', os: '7' }, { id: '2015', titulo: 'Windows 10', os: '10' }, { id: '2021', titulo: 'Windows 11', os: '11' }],
+    final: 'O Windows 7 chegou em 2009, o 10 em 2015 e o 11 em 2021. Curiosidade: entre o 7 e o 10 existiu o Windows 8, de 2012. E o Windows 9? A Microsoft pulou esse número!'
+  },
+  {
+    tipo: 'quiz', estilo: 'tela', titulo: 'Qual é a tela?', icone: '🖥️',
+    missao: 'Estas são telas de verdade dos três Windows (estão em inglês). Olhe com atenção e diga de qual Windows é cada uma.',
+    como: 'Toque na imagem para ver maior.',
+    busca: 'como é a tela do Windows 7, do Windows 10 e do Windows 11',
+    rodadas: [
+      { img: 'img/tela-11.jpg', alt: 'Tela com a barra de tarefas e o Menu Iniciar no centro', certa: '11', busca: 'Windows com o botão Iniciar no centro da barra de tarefas',
+        explica: 'O botão Iniciar e os ícones ficam no MEIO da barra, e o Menu Iniciar abre no centro da tela, com cantos arredondados.' },
+      { img: 'img/tela-7.jpg', alt: 'Tela com botão Iniciar redondo e barra transparente', certa: '7', busca: 'Windows com botão Iniciar redondo e barra transparente',
+        explica: 'O botão Iniciar é uma bolinha redonda (chamada de orbe) e a barra parece de vidro transparente. Esse visual se chama Aero.' },
+      { img: 'img/tela-10.jpg', alt: 'Tela com o Menu Iniciar no canto esquerdo e blocos coloridos', certa: '10', busca: 'Windows com a caixa "Digite aqui para pesquisar" na barra de tarefas',
+        explica: 'O Iniciar fica no canto esquerdo e, do lado, tem a caixa "Digite aqui para pesquisar" (no print está em inglês: Type here to search). No Menu Iniciar aparecem blocos coloridos.' }
+    ]
+  },
+  {
+    tipo: 'classificar', layout: 'grade', titulo: 'Encaixe os ícones', icone: '🧩',
+    missao: 'Cada Windows tem seu jeito de botão Iniciar, de Menu Iniciar e de pesquisa. Encaixe cada peça no Windows certo!',
+    como: 'Arraste a peça até a caixa do Windows lá embaixo. Ou toque na peça e depois na caixa. O 🔍 amplia o menu.',
+    busca: 'botão Iniciar e Menu Iniciar do Windows 7, 10 e 11',
+    itens: [
+      { id: 'i7', os: '7', img: 'img/iniciar-7.png', txt: 'Botão Iniciar', forma: 'iniciar', fundo: 'escuro' },
+      { id: 'i10', os: '10', img: 'img/iniciar-10.svg', txt: 'Botão Iniciar', forma: 'iniciar' },
+      { id: 'i11', os: '11', img: 'img/iniciar-11.png', txt: 'Botão Iniciar', forma: 'iniciar' },
+      { id: 'm7', os: '7', img: 'img/menu-7.jpg', txt: 'Menu Iniciar', forma: 'menu', zoom: true },
+      { id: 'm10', os: '10', img: 'img/menu-10.jpg', txt: 'Menu Iniciar', forma: 'menu', zoom: true },
+      { id: 'm11', os: '11', img: 'img/menu-11.jpg', txt: 'Menu Iniciar', forma: 'menu', zoom: true },
+      { id: 'p7', os: '7', img: 'img/pesquisa-7.png', txt: 'Pesquisa', forma: 'largo' },
+      { id: 'p10', os: '10', img: 'img/pesquisa-10.png', txt: 'Pesquisa', forma: 'largo' },
+      { id: 'p11', os: '11', img: 'img/pesquisa-11.png', txt: 'Pesquisa', forma: 'largo' }
+    ],
+    final: 'No 7 o Iniciar é uma bolinha e a pesquisa fica dentro do menu. No 10 o Iniciar é o logotipo no canto e a pesquisa é uma caixa grande na barra. No 11 o Iniciar é azul, fica no centro, e a pesquisa vem logo do lado.'
+  },
+  {
+    tipo: 'diferencas', titulo: 'Jogo das 3 diferenças', icone: '🔍',
+    missao: 'Em cima está o Windows 10 e embaixo o Windows 11. Encontre 3 diferenças e toque nelas na tela do Windows 11 (a de baixo).',
+    busca: 'diferenças entre o Windows 10 e o Windows 11 na barra de tarefas',
+    alvos: [
+      { id: 'centro', areas: [{ x: 92, y: 192, w: 160, h: 38 }, { x: 0, y: 192, w: 92, h: 38 }],
+        marca: '<rect x="94" y="199" width="158" height="28" rx="14"/>', nx: 173, ny: 189,
+        txt: 'O botão Iniciar e os ícones foram para o <b>centro</b> da barra. No 10 ficavam no canto esquerdo, com a caixa de pesquisa.' },
+      { id: 'cantos', areas: [{ cx: 70, cy: 22, r: 30 }, { cx: 284, cy: 22, r: 30 }, { cx: 70, cy: 168, r: 30 }, { cx: 284, cy: 168, r: 30 }],
+        marca: '<circle cx="71" cy="23" r="11"/><circle cx="283" cy="23" r="11"/><circle cx="71" cy="167" r="11"/><circle cx="283" cy="167" r="11"/>', nx: 296, ny: 14,
+        txt: 'As janelas ganharam <b>cantos arredondados</b>. No 10 eram retos.' },
+      { id: 'bandeja', areas: [{ x: 252, y: 192, w: 62, h: 38 }],
+        marca: '<rect x="252" y="199" width="60" height="28" rx="14"/>', nx: 282, ny: 189,
+        txt: '<b>Wi-Fi, som e bateria juntos</b> num botão só (Configurações rápidas). No 10 eram ícones separados.' }
+    ],
+    final: 'O Windows 11 mudou o visual: tudo no centro, cantos arredondados e Wi-Fi, som e bateria juntos num botão só.'
+  },
+  {
+    tipo: 'quiz', estilo: 'fala', titulo: 'Quem disse isso?', icone: '💬',
+    missao: 'Os três Windows estão conversando. Leia a fala e descubra quem está falando!',
+    busca: 'diferenças entre Windows 7, Windows 10 e Windows 11',
+    rodadas: [
+      { fala: 'Meu botão Iniciar é uma bolinha redonda, e a minha barra parece de vidro transparente!', certa: '7',
+        busca: 'Windows com botão Iniciar redondo e barra de vidro Aero',
+        explica: 'A bolinha se chama orbe e o efeito de vidro se chama Aero.' },
+      { fala: 'No meu Menu Iniciar tem uma lista em ordem alfabética e, do lado, uns blocos coloridos. Alguns até se mexem!', certa: '10',
+        busca: 'Menu Iniciar com lista de letras e blocos dinâmicos',
+        explica: 'Os blocos que se mexem são os Blocos Dinâmicos. O Windows 11 tirou eles do menu.' },
+      { fala: 'Wi-Fi, som e bateria ficam juntinhos num botão só. Eu chamo isso de Configurações rápidas.', certa: '11',
+        busca: 'Configurações rápidas Wi-Fi som e bateria Windows',
+        explica: 'No 11 esses três ficam juntos. No 7 e no 10 são ícones separados.' },
+      { fala: 'Para mexer nas configurações do computador, eu só tenho o Painel de Controle.', certa: '7',
+        busca: 'diferença entre Painel de Controle e Configurações no Windows',
+        explica: 'O 10 tem Configurações e também Painel de Controle. O 11 usa principalmente o app Configurações.' },
+      { fala: 'Minhas notificações ficam na Central de Ações, que abre do lado direito da tela.', certa: '10',
+        busca: 'Central de Ações notificações Windows',
+        explica: 'A Central de Ações junta as notificações e alguns botões rápidos.' }
+    ]
+  },
+  {
+    tipo: 'quiz', estilo: 'mito', titulo: 'Mito ou verdade?', icone: '🤔',
+    missao: 'Será que é verdade ou é mito (mentira)? Se ficar na dúvida, pesquise!',
+    busca: 'suporte do Windows 7 e do Windows 10',
+    rodadas: [
+      { frase: 'O Windows 7 ainda recebe atualizações de segurança da Microsoft.', certa: 'mito', busca: 'Windows 7 fim do suporte',
+        explica: 'O suporte do Windows 7 acabou em janeiro de 2020. Ele até liga, mas não recebe mais correções de segurança.' },
+      { frase: 'O suporte do Windows 10 acabou em outubro de 2025.', certa: 'verdade', busca: 'Windows 10 fim do suporte data',
+        explica: 'O suporte do Windows 10 terminou em 14 de outubro de 2025. O computador continua ligando, mas a Microsoft parou de atualizar normalmente.' },
+      { frase: 'O comando winver só funciona no Windows 11.', certa: 'mito', busca: 'comando winver o que é',
+        explica: 'O winver funciona nos três! Aperte Windows + R, digite winver e aperte Enter para ver qual Windows o computador tem.' },
+      { frase: 'Um Windows sem suporte fica sem atualizações de segurança e mais exposto a vírus.', certa: 'verdade', busca: 'riscos de usar Windows sem suporte',
+        explica: 'Sem atualizações, as falhas que aparecem não são mais consertadas. É como uma casa com a fechadura quebrada.' },
+      { frase: 'O botão Iniciar foi inventado no Windows 11.', certa: 'mito', busca: 'em qual Windows surgiu o botão Iniciar',
+        explica: 'O botão Iniciar existe desde o Windows 95! No 11 ele só mudou de lugar: foi para o centro.' }
+    ]
+  },
+  {
+    tipo: 'ligar', titulo: 'Dicionário do detetive', icone: '📖', embaralharAlvos: true,
+    missao: 'Na aula de quarta vão aparecer estas palavras. Ligue cada palavra ao que ela significa.',
+    como: 'Arraste a palavra até o significado. Ou toque na palavra e depois no significado.',
+    busca: 'o que é barra de tarefas e área de notificação no Windows',
+    pecas: [
+      { id: 'barra', txt: 'Barra de tarefas' }, { id: 'menu', txt: 'Menu Iniciar' }, { id: 'notif', txt: 'Área de notificação' },
+      { id: 'painel', txt: 'Painel de Controle' }, { id: 'winver', txt: 'winver' }
+    ],
+    alvos: [
+      { id: 'barra', titulo: 'Faixa na parte de baixo da tela, com o botão Iniciar e os programas abertos.' },
+      { id: 'menu', titulo: 'Abre quando você clica no botão Iniciar. Tem os programas e o botão de desligar.' },
+      { id: 'notif', titulo: 'Cantinho da barra com o relógio e os ícones de Wi-Fi, som e bateria.' },
+      { id: 'painel', titulo: 'Lugar clássico para configurar o PC. No Windows 7 é o principal.' },
+      { id: 'winver', titulo: 'Comando que mostra qual Windows o computador tem.' }
+    ],
+    final: 'Guarde essas palavras: elas vão aparecer no slide de quarta!'
+  },
+  {
+    tipo: 'quiz', estilo: 'tecnico', titulo: 'Você é o técnico!', icone: '🧰',
+    missao: 'Agora é com você: clientes estão pedindo ajuda. Escolha a melhor resposta de técnico.',
+    busca: 'o que fazer com computador com Windows sem suporte',
+    rodadas: [
+      { pessoa: '👵🏽', nome: 'Dona Maria, da lojinha', fala: 'O computador do caixa ainda usa Windows 7. Tá tudo bem continuar assim?',
+        opcoes: ['Tá ótimo! Windows antigo é mais seguro.', 'Melhor atualizar: o Windows 7 não recebe atualizações de segurança desde 2020.', 'É só trocar o papel de parede que ele fica novo.'],
+        certa: 1, busca: 'Windows 7 sem suporte é seguro',
+        explica: 'Sem suporte, o PC fica mais exposto. O técnico recomenda atualizar o Windows (se o computador aguentar) ou trocar o equipamento.' },
+      { pessoa: '👨🏾', nome: 'Seu João', fala: 'Preciso saber qual Windows o meu computador tem, mas não sei olhar. Como eu faço?',
+        opcoes: ['Desligue e ligue o computador que aparece.', 'Aperte Windows + R, digite winver e aperte Enter.', 'Olhe a cor do papel de parede.'],
+        certa: 1, busca: 'como saber qual Windows eu tenho winver',
+        explica: 'O winver abre a janela "Sobre o Windows" e funciona no 7, no 10 e no 11.' },
+      { pessoa: '👩🏻', nome: 'Ana, da padaria', fala: 'Meu notebook tem Windows 10. Ele vai receber atualizações para sempre?',
+        opcoes: ['Sim! O Windows 10 nunca vai parar de ser atualizado.', 'Não: o suporte acabou em outubro de 2025. Se o notebook aguentar, o ideal é passar para o Windows 11.', 'Só se você desinstalar o antivírus.'],
+        certa: 1, busca: 'Windows 10 fim do suporte o que fazer',
+        explica: 'O suporte do Windows 10 acabou em 14/10/2025. O caminho é ir para o Windows 11 (se o PC for compatível) ou trocar o equipamento.' }
+    ]
+  },
+  {
+    tipo: 'classificar', layout: 'carrossel', titulo: 'Arquivo final: separe tudo!', icone: '🗂️',
+    missao: 'Último desafio, detetive! Separe cada característica no Windows certo. São 18 cartões.',
+    como: 'Deslize os cartões para o lado para ver todos. Arraste o cartão até a caixa do Windows, ou toque no cartão e depois na caixa.',
+    busca: 'diferenças entre o Windows 7, o Windows 10 e o Windows 11',
+    itens: [
+      { id: 'f1', os: '7', txt: 'Botão Iniciar em forma de bolinha redonda' },
+      { id: 'f2', os: '7', txt: 'Barra de tarefas que parece vidro transparente (Aero)' },
+      { id: 'f3', os: '7', txt: 'Menu Iniciar em duas colunas, com "Todos os Programas"' },
+      { id: 'f4', os: '7', txt: 'A pesquisa fica dentro do Menu Iniciar' },
+      { id: 'f5', os: '7', txt: 'Para configurar o PC, só tem o Painel de Controle' },
+      { id: 'f6', os: '7', txt: 'Lançado em 2009 e sem suporte desde 2020' },
+      { id: 'f7', os: '10', txt: 'Botão Iniciar no canto esquerdo, sem bolinha: só o logotipo' },
+      { id: 'f8', os: '10', txt: 'Menu Iniciar com lista em ordem alfabética e blocos coloridos' },
+      { id: 'f9', os: '10', txt: 'Caixa "Digite aqui para pesquisar" na barra de tarefas' },
+      { id: 'f10', os: '10', txt: 'Notificações na Central de Ações' },
+      { id: 'f11', os: '10', txt: 'Visual plano, com cantos retos' },
+      { id: 'f12', os: '10', txt: 'Lançado em 2015 e sem suporte desde outubro de 2025' },
+      { id: 'f13', os: '11', txt: 'Botão Iniciar no centro da barra' },
+      { id: 'f14', os: '11', txt: 'Menu Iniciar com Fixados, Recentes e Todos' },
+      { id: 'f15', os: '11', txt: 'Janelas e menus com cantos arredondados' },
+      { id: 'f16', os: '11', txt: 'Wi-Fi, som e bateria juntos num botão só' },
+      { id: 'f17', os: '11', txt: 'Pesquisa na barra e no alto do Menu Iniciar' },
+      { id: 'f18', os: '11', txt: 'Lançado em 2021 e é o atual' }
+    ],
+    final: 'Caso resolvido! Na quarta você vai ver tudo isso no slide, com os prints de verdade.'
+  }
+];
+
+var COLA = [
+  ['Lançamento', { '7': '2009', '10': '2015', '11': '2021' }],
+  ['Botão Iniciar', { '7': 'Bolinha redonda (orbe), no canto', '10': 'Logotipo do Windows, no canto esquerdo', '11': 'No centro da barra' }],
+  ['Menu Iniciar', { '7': 'Duas colunas e Todos os Programas', '10': 'Lista com letras e blocos', '11': 'Fixados, Recentes e Todos' }],
+  ['Pesquisa', { '7': 'Dentro do Menu Iniciar', '10': 'Caixa "Digite aqui para pesquisar" na barra', '11': 'Na barra e no alto do Menu Iniciar' }],
+  ['Visual', { '7': 'Vidro transparente (Aero)', '10': 'Plano, cantos retos', '11': 'Cantos arredondados' }],
+  ['Wi-Fi, som e bateria', { '7': 'Ícones separados', '10': 'Ícones separados e a Central de Ações', '11': 'Juntos: Configurações rápidas' }],
+  ['Configurar o PC', { '7': 'Painel de Controle', '10': 'Configurações e Painel de Controle', '11': 'Configurações' }],
+  ['Suporte', { '7': 'Acabou em janeiro de 2020', '10': 'Acabou em outubro de 2025', '11': 'Atual, recebe atualizações' }]
+];
+
+var ACERTOS = ['Boa, detetive! 🎯', 'Mandou bem! ✨', 'Exatamente! 🕵️', 'Isso aí! 👏', 'Na mosca! 🎯'];
+var ERROS = ['Quase! 🤏', 'Não foi dessa vez 😅', 'Ops! Leia a explicação 👇'];
+
+/* ================= UTILIDADES ================= */
+var CHAVE = 'detetive-windows-v1';
+function $(s, el) { return (el || document).querySelector(s); }
+function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function google(q) { return 'https://www.google.com/search?q=' + encodeURIComponent(q); }
+function sorteia(lista) { return lista[Math.floor(Math.random() * lista.length)]; }
+function embaralhar(arr) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function maxPista(p) { return p.tipo === 'quiz' ? p.rodadas.length : p.tipo === 'ligar' ? p.pecas.length : p.tipo === 'classificar' ? p.itens.length : p.alvos.length; }
+var MAX_TOTAL = PISTAS.reduce(function (a, p) { return a + maxPista(p); }, 0);
+
+var estado = { nome: '', pista: -1, pontos: [], inicio: 0, fim: 0 };
+var parcial = 0;
+var buscaAtual = '';
+function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) { /* sem armazenamento */ } }
+function lerSalvo() { try { var s = JSON.parse(localStorage.getItem(CHAVE) || 'null'); return s && typeof s === 'object' ? s : null; } catch (e) { return null; } }
+function somaPontos() { return estado.pontos.reduce(function (a, b) { return a + (b || 0); }, 0); }
+
+var app = $('#app');
+
+function vibrar(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* ok */ } }
+
+var toastTimer = null;
+function toast(msg, tipo) {
+  var t = $('#toast');
+  t.textContent = msg; t.className = 'toast ver' + (tipo ? ' ' + tipo : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.className = 'toast'; }, 1900);
+}
+function chacoalhar(el) { if (!el) return; el.classList.remove('chacoalha'); void el.offsetWidth; el.classList.add('chacoalha'); }
+function mais1(x, y) {
+  var s = document.createElement('div'); s.className = 'mais1'; s.textContent = '+1';
+  s.style.left = (x - 12) + 'px'; s.style.top = (y - 20) + 'px';
+  document.body.appendChild(s); setTimeout(function () { s.remove(); }, 950);
+}
+function ganhar(el) {
+  parcial++;
+  $('#topo-pontos').textContent = somaPontos() + parcial;
+  var box = $('#topo-pontos-box'); box.classList.add('pulo'); setTimeout(function () { box.classList.remove('pulo'); }, 220);
+  if (el && el.getBoundingClientRect) { var r = el.getBoundingClientRect(); mais1(r.left + r.width / 2, r.top + 10); }
+  vibrar(25);
+}
+function setBusca(q) {
+  buscaAtual = q;
+  var a = $('#pesq'); if (a) a.href = google(q);
+  $('#topo-pesq').href = google(q);
+}
+function medirTopo() {
+  var t = $('#topo');
+  document.documentElement.style.setProperty('--topo-h', (t.hidden ? 0 : t.offsetHeight) + 'px');
+}
+
+/* ---- lupa (ampliar imagem) ---- */
+function abrirLupa(src) {
+  var img = $('#lupa-img');
+  img.onload = function () {
+    var deitada = img.naturalWidth > img.naturalHeight * 1.2;
+    img.style.width = deitada ? Math.max(window.innerWidth * 1.9, 700) + 'px' : Math.min(window.innerWidth - 20, 520) + 'px';
+  };
+  img.src = src;
+  $('#lupa').hidden = false;
+}
+$('#lupa-fechar').onclick = function () { $('#lupa').hidden = true; };
+document.addEventListener('click', function (ev) {
+  var z = ev.target.closest && ev.target.closest('[data-zoom]');
+  if (z) { ev.preventDefault(); ev.stopPropagation(); abrirLupa(z.getAttribute('data-zoom')); }
+}, true);
+
+/* ---- folha de resposta ---- */
+function abrirFolha(o) {
+  var f = $('#folha');
+  $('.folha', f).className = 'folha' + (o.ok ? '' : ' erro');
+  $('#folha-titulo').textContent = o.titulo;
+  $('#folha-resposta').textContent = o.resposta || '';
+  $('#folha-texto').textContent = o.texto || '';
+  var b = $('#folha-ok'); b.textContent = o.botao || 'Continuar';
+  b.onclick = function () { f.hidden = true; o.aoFechar && o.aoFechar(); };
+  f.hidden = false;
+  setTimeout(function () { b.focus({ preventScroll: true }); }, 50);
+}
+
+/* ---- arrastar (dedo ou mouse) ---- */
+var arrasto = null;
+function alvoEm(x, y) { var el = document.elementFromPoint(x, y); return el && el.closest ? el.closest('[data-alvo]') : null; }
+function tornarArrastavel(el, op) {
+  el.addEventListener('pointerdown', function (ev) {
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    if (ev.target.closest('.zoom')) return;
+    var r = el.getBoundingClientRect();
+    arrasto = { el: el, id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, dx: ev.clientX - r.left, dy: ev.clientY - r.top, w: r.width, h: r.height, movendo: false, fantasma: null, alvo: null, op: op };
+  });
+  el.addEventListener('pointermove', function (ev) {
+    var a = arrasto; if (!a || a.el !== el || ev.pointerId !== a.id) return;
+    if (!a.movendo) {
+      if (Math.abs(ev.clientX - a.x0) + Math.abs(ev.clientY - a.y0) < 9) return;
+      a.movendo = true;
+      try { el.setPointerCapture(ev.pointerId); } catch (e) { /* ok */ }
+      var f = el.cloneNode(true); f.classList.add('fantasma'); f.classList.remove('sel');
+      f.style.width = a.w + 'px'; f.style.height = a.h + 'px'; f.style.margin = '0';
+      document.body.appendChild(f); a.fantasma = f;
+      el.classList.add('levantado'); document.body.classList.add('arrastando');
+    }
+    ev.preventDefault();
+    a.fantasma.style.transform = 'translate(' + (ev.clientX - a.dx) + 'px,' + (ev.clientY - a.dy) + 'px) rotate(-3deg)';
+    var alvo = alvoEm(ev.clientX, ev.clientY);
+    if (alvo !== a.alvo) { if (a.alvo) a.alvo.classList.remove('sobre'); if (alvo) alvo.classList.add('sobre'); a.alvo = alvo; }
+    if (op.rolar) {
+      var h = window.innerHeight;
+      if (ev.clientY > h - 70) window.scrollBy(0, 14); else if (ev.clientY < 120) window.scrollBy(0, -14);
+    }
+  });
+  function fim(ev) {
+    var a = arrasto; if (!a || a.el !== el) return;
+    arrasto = null;
+    if (a.fantasma) a.fantasma.remove();
+    el.classList.remove('levantado'); document.body.classList.remove('arrastando');
+    if (a.alvo) a.alvo.classList.remove('sobre');
+    if (ev.type === 'pointercancel') return;
+    if (a.movendo) { var alvo = alvoEm(ev.clientX, ev.clientY); if (alvo) op.aoSoltar(alvo); }
+    else op.aoTocar();
+  }
+  el.addEventListener('pointerup', fim);
+  el.addEventListener('pointercancel', fim);
+  el.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); op.aoTocar(); } });
+  el.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
+}
+
+/* ================= TELAS ================= */
+function render() {
+  var t = $('#topo');
+  if (estado.pista < 0) { t.hidden = true; medirTopo(); return telaCapa(); }
+  if (estado.pista >= PISTAS.length) { t.hidden = true; medirTopo(); return telaFinal(); }
+  t.hidden = false;
+  telaPista();
+  medirTopo();
+}
+
+function atualizarTopo() {
+  $('#topo-pista').textContent = 'Pista ' + (estado.pista + 1) + ' de ' + PISTAS.length;
+  $('#topo-pontos').textContent = somaPontos() + parcial;
+  $('#trilha').innerHTML = PISTAS.map(function (_, i) {
+    return '<i class="' + (i < estado.pista ? 'feita' : i === estado.pista ? 'atual' : '') + '"></i>';
+  }).join('');
+}
+
+function telaCapa() {
+  var salvo = lerSalvo();
+  var meio = salvo && salvo.nome && salvo.pista >= 0;
+  var nomeSalvo = salvo && salvo.nome ? salvo.nome : '';
+  app.innerHTML =
+    '<section class="capa">' +
+      '<div class="capa-topo">' +
+        '<div class="capa-lupa">🕵️</div>' +
+        '<span class="capa-sobre">Atividade · Sistemas Operacionais</span>' +
+        '<h1>Detetive <span>Windows</span></h1>' +
+        '<p class="capa-sub">Sua missão: descobrir as diferenças entre o <b class="t7">Windows 7</b>, o <b class="t10">Windows 10</b> e o <b class="t11">Windows 11</b>.</p>' +
+      '</div>' +
+      '<div class="suspeitos">' +
+        ['7', '10', '11'].map(function (v) { return '<div class="suspeito ' + OS[v].cor + '"><b>' + v + '</b><span>Windows ' + v + '</span><small>suspeito</small></div>'; }).join('') +
+      '</div>' +
+      '<div class="aviso-pesquisa"><div class="icone">🔎</div><div><big>Pode pesquisar na internet!</big>Nesta atividade você pode (e deve!) pesquisar sobre os sistemas operacionais no Google. Em cada pista tem o botão <b>Pesquisar</b>, que abre em outra aba. Depois é só voltar para esta aba e continuar.</div></div>' +
+      '<ul class="regras">' +
+        '<li><span>🧩</span><span><b>9 pistas</b> rapidinhas: arrastar, tocar, identificar telas, mito ou verdade…</span></li>' +
+        '<li><span>⏱️</span><span>Leva uns <b>20 minutos</b>. Faça com calma.</span></li>' +
+        '<li><span>📸</span><span>No final, <b>tire um print</b> do resultado e envie no Google Classroom.</span></li>' +
+      '</ul>' +
+      (meio ? '<div class="continuar cartao"><p>👋 ' + esc(salvo.nome.split(' ')[0]) + ', você parou na ' + (salvo.pista >= PISTAS.length ? 'tela de resultado' : 'Pista ' + (salvo.pista + 1)) + '.</p><button class="btn btn-amarelo" id="continuar">Continuar de onde parei →</button></div>' : '') +
+      '<label class="campo"><span>' + (meio ? 'Ou comece de novo. ' : '') + 'Seu nome completo:</span><input id="nome" maxlength="60" autocomplete="name" placeholder="Ex.: Maria da Silva Santos" value="' + esc(nomeSalvo) + '"></label>' +
+      '<button class="btn btn-grande" id="comecar">Começar a investigação →</button>' +
+    '</section>';
+  var inp = $('#nome'), btn = $('#comecar');
+  function checar() { btn.disabled = inp.value.trim().length < 3; }
+  inp.addEventListener('input', checar); checar();
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !btn.disabled) btn.click(); });
+  btn.onclick = function () {
+    estado = { nome: inp.value.trim().replace(/\s+/g, ' '), pista: 0, pontos: [], inicio: Date.now(), fim: 0 };
+    parcial = 0; salvar(); render(); window.scrollTo(0, 0);
+  };
+  var c = $('#continuar');
+  if (c) c.onclick = function () { estado = salvo; estado.pontos = estado.pontos || []; parcial = 0; render(); window.scrollTo(0, 0); };
+}
+
+function telaPista() {
+  var i = estado.pista, p = PISTAS[i];
+  parcial = 0;
+  app.innerHTML =
+    '<section class="pista">' +
+      '<div class="pista-cab">' +
+        '<span class="pista-num">Pista ' + (i + 1) + (i === PISTAS.length - 1 ? ' · a última!' : '') + '</span>' +
+        '<h2>' + p.icone + ' ' + esc(p.titulo) + '</h2>' +
+        '<p class="missao">' + p.missao + '</p>' +
+        (p.como ? '<p class="como">👆 ' + p.como + '</p>' : '') +
+      '</div>' +
+      '<div id="corpo"></div>' +
+      '<a class="pesquisar" id="pesq" target="_blank" rel="noopener" href="#">🔎 Ficou em dúvida? <b>Pesquisar no Google</b></a>' +
+    '</section>';
+  atualizarTopo();
+  setBusca(p.busca);
+  var corpo = $('#corpo');
+  ({ ligar: montarLigar, quiz: montarQuiz, classificar: montarClassificar, diferencas: montarDiferencas })[p.tipo](p, corpo);
+  window.scrollTo(0, 0);
+}
+
+function concluir(p, corpo, extra) {
+  estado.pontos[estado.pista] = parcial;
+  var feitos = parcial; parcial = 0;
+  salvar();
+  var max = maxPista(p), ultima = estado.pista === PISTAS.length - 1;
+  corpo.innerHTML =
+    '<div class="concluida cartao">' +
+      '<div class="selo">' + (feitos === max ? '🏅' : '✅') + '</div>' +
+      '<h3>' + (feitos === max ? 'Pista resolvida sem erros!' : 'Pista resolvida!') + '</h3>' +
+      '<p class="placar">Você fez <b>' + feitos + ' de ' + max + '</b> ponto' + (max > 1 ? 's' : '') + ' nesta pista.</p>' +
+      (p.final ? '<p class="saiba"><b>💡 Anota aí:</b> ' + p.final + '</p>' : '') +
+      (extra || '') +
+      '<button class="btn btn-grande" id="proxima">' + (ultima ? 'Ver meu resultado 🏆' : 'Próxima pista →') + '</button>' +
+    '</div>';
+  $('#topo-pontos').textContent = somaPontos();
+  $('#proxima').onclick = function () {
+    estado.pista++;
+    if (estado.pista >= PISTAS.length) estado.fim = Date.now();
+    salvar(); render(); window.scrollTo(0, 0);
+  };
+  var y = corpo.getBoundingClientRect().top + window.scrollY - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--topo-h'), 10) || 0) - 10;
+  window.scrollTo(0, Math.max(0, y));
+}
+
+/* ---------- LIGAR ---------- */
+function montarLigar(p, corpo) {
+  var errou = {}, sel = null, feitos = 0;
+  var alvos = p.embaralharAlvos ? embaralhar(p.alvos) : p.alvos;
+  corpo.innerHTML =
+    '<div class="pecas" id="pecas">' + embaralhar(p.pecas).map(function (x) {
+      return '<div class="peca ' + (p.classePeca || '') + '" role="button" tabindex="0" data-id="' + x.id + '">' + esc(x.txt) + '</div>';
+    }).join('') + '</div>' +
+    '<div class="alvos" id="alvos">' + alvos.map(function (a) {
+      return '<div class="alvo ' + (a.os ? 'os ' + OS[a.os].cor : '') + '" data-alvo="' + a.id + '" role="button" tabindex="0">' +
+        '<div class="alvo-txt">' + (a.os ? '<span class="selo-os">' + a.os + '</span>' : '') + esc(a.titulo) + '</div>' +
+        '<div class="encaixe">Solte aqui</div></div>';
+    }).join('') + '</div>';
+  var areaAlvos = $('#alvos', corpo);
+  function marcar(el) {
+    $$('.peca', corpo).forEach(function (x) { x.classList.toggle('sel', x === el); x.style.outline = x === el ? '4px solid var(--amarelo)' : ''; });
+    sel = el; areaAlvos.classList.toggle('esperando', !!el);
+  }
+  function tentar(peca, alvo) {
+    if (alvo.classList.contains('ok')) { toast('Esse já está certo 😉'); return; }
+    var id = peca.getAttribute('data-id');
+    if (alvo.getAttribute('data-alvo') === id) {
+      if (!errou[id]) ganhar(alvo); else vibrar(15);
+      alvo.classList.add('ok');
+      $('.encaixe', alvo).textContent = '✓ ' + peca.textContent;
+      peca.remove(); marcar(null); feitos++;
+      if (feitos === p.pecas.length) setTimeout(function () { concluir(p, corpo); }, 700);
+    } else {
+      errou[id] = true; chacoalhar(alvo); chacoalhar(peca); vibrar([30, 40, 30]);
+      toast('Hmm, não é aí. Tente outro!', 'erro');
+    }
+  }
+  $$('.peca', corpo).forEach(function (peca) {
+    tornarArrastavel(peca, { rolar: true,
+      aoSoltar: function (alvo) { tentar(peca, alvo); },
+      aoTocar: function () { marcar(sel === peca ? null : peca); } });
+  });
+  $$('.alvo', corpo).forEach(function (alvo) {
+    alvo.addEventListener('click', function () {
+      if (alvo.classList.contains('ok')) return;
+      if (sel) tentar(sel, alvo); else toast('Primeiro toque em uma peça lá em cima 👆');
+    });
+  });
+}
+
+/* ---------- QUIZ ---------- */
+function montarQuiz(p, corpo) {
+  var r = 0;
+  function mostrar() {
+    var q = p.rodadas[r];
+    setBusca(q.busca || p.busca);
+    var visual = '', ops;
+    if (p.estilo === 'tela') visual = '<button class="foto" data-zoom="' + q.img + '" aria-label="Ampliar imagem"><img src="' + q.img + '" alt="' + esc(q.alt) + '"><span class="lupa-zoom">🔍 Toque para ampliar</span></button><p class="pergunta">De qual Windows é esta tela?</p>';
+    if (p.estilo === 'fala') visual = '<div class="conversa"><div class="avatar" id="avatar">?</div><div class="balao">' + esc(q.fala) + '</div></div><p class="pergunta">Quem disse isso?</p>';
+    if (p.estilo === 'mito') visual = '<div class="frase cartao"><span class="aspas">“</span>' + esc(q.frase) + '</div>';
+    if (p.estilo === 'tecnico') visual = '<div class="cliente"><div class="cliente-emoji">' + q.pessoa + '</div><div><div class="nome">' + esc(q.nome) + '</div><div class="balao">' + esc(q.fala) + '</div></div></div><p class="pergunta">O que você responde?</p>';
+    if (p.estilo === 'tela' || p.estilo === 'fala') ops = ['7', '10', '11'].map(function (v) { return { id: v, html: 'Windows<b>' + v + '</b>', cls: 'op-os ' + OS[v].cor }; });
+    else if (p.estilo === 'mito') ops = [{ id: 'mito', html: '🤥 Mito', cls: 'op-mito' }, { id: 'verdade', html: '✅ Verdade', cls: 'op-verdade' }];
+    else ops = embaralhar(q.opcoes.map(function (t, k) { return { id: String(k), html: esc(t), cls: 'op-texto' }; }));
+    corpo.innerHTML =
+      '<div class="rodada-info">' + (p.rodadas.length > 1 ? '<span>' + (r + 1) + ' de ' + p.rodadas.length + '</span><span class="pontinhos">' +
+        p.rodadas.map(function (_, k) { return '<i class="' + (k < r ? 'feito' : k === r ? 'agora' : '') + '"></i>'; }).join('') + '</span>' : '') + '</div>' +
+      visual +
+      '<div class="opcoes opcoes-' + p.estilo + '">' + ops.map(function (o, k) {
+        return '<button class="op ' + o.cls + '" data-op="' + o.id + '" data-letra="' + 'ABC'.charAt(k) + '">' + o.html + '</button>';
+      }).join('') + '</div>';
+    $$('.op', corpo).forEach(function (b) { b.onclick = function () { responder(b.getAttribute('data-op'), b); }; });
+  }
+  function responder(id, botao) {
+    var q = p.rodadas[r], certa = String(q.certa), ok = id === certa;
+    if (ok) ganhar(botao); else vibrar([30, 40, 30]);
+    $$('.op', corpo).forEach(function (b) {
+      b.disabled = true;
+      var o = b.getAttribute('data-op');
+      b.classList.add(o === certa ? 'certa' : o === id ? 'errada' : 'apagada');
+    });
+    if (p.estilo === 'fala') { var av = $('#avatar'); av.textContent = q.certa; av.className = 'avatar revelado ' + OS[q.certa].cor; }
+    var resposta = p.estilo === 'mito' ? (certa === 'mito' ? 'É MITO.' : 'É VERDADE.') :
+                   p.estilo === 'tecnico' ? 'Resposta certa: "' + q.opcoes[q.certa] + '"' :
+                   'É o ' + OS[certa].nome + '.';
+    setTimeout(function () {
+      abrirFolha({ ok: ok, titulo: ok ? sorteia(ACERTOS) : sorteia(ERROS), resposta: resposta, texto: q.explica,
+        botao: r + 1 < p.rodadas.length ? 'Próxima →' : 'Concluir pista ✓',
+        aoFechar: function () { r++; if (r < p.rodadas.length) { mostrar(); var y = corpo.getBoundingClientRect().top + window.scrollY - 140; if (window.scrollY > y) window.scrollTo(0, Math.max(0, y)); } else concluir(p, corpo); } });
+    }, 450);
+  }
+  mostrar();
+}
+
+/* ---------- CLASSIFICAR ---------- */
+function montarClassificar(p, corpo) {
+  var errou = {}, sel = null, restam = p.itens.length;
+  var total = { '7': 0, '10': 0, '11': 0 }, cont = { '7': 0, '10': 0, '11': 0 };
+  p.itens.forEach(function (it) { total[it.os]++; });
+  var porId = {}; p.itens.forEach(function (it) { porId[it.id] = it; });
+  var ordem;
+  if (p.layout === 'grade') {
+    var formas = ['iniciar', 'menu', 'largo'];
+    ordem = [];
+    formas.forEach(function (f) { ordem = ordem.concat(embaralhar(p.itens.filter(function (it) { return it.forma === f; }))); });
+  } else ordem = embaralhar(p.itens);
+  function htmlItem(it) {
+    if (it.img) return '<div class="item item-img ' + it.forma + '" role="button" tabindex="0" data-id="' + it.id + '">' +
+      '<div class="item-fig ' + (it.fundo || '') + '"><img src="' + it.img + '" alt="Peça: ' + esc(it.txt) + '" draggable="false"></div>' +
+      '<span class="item-txt">' + esc(it.txt) + '</span>' +
+      (it.zoom ? '<button class="zoom" data-zoom="' + it.img + '" aria-label="Ampliar">🔍</button>' : '') + '</div>';
+    return '<div class="item item-texto" role="button" tabindex="0" data-id="' + it.id + '">' + esc(it.txt) + '</div>';
+  }
+  corpo.innerHTML =
+    (p.layout === 'carrossel' ? '<div class="carrossel-info"><span id="restam">Faltam ' + restam + ' cartões</span><span>⬅️ deslize ➡️</span></div>' : '') +
+    '<div class="monte ' + p.layout + '" id="monte">' + ordem.map(htmlItem).join('') + '</div>' +
+    '<div class="zonas" id="zonas">' + ['7', '10', '11'].map(function (v) {
+      return '<div class="zona ' + OS[v].cor + '" data-alvo="' + v + '" role="button" tabindex="0">' +
+        '<div class="zona-cab"><span class="selo-os">' + v + '</span>Windows ' + v + '</div>' +
+        '<span class="zona-num" id="num' + v + '">0/' + total[v] + '</span><div class="zona-mini" id="mini' + v + '"></div></div>';
+    }).join('') + '</div>';
+  var zonas = $('#zonas', corpo);
+  function marcar(el) {
+    $$('.item', corpo).forEach(function (x) { x.classList.toggle('sel', x === el); });
+    sel = el; zonas.classList.toggle('esperando', !!el);
+  }
+  function tentar(el, zona) {
+    var it = porId[el.getAttribute('data-id')], v = zona.getAttribute('data-alvo');
+    if (String(it.os) === v) {
+      if (!errou[it.id]) ganhar(zona); else vibrar(15);
+      cont[v]++; $('#num' + v).textContent = cont[v] + '/' + total[v];
+      $('#mini' + v).insertAdjacentHTML('beforeend', it.img ? '<img src="' + it.img + '" alt="">' : '<i></i>');
+      zona.classList.remove('flash-ok'); void zona.offsetWidth; zona.classList.add('flash-ok');
+      el.remove(); marcar(null); restam--;
+      var rs = $('#restam'); if (rs) rs.textContent = restam ? 'Faltam ' + restam + ' cart' + (restam > 1 ? 'ões' : 'ão') : 'Pronto!';
+      if (!restam) setTimeout(function () { concluir(p, corpo, resumo()); }, 700);
+    } else {
+      errou[it.id] = true; chacoalhar(el); chacoalhar(zona); vibrar([30, 40, 30]);
+      toast('Ops! Não é do ' + OS[v].nome + '. Tente outro!', 'erro');
+    }
+  }
+  function resumo() {
+    return '<div class="resumo">' + ['7', '10', '11'].map(function (v) {
+      var its = p.itens.filter(function (it) { return String(it.os) === v; });
+      var dentro = p.layout === 'grade'
+        ? '<div class="resumo-figs">' + its.map(function (it) { return '<img src="' + it.img + '" alt="' + esc(it.txt) + '">'; }).join('') + '</div>'
+        : '<ul>' + its.map(function (it) { return '<li>' + esc(it.txt) + '</li>'; }).join('') + '</ul>';
+      return '<div class="resumo-grupo ' + OS[v].cor + '"><h4>' + OS[v].nome + '</h4>' + dentro + '</div>';
+    }).join('') + '</div>';
+  }
+  $$('.item', corpo).forEach(function (el) {
+    tornarArrastavel(el, {
+      aoSoltar: function (zona) { tentar(el, zona); },
+      aoTocar: function () { marcar(sel === el ? null : el); }
+    });
+  });
+  $$('.zona', corpo).forEach(function (zona) {
+    zona.addEventListener('click', function () {
+      if (sel) tentar(sel, zona); else toast(p.layout === 'grade' ? 'Primeiro toque em uma peça 👆' : 'Primeiro toque em um cartão 👆');
+    });
+  });
+}
+
+/* ---------- DIFERENÇAS ---------- */
+function glifos(x, tipo) {
+  var y = 205;
+  if (tipo === 'pasta') return '<path d="M' + x + ' ' + (y + 2) + 'h6l2 2h8v11h-16z" fill="#e9b11c"/><rect x="' + x + '" y="' + (y + 6) + '" width="16" height="9" rx="1" fill="#f7cc4a"/>';
+  if (tipo === 'web') return '<circle cx="' + (x + 8) + '" cy="' + (y + 8) + '" r="7.5" fill="#2a9bea"/><path d="M' + (x + 1) + ' ' + (y + 8) + 'h15M' + (x + 8) + ' ' + (y + 0.5) + 'c-4 4-4 11 0 15M' + (x + 8) + ' ' + (y + 0.5) + 'c4 4 4 11 0 15" stroke="#fff" stroke-width="1.1" fill="none"/>';
+  return '<rect x="' + (x + 1) + '" y="' + (y + 5) + '" width="14" height="10" rx="2" fill="#4a5168"/><path d="M' + (x + 5) + ' ' + (y + 6) + 'v-2a3 3 0 0 1 6 0v2" stroke="#4a5168" stroke-width="1.5" fill="none"/>';
+}
+function bandeja(x) {
+  var y = 207;
+  return '<path d="M' + x + ' ' + (y + 3) + 'q5-5 10 0M' + (x + 2) + ' ' + (y + 6) + 'q3-3 6 0" stroke="#2b2f45" stroke-width="1.4" fill="none"/><circle cx="' + (x + 5) + '" cy="' + (y + 9) + '" r="1.3" fill="#2b2f45"/>' +
+    '<path d="M' + (x + 16) + ' ' + (y + 4) + 'h3l4-3v11l-4-3h-3z" fill="#2b2f45"/><path d="M' + (x + 25) + ' ' + (y + 3) + 'q2.5 3.5 0 7" stroke="#2b2f45" stroke-width="1.3" fill="none"/>' +
+    '<rect x="' + (x + 32) + '" y="' + (y + 3) + '" width="11" height="7" rx="1.5" stroke="#2b2f45" stroke-width="1.3" fill="none"/><rect x="' + (x + 34) + '" y="' + (y + 5) + '" width="6" height="3" fill="#2b2f45"/><rect x="' + (x + 43.5) + '" y="' + (y + 5) + '" width="1.5" height="3" fill="#2b2f45"/>';
+}
+function esquema(v) {
+  var onze = v === 11, r = onze ? 10 : 0, id = 'esq' + v;
+  var arquivos = '';
+  for (var k = 0; k < 6; k++) {
+    var cx = 138 + (k % 3) * 46, cy = 60 + Math.floor(k / 3) * 50;
+    arquivos += '<path d="M' + cx + ' ' + cy + 'h12l4 4h16v22h-32z" fill="#e9b11c"/><rect x="' + cx + '" y="' + (cy + 8) + '" width="32" height="18" rx="2" fill="#f7cc4a"/><rect x="' + (cx + 2) + '" y="' + (cy + 31) + '" width="28" height="4" rx="2" fill="#c9cfdb"/>';
+  }
+  var s = '<svg viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg" class="esquema" role="img" aria-label="Desenho simplificado da tela do Windows ' + v + '">' +
+    '<defs><linearGradient id="' + id + 'f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a9af2"/><stop offset="1" stop-color="#0f428f"/></linearGradient>' +
+    '<clipPath id="' + id + 'c"><rect x="70" y="22" width="214" height="146" rx="' + r + '"/></clipPath></defs>' +
+    '<rect width="360" height="230" fill="url(#' + id + 'f)"/>' +
+    '<path d="M170 0H360V150Z" fill="#fff" opacity=".08"/><path d="M250 0H360V80Z" fill="#fff" opacity=".08"/>' +
+    '<rect x="17" y="14" width="22" height="26" rx="3" fill="#e8eef7"/><rect x="20" y="10" width="16" height="4" rx="1" fill="#e8eef7"/><text x="28" y="52" font-size="7" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">Lixeira</text>' +
+    '<path d="M16 66h9l3 3h12v17h-24z" fill="#e9b11c"/><rect x="16" y="72" width="24" height="14" rx="1.5" fill="#f7cc4a"/><text x="28" y="98" font-size="7" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">Pasta</text>' +
+    '<g clip-path="url(#' + id + 'c)">' +
+      '<rect x="70" y="22" width="214" height="146" fill="#fff"/>' +
+      '<rect x="70" y="22" width="214" height="24" fill="' + (onze ? '#eef1f7' : '#fff') + '"/><line x1="70" y1="46" x2="284" y2="46" stroke="#dfe3ea"/>' +
+      '<path d="M80 30h5l2 2h6v8h-13z" fill="#e9b11c"/><text x="98" y="38.5" font-size="9" fill="#333" font-family="Arial,sans-serif">Documentos</text>' +
+      '<path d="M232 34.5h9" stroke="#444" stroke-width="1.2"/><rect x="249.5" y="30" width="8" height="8" fill="none" stroke="#444" stroke-width="1.2"/><path d="M267 30l8 8M275 30l-8 8" stroke="#444" stroke-width="1.2"/>' +
+      '<rect x="70" y="46" width="54" height="122" fill="#f5f7fb"/>' +
+      '<rect x="78" y="56" width="36" height="5" rx="2.5" fill="#cfd6e2"/><rect x="78" y="70" width="30" height="5" rx="2.5" fill="#cfd6e2"/><rect x="78" y="84" width="34" height="5" rx="2.5" fill="#cfd6e2"/><rect x="78" y="98" width="26" height="5" rx="2.5" fill="#cfd6e2"/>' +
+      arquivos +
+    '</g>' +
+    '<rect x="70" y="22" width="214" height="146" rx="' + r + '" fill="none" stroke="#7f8aa3" stroke-width="1.3"/>' +
+    '<rect x="0" y="196" width="360" height="34" fill="#e7ecf4"/><line x1="0" y1="196" x2="360" y2="196" stroke="#c6cfdd"/>';
+  if (!onze) {
+    s += '<image href="img/iniciar-10.svg" x="9" y="205" width="16" height="16"/>' +
+      '<rect x="34" y="201" width="120" height="24" fill="#fff" stroke="#bcc6d6"/>' +
+      '<circle cx="45" cy="211.5" r="4" fill="none" stroke="#555" stroke-width="1.4"/><path d="M48 214.5l3.5 3.5" stroke="#555" stroke-width="1.4"/>' +
+      '<text x="56" y="216" font-size="8.4" fill="#666" font-family="Arial,sans-serif">Digite aqui para pesquisar</text>' +
+      glifos(164, 'pasta') + glifos(188, 'web') + glifos(212, 'loja') +
+      bandeja(252) +
+      '<text x="318" y="210" font-size="8" fill="#2b2f45" text-anchor="middle" font-family="Arial,sans-serif">10:30</text><text x="318" y="220" font-size="6.8" fill="#2b2f45" text-anchor="middle" font-family="Arial,sans-serif">07/12/2026</text>' +
+      '<path d="M341 205h13v10h-7l-3.5 3.5v-3.5h-2.5z" fill="none" stroke="#2b2f45" stroke-width="1.3"/><path d="M344 209h7M344 212h5" stroke="#2b2f45" stroke-width="1"/>';
+  } else {
+    s += '<image href="img/iniciar-11.png" x="100" y="204" width="18" height="18"/>' +
+      '<rect x="124" y="202" width="58" height="22" rx="11" fill="#fff" stroke="#bcc6d6"/>' +
+      '<circle cx="135" cy="212" r="3.6" fill="none" stroke="#444" stroke-width="1.4"/><path d="M137.7 214.7l3 3" stroke="#444" stroke-width="1.4"/>' +
+      '<text x="144" y="215.5" font-size="8.2" fill="#555" font-family="Arial,sans-serif">Pesquisar</text>' +
+      glifos(190, 'pasta') + glifos(212, 'web') + glifos(234, 'loja') +
+      '<rect x="254" y="202" width="56" height="22" rx="11" fill="#fff" stroke="#bcc6d6"/>' + bandeja(261) +
+      '<text x="334" y="210" font-size="8" fill="#2b2f45" text-anchor="middle" font-family="Arial,sans-serif">10:30</text><text x="334" y="220" font-size="6.8" fill="#2b2f45" text-anchor="middle" font-family="Arial,sans-serif">07/12/2026</text>';
+  }
+  s += '<g class="marcas"></g></svg>';
+  return s;
+}
+function dentro(a, x, y) {
+  return a.areas.some(function (z) {
+    if (z.r) return Math.hypot(x - z.cx, y - z.cy) <= z.r;
+    return x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h;
+  });
+}
+function montarDiferencas(p, corpo) {
+  var achadas = {}, n = 0, erros = 0, acabou = false;
+  corpo.innerHTML =
+    '<div class="dif-bloco c10"><span class="dif-rotulo">Windows 10</span>' + esquema(10) + '</div>' +
+    '<div class="dif-bloco c11"><span class="dif-rotulo">Windows 11 <small>· toque aqui 👇</small></span><div class="dif-toque" id="toque11">' + esquema(11) + '</div></div>' +
+    '<div class="dif-status"><b id="achadas">0</b> de ' + p.alvos.length + ' diferenças encontradas</div>' +
+    '<ol class="dif-lista" id="difLista"></ol>' +
+    '<button class="btn btn-claro" id="desisto">Não acho! Me mostra as que faltam</button>' +
+    '<p class="nota-desenho">Desenhos simplificados só para o jogo (não são prints).</p>';
+  var svg = $('#toque11 svg', corpo), marcas = $('.marcas', svg);
+  function marcar(a, revelada) {
+    var cor = revelada ? '#ff4f6d' : '#ffc93c';
+    marcas.insertAdjacentHTML('beforeend', '<g fill="none" stroke="' + cor + '" stroke-width="3.5"' + (revelada ? ' stroke-dasharray="6 4"' : '') + '>' + a.marca + '</g>' +
+      '<circle cx="' + a.nx + '" cy="' + a.ny + '" r="8" fill="' + cor + '" stroke="#1b1f3b" stroke-width="1.5"/><text x="' + a.nx + '" y="' + (a.ny + 3.5) + '" font-size="10" font-weight="900" text-anchor="middle" fill="#1b1f3b" font-family="Arial,sans-serif">' + (n) + '</text>');
+    $('#difLista').insertAdjacentHTML('beforeend', '<li class="' + (revelada ? 'revelada' : '') + '">' + a.txt + '</li>');
+  }
+  function talvezAcabar() {
+    if (n === p.alvos.length && !acabou) {
+      acabou = true; $('#desisto').disabled = true;
+      setTimeout(function () { concluir(p, corpo); }, 1400);
+    }
+  }
+  svg.addEventListener('click', function (ev) {
+    if (acabou) return;
+    var r = svg.getBoundingClientRect();
+    var x = (ev.clientX - r.left) * 360 / r.width, y = (ev.clientY - r.top) * 230 / r.height;
+    var alvo = null;
+    p.alvos.forEach(function (a) { if (!alvo && dentro(a, x, y)) alvo = a; });
+    if (alvo && !achadas[alvo.id]) {
+      achadas[alvo.id] = true; n++; ganhar(svg); marcar(alvo, false);
+      $('#achadas').textContent = n; toast('Achou! 🔎', 'ok'); talvezAcabar();
+    } else if (alvo) {
+      toast('Essa você já achou! Procure outra.');
+    } else {
+      erros++;
+      marcas.insertAdjacentHTML('beforeend', '<text x="' + x + '" y="' + (y + 5) + '" font-size="16" font-weight="900" fill="#ff4f6d" text-anchor="middle" stroke="#fff" stroke-width=".8" font-family="Arial,sans-serif" class="xis">✗</text>');
+      var xs = $$('.xis', svg); setTimeout(function () { if (xs.length) xs[xs.length - 1].remove(); }, 900);
+      vibrar(30);
+      toast(erros >= 3 ? 'Dica: compare a barra lá embaixo e os cantos da janela 😉' : 'Aí não tem diferença. Tente de novo!', 'erro');
+    }
+  });
+  $('#desisto').onclick = function () {
+    if (acabou) return;
+    p.alvos.forEach(function (a) { if (!achadas[a.id]) { achadas[a.id] = true; n++; marcar(a, true); } });
+    $('#achadas').textContent = n; talvezAcabar();
+  };
+}
+
+/* ---------- FINAL ---------- */
+function confete() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cores = ['#e0662f', '#1f6fd6', '#7b4fe0', '#ffc93c', '#14945a'];
+  for (var i = 0; i < 70; i++) {
+    var c = document.createElement('i'); c.className = 'confete';
+    c.style.left = Math.random() * 100 + 'vw'; c.style.background = cores[i % cores.length];
+    c.style.animationDuration = (2.2 + Math.random() * 2) + 's'; c.style.animationDelay = (Math.random() * .6) + 's';
+    c.style.borderRadius = i % 3 ? '2px' : '50%';
+    document.body.appendChild(c);
+    (function (el) { setTimeout(function () { el.remove(); }, 5000); })(c);
+  }
+}
+function telaFinal() {
+  var total = somaPontos(), pct = Math.round(total * 100 / MAX_TOTAL);
+  var rank = pct >= 90 ? ['🏆', 'Detetive Lendário'] : pct >= 70 ? ['🥇', 'Detetive Experiente'] : pct >= 50 ? ['🥈', 'Detetive Investigador'] : ['🔍', 'Detetive Aprendiz'];
+  var fim = new Date(estado.fim || Date.now());
+  var data = fim.toLocaleDateString('pt-BR') + ' às ' + fim.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  var min = estado.inicio ? Math.max(1, Math.round(((estado.fim || Date.now()) - estado.inicio) / 60000)) : 0;
+  app.innerHTML =
+    '<section class="final">' +
+      '<div class="certificado cartao">' +
+        '<p class="cert-sobre">🕵️ Detetive Windows · caso encerrado</p>' +
+        '<div class="cert-medalha">' + rank[0] + '</div>' +
+        '<h1 class="cert-nome">' + esc(estado.nome) + '</h1>' +
+        '<span class="cert-rank">' + rank[1] + '</span>' +
+        '<div class="cert-pontos"><b>' + total + '</b><span>de ' + MAX_TOTAL + ' pontos (' + pct + '%)</span></div>' +
+        '<div class="cert-barra"><i style="width:' + pct + '%"></i></div>' +
+        '<p class="cert-data">Concluído em ' + data + (min ? ' · ' + min + ' min' : '') + '</p>' +
+        '<table class="cert-tabela">' + PISTAS.map(function (p, i) {
+          return '<tr><td>' + p.icone + ' ' + esc(p.titulo) + '</td><td>' + (estado.pontos[i] || 0) + '/' + maxPista(p) + '</td></tr>';
+        }).join('') + '</table>' +
+      '</div>' +
+      '<div class="aviso-print">📸 <b>Tire um print desta tela</b> (com seu nome e a pontuação aparecendo) e envie como resposta da atividade no <b>Google Classroom</b>.</div>' +
+      '<h2 class="cola-tit">🗒️ Cola para a aula de quarta</h2>' +
+      '<p class="cola-sub">O resumo de tudo o que você investigou. Na aula vamos ver isso no slide, com os prints de verdade.</p>' +
+      '<div class="cola cartao">' + COLA.map(function (l) {
+        return '<div class="cola-linha"><h4>' + l[0] + '</h4>' + ['7', '10', '11'].map(function (v) {
+          return '<p><span class="selo-os ' + OS[v].cor + '">' + v + '</span><span>' + esc(l[1][v]) + '</span></p>';
+        }).join('') + '</div>';
+      }).join('') + '</div>' +
+      '<button class="btn btn-claro" id="denovo">↺ Jogar de novo</button>' +
+    '</section>';
+  $('#denovo').onclick = function () {
+    if (!confirm('Começar tudo de novo? Sua pontuação atual será apagada.')) return;
+    var nome = estado.nome;
+    estado = { nome: nome, pista: -1, pontos: [], inicio: 0, fim: 0 };
+    try { localStorage.removeItem(CHAVE); } catch (e) { /* ok */ }
+    render(); window.scrollTo(0, 0);
+  };
+  window.scrollTo(0, 0);
+  confete();
+}
+
+window.addEventListener('resize', medirTopo);
+render();
+})();
+</script>
+</body>
+</html>
