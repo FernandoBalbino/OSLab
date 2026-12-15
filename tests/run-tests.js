@@ -78,6 +78,11 @@ test("trilha Windows 7 na prática tem 15 missões, prints do simulador e reiní
   assert.equal(focused.status, 0, focused.stderr || focused.stdout);
 });
 
+test("Trilha Final Cadastros na Internet tem 10 missões, códigos no celular, golpes e reinício de missão", () => {
+  const focused = spawnSync(process.execPath, ["--test", path.join(root, "tests/cad-lab.test.mjs")], { encoding: "utf8" });
+  assert.equal(focused.status, 0, focused.stderr || focused.stdout);
+});
+
 test("trilha WhatsApp libera 20 contatos, confere as tarefas e ensina com os golpes", () => {
   const focused = spawnSync(process.execPath, ["--test", path.join(root, "tests/zap-trail.test.mjs")], { encoding: "utf8" });
   assert.equal(focused.status, 0, focused.stderr || focused.stdout);

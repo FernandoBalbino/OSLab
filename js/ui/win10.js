@@ -28,7 +28,7 @@
   const fold = (text) => String(text).normalize("NFD").replace(/[̀-ͯ]/g, "").toLocaleLowerCase("pt-BR");
 
   // trilhas e programas de apoio das trilhas: no Windows 10 o simulador fica limpo (as trilhas virão depois)
-  const TRAILS = new Set(["missions", "exercises", "vpn", "vpnlab", "installlab", "digitallife", "userspermissions", "wifilab", "driverslab", "audiolab", "tasklab", "storelab", "browsertrail", "browsermuseum", "whatsapp", "printer", "aulaonline", "driverinstaller", "audioinstaller", "installer", "progslab", "extlab", "w7lab"]);
+  const TRAILS = new Set(["missions", "exercises", "vpn", "vpnlab", "installlab", "digitallife", "userspermissions", "wifilab", "driverslab", "audiolab", "tasklab", "storelab", "browsertrail", "browsermuseum", "whatsapp", "printer", "aulaonline", "driverinstaller", "audioinstaller", "installer", "progslab", "extlab", "cadlab", "phonelink", "w7lab"]);
   const FOLDERS = {
     accessories: { title: "Acessórios do Windows", apps: ["texteditor"] },
     admin: { title: "Ferramentas Administrativas do Windows", apps: ["sysinfo", "devicemanager"] },

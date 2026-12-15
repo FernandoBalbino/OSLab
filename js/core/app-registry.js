@@ -38,6 +38,8 @@
     extlab: { title: "Trilha: Extensões do Chrome", shortTitle: "Extensões do Chrome", icon: "assets/ext/trail-icon.svg", address: "Extensões do Chrome", task: "extlab", pinned: true },
     w10lab: { title: "Trilha: Windows 10 na prática", shortTitle: "Windows 10 na prática", icon: "assets/w10lab/trail-icon.svg", address: "Windows 10 na prática", task: "w10lab", pinned: true },
     w7lab: { title: "Trilha: Windows 7 na prática", shortTitle: "Windows 7 na prática", icon: "assets/w7lab/trail-icon.svg", address: "Windows 7 na prática", task: "w7lab", pinned: true },
+    cadlab: { title: "Trilha Final: Cadastros na Internet", shortTitle: "Cadastros na Internet", icon: "assets/cad/trail-icon.svg", address: "Cadastros na Internet", task: "cadlab", pinned: true },
+    phonelink: { title: "Vincular ao Celular", icon: "assets/cad/phonelink.svg", address: "Vincular ao Celular", task: "phonelink" },
     chatgpt: { title: "ChatGPT", icon: "assets/store/chatgpt-icon.webp", address: "ChatGPT", task: "chatgpt", installedOnly: true },
     spotify: { title: "Spotify", icon: "assets/store/spotify-icon.webp", address: "Spotify", task: "spotify", installedOnly: true },
     netflix: { title: "Netflix", icon: "assets/store/netflix-icon.webp", address: "Netflix", task: "netflix", installedOnly: true },

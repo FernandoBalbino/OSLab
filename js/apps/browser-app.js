@@ -79,7 +79,7 @@
     if (record.downloadPanelOpen && host !== record.browserHost && OSLab.progSites?.isHost(host)) record.downloadPanelOpen = false;
     record.browserHost = host;
     record.googleQuery = isSearch ? searchQuery : null;
-    record.browserResult = digitalRoute ? { ok: true, host, ip: "127.0.0.1", reason: null } : ["appjavafx.local", "office.local", "newtab", "wikipedia.org", "youtube.com", "hardware.oslab.local", "componentes.oslab.local", "falha.oslab.local", "suporte.printix.com.br", "baixardriversgratis.net", "suporte.vertex.com.br"].includes(host) || OSLab.progSites?.isHost(host) || OSLab.extSites?.isHost(host) ? { ok: true, host, ip: "127.0.0.1", reason: null } : OSLab.network.browse(host);
+    record.browserResult = digitalRoute ? { ok: true, host, ip: "127.0.0.1", reason: null } : ["appjavafx.local", "office.local", "newtab", "wikipedia.org", "youtube.com", "hardware.oslab.local", "componentes.oslab.local", "falha.oslab.local", "suporte.printix.com.br", "baixardriversgratis.net", "suporte.vertex.com.br"].includes(host) || OSLab.progSites?.isHost(host) || OSLab.extSites?.isHost(host) || OSLab.cadSites?.isHost(host) ? { ok: true, host, ip: "127.0.0.1", reason: null } : OSLab.network.browse(host);
     record.browserPageState = pageState();
     if (host === "speedtest.os") record.speedResult = null;
     if (host === "meet.os") record.meetJoined = false;
@@ -139,7 +139,7 @@
     identity.classList.add("browser-window-identity");
     let strip = record.titlebar.querySelector(".browser-tabstrip");
     if (!strip) { strip = document.createElement("div"); strip.className = "browser-tabstrip"; record.titlebar.insertBefore(strip, record.titlebar.querySelector(".window-controls")); }
-    strip.innerHTML = `${record.appId === "opera" ? `<span class="opera-menu-mark" aria-hidden="true"><img src="${browser.logo}" alt="" /></span>` : ""}${state.tabs.map((tab) => `<div class="browser-tab ${tab.id === state.activeTab ? "is-active" : ""}" data-browser-tab="${tab.id}"><img src="${OSLab.extSites?.logo(tab.url) || OSLab.digitalSites?.logo(tab.url) || (tab.url === "newtab" ? browser.logo : tab.url === "google.com" || String(tab.url).startsWith("search:") ? "assets/digital/brands/google.png" : browser.logo)}" alt="" /><button type="button" data-browser-switch="${tab.id}" aria-label="Aba ${safe(tab.title)}" ${tab.id === state.activeTab ? 'aria-current="page"' : ""}>${safe(tab.title)}</button><button type="button" data-browser-close="${tab.id}" aria-label="Fechar aba ${safe(tab.title)}">×</button></div>`).join("")}<button type="button" class="browser-new-tab" data-browser-new-tab aria-label="Nova guia" title="Nova guia">+</button>`;
+    strip.innerHTML = `${record.appId === "opera" ? `<span class="opera-menu-mark" aria-hidden="true"><img src="${browser.logo}" alt="" /></span>` : ""}${state.tabs.map((tab) => `<div class="browser-tab ${tab.id === state.activeTab ? "is-active" : ""}" data-browser-tab="${tab.id}"><img src="${OSLab.extSites?.logo(tab.url) || OSLab.cadSites?.logo(tab.url) || OSLab.digitalSites?.logo(tab.url) || (tab.url === "newtab" ? browser.logo : tab.url === "google.com" || String(tab.url).startsWith("search:") ? "assets/digital/brands/google.png" : browser.logo)}" alt="" /><button type="button" data-browser-switch="${tab.id}" aria-label="Aba ${safe(tab.title)}" ${tab.id === state.activeTab ? 'aria-current="page"' : ""}>${safe(tab.title)}</button><button type="button" data-browser-close="${tab.id}" aria-label="Fechar aba ${safe(tab.title)}">×</button></div>`).join("")}<button type="button" class="browser-new-tab" data-browser-new-tab aria-label="Nova guia" title="Nova guia">+</button>`;
     record.toolbar.innerHTML = `<button type="button" data-browser-nav="back" aria-label="Voltar" ${record.browserHistoryIndex <= 0 ? "disabled" : ""}>${ms("arrow_back")}</button><button type="button" data-browser-nav="forward" aria-label="Avançar" ${record.browserHistoryIndex >= record.browserHistory.length - 1 ? "disabled" : ""}>${ms("arrow_forward")}</button><button type="button" data-browser-nav="refresh" aria-label="Atualizar">${ms("refresh")}</button><form data-browser-address-form><span class="browser-lock" aria-hidden="true">${record.appId === "firefox" ? "◈" : state.currentUrl === "newtab" ? `<img src="assets/digital/brands/google.png" alt="" />` : ms("tune")}</span><input name="address" value="${safe(address)}" aria-label="Barra de endereço" title="Barra de endereço" spellcheck="false" placeholder="${record.appId === "google" ? "Pesquise no Google ou digite um URL" : "Pesquise ou digite um endereço"}" /><button type="submit" aria-label="Ir para endereço">${ms("arrow_forward")}</button></form>${record.appId === "brave" ? '<button type="button" class="brave-shield" aria-label="Proteções Brave"><img src="assets/learning/icons/shield_checkmark.svg" alt="" /></button>' : ""}<button type="button" class="browser-favorite${fav ? " is-saved" : ""}" data-browser-favorite aria-label="${fav ? "Favorito salvo" : "Adicionar aos favoritos"}" title="Favoritos">${fav ? "★" : ms("star")}</button><button type="button" data-browser-history aria-label="Histórico" title="Histórico">${ms("history")}</button>${OSLab.extBrowser?.toolbarButtons(record) || ""}<button type="button" class="browser-download-button${downloads.length ? " has-downloads" : ""}${active ? " has-active" : ""}${highlighted("downloads-panel")}" data-browser-downloads aria-label="Downloads">${ms("download")}${downloads.length ? `<b>${downloads.length}</b>` : ""}</button>${record.appId === "google" ? '<img class="g-avatar-sm" src="assets/icons/avatar.webp" alt="Perfil do aluno" />' : ""}<button type="button" data-browser-menu aria-label="Menu do navegador" title="${record.appId === "google" ? "Personalizar e controlar o Google Chrome" : "Menu do navegador"}">${record.appId === "google" ? ms("more_vert") : browser.menu}</button>${record.browserLoading ? `<span class="browser-loading" aria-label="Carregando"></span>` : ""}`;
   }
   function visualTarget(record) {
@@ -192,6 +192,8 @@
     // drivers antes da Vida Digital: "driver" contém "drive" e cairia no Google Drive
     // programas do PC novo primeiro: "driver booster" não pode cair na trilha de drivers
     // extensões do Chrome: "extensão ..." e "chrome web store" vêm antes de tudo; nomes de extensões, depois dos programas
+    const cadHit = OSLab.cadSites?.searchResults(query);
+    if (cadHit) return cadHit;
     const extFirst = /extens|web ?store/i.test(query);
     const drivers = (extFirst && OSLab.extSites?.searchResults(query)) || OSLab.progSites?.searchResults(query) || OSLab.zapSites?.searchResults(query) || OSLab.audioSites?.searchResults(query) || OSLab.driverSites?.searchResults(query) || (!extFirst && OSLab.extSites?.searchResults(query));
     if (drivers) return drivers;
@@ -274,6 +276,7 @@
     if (!record.browserResult) return browserHome(record);
     if (!record.browserResult.ok) { const copy = errorCopy(record.browserResult.reason); return `<section class="offline-browser-error"><span>!</span><h2>${copy[0]}</h2><p>${copy[1]}</p><button type="button" data-browser-nav="refresh">Tentar novamente</button></section>`; }
     if (OSLab.extSites?.isHost(record.browserHost)) return OSLab.extSites.render(record);
+    if (OSLab.cadSites?.isHost(record.browserHost)) { const cad = OSLab.cadSites.render(record); if (cad) return cad; }
     if (record.browserHost === "google.com" || record.browserHost === "www.google.com") return record.googleQuery ? searchResults(record) : browserHome(record);
     if (["wikipedia.org", "youtube.com", "hardware.oslab.local", "componentes.oslab.local", "falha.oslab.local"].includes(record.browserHost)) return educationalPage(record);
     if (record.browserHost === "appjavafx.local") return appJavaFxSite();
@@ -326,9 +329,10 @@
     upgradeGoogleResults(record);
     OSLab.extBrowser?.afterRender(record);
     OSLab.digitalSites?.wire(record);
+    OSLab.cadSites?.wire(record);
     if (!record.browserWired) {
       record.browserWired = true;
-      record.toolbar.addEventListener("submit", (event) => { const form = event.target.closest("[data-browser-address-form]"); if (!form) return; event.preventDefault(); const value = String(new FormData(form).get("address") || "").trim(); if (/^(gmail|outlook|yahoo|netflix|spotify|discord|youtube|drive)$/i.test(value) || /\s/.test(value) || /^(appjavafx|pacote office|word|excel|apresenta|slides|leitor pdf|editor de texto|navegador|programa para computador)/i.test(value) || OSLab.progSites?.isKeyword(value)) performSearch(record, value, "address"); else load(record, value, { source: "address" }); });
+      record.toolbar.addEventListener("submit", (event) => { const form = event.target.closest("[data-browser-address-form]"); if (!form) return; event.preventDefault(); const value = String(new FormData(form).get("address") || "").trim(); if (/^(gmail|outlook|yahoo|netflix|spotify|discord|youtube|drive)$/i.test(value) || /\s/.test(value) || /^(appjavafx|pacote office|word|excel|apresenta|slides|leitor pdf|editor de texto|navegador|programa para computador)/i.test(value) || OSLab.progSites?.isKeyword(value) || OSLab.cadSites?.isKeyword(value)) performSearch(record, value, "address"); else load(record, value, { source: "address" }); });
       const navigateClick = (event) => {
         const nav = event.target.closest("[data-browser-nav]")?.dataset.browserNav;
         if (!nav) return;
@@ -356,7 +360,7 @@
       record.toolbar.addEventListener("focusin", (event) => { if (event.target.matches("[name='address']")) changed(record, "focus-address"); });
       record.content.addEventListener("click", (event) => {
         navigateClick(event);
-        if (OSLab.extBrowser?.click(record, event) || OSLab.extSites?.click(record, event) || OSLab.progSites?.click(record, event) || OSLab.zapSites?.click(record, event) || OSLab.audioSites?.click(record, event) || OSLab.driverSites?.click(record, event)) return;
+        if (OSLab.extBrowser?.click(record, event) || OSLab.extSites?.click(record, event) || OSLab.cadSites?.click(record, event) || OSLab.progSites?.click(record, event) || OSLab.zapSites?.click(record, event) || OSLab.audioSites?.click(record, event) || OSLab.driverSites?.click(record, event)) return;
         const go = event.target.closest("[data-browser-go]")?.dataset.browserGo; if (go) { load(record, go, { source: "page" }); if (event.target.closest("[data-browser-first-result]")) changed(record, "first-result", { value: go }); }
         const tabUrl = event.target.closest("[data-browser-open-tab]")?.dataset.browserOpenTab; if (tabUrl) { const tab = OSLab.browserState.open(record.browserState, tabUrl); load(record, tabUrl, { push: false }); changed(record, "open-tab", { value: tabUrl, openedTabId: tab.id }); }
         const historyGo = event.target.closest("[data-browser-history-go]")?.dataset.browserHistoryGo; if (historyGo) { record.browserState.historyOpen = false; load(record, historyGo, { source: "history" }); changed(record, "history-select", { value: historyGo }); }
@@ -388,7 +392,7 @@
       });
       record.content.addEventListener("change", (event) => OSLab.extBrowser?.change(record, event) || OSLab.progSites?.change(record, event) || OSLab.audioSites?.change(record, event) || OSLab.driverSites?.change(record, event));
       record.content.addEventListener("submit", (event) => {
-        if (OSLab.extBrowser?.submit(record, event) || OSLab.zapSites?.submit(record, event) || OSLab.audioSites?.submit(record, event) || OSLab.driverSites?.submit(record, event)) return;
+        if (OSLab.extBrowser?.submit(record, event) || OSLab.cadSites?.submit(record, event) || OSLab.zapSites?.submit(record, event) || OSLab.audioSites?.submit(record, event) || OSLab.driverSites?.submit(record, event)) return;
         const googleForm = event.target.closest("[data-google-search]");
         const netflixForm = event.target.closest("[data-netflix-search]");
         const ipQuiz = event.target.closest("[data-myip-quiz]");
@@ -411,6 +415,8 @@
     }
   }
   function navigate(record, value) { return load(record, value); }
+  /** abre o endereço numa guia nova (links que chegam no celular, por exemplo) */
+  function openTab(record, value) { ensureHistory(record); const tab = OSLab.browserState.open(record.browserState, value); load(record, value, { push: false }); changed(record, "open-tab", { value, openedTabId: tab.id }); return tab; }
   function openGoogle(record) {
     ensureHistory(record);
     if (record.browserState.currentUrl === "google.com") {
@@ -435,5 +441,5 @@
   OSLab.software?.subscribe?.(() => { records.forEach((record) => record.element?.isConnected ? render(record) : records.delete(record)); });
   OSLab.installLab?.subscribe?.(() => { records.forEach((record) => record.element?.isConnected ? render(record) : records.delete(record)); });
   OSLab.browserTrail?.subscribe?.(() => { records.forEach((record) => { if (record.element?.isConnected) record.element.dataset.browserHint = visualTarget(record); else records.delete(record); }); });
-  OSLab.browserApp = { render, navigate, openGoogle, search: performSearch, prepareMission, browsers, getState(record) { return OSLab.browserState.snapshot(record.browserState); }, refresh(record) { record.pageRefreshed = true; return load(record, currentLocation(record), { push: false, action: "refresh" }); } };
+  OSLab.browserApp = { render, navigate, openTab, openGoogle, search: performSearch, prepareMission, browsers, getState(record) { return OSLab.browserState.snapshot(record.browserState); }, refresh(record) { record.pageRefreshed = true; return load(record, currentLocation(record), { push: false, action: "refresh" }); } };
 })(window);

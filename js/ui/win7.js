@@ -24,7 +24,7 @@
   const ICON = (name, size = 48) => `assets/win7/icons/${name}-${size}.png`;
 
   // trilhas de outros sistemas e apps que não existem no Windows 7 (Configurações e Microsoft Store)
-  const TRAILS = new Set(["missions", "exercises", "vpn", "vpnlab", "installlab", "digitallife", "userspermissions", "wifilab", "driverslab", "audiolab", "tasklab", "storelab", "browsertrail", "browsermuseum", "whatsapp", "printer", "aulaonline", "driverinstaller", "audioinstaller", "installer", "progslab", "extlab", "w10lab"]);
+  const TRAILS = new Set(["missions", "exercises", "vpn", "vpnlab", "installlab", "digitallife", "userspermissions", "wifilab", "driverslab", "audiolab", "tasklab", "storelab", "browsertrail", "browsermuseum", "whatsapp", "printer", "aulaonline", "driverinstaller", "audioinstaller", "installer", "progslab", "extlab", "cadlab", "phonelink", "w10lab"]);
   const HIDDEN_APPS = new Set(["settings", "msstore"]);
   const APP_ICONS = { computer: "this-pc", explorer: "file-explorer", recycle: "recycle-empty", taskmanager: "task-manager", controlpanel: "control-panel", texteditor: "notepad", terminal: "cmd" };
   const TITLES = { computer: "Computador", explorer: "Windows Explorer", texteditor: "Bloco de Notas", terminal: "Prompt de Comando", controlpanel: "Painel de Controle" };

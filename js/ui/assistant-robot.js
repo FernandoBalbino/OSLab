@@ -16,6 +16,7 @@
   let previousExtMission = null;
   let previousW10Mission = null;
   let previousW7Mission = null;
+  let previousCadMission = null;
 
   function safe(value) { return OSLab.ui.escapeHtml(value); }
   function icon(name) { return OSLab.learningPath.icon(name); }
@@ -31,6 +32,7 @@
       if (event.target.matches("[data-task-record-form]")) { event.preventDefault(); OSLab.taskLab.verifyRecord(Object.fromEntries(new FormData(event.target))); return; }
       if (event.target.matches("[data-progs-record-form]")) { event.preventDefault(); OSLab.progTrailApp.submitRecord(event.target); return; }
       if (event.target.matches("[data-ext-record-form]")) { event.preventDefault(); OSLab.extTrailApp.submitRecord(event.target); return; }
+      if (event.target.matches("[data-cad-record-form]")) { event.preventDefault(); OSLab.cadTrailApp.submitRecord(event.target); return; }
       if (event.target.matches("[data-store-record-form]")) { event.preventDefault(); OSLab.storeLab.verifyRecord(Object.fromEntries(new FormData(event.target))); return; }
       if (event.target.matches("[data-drivers-record-form]")) { event.preventDefault(); OSLab.driversLab.verifyRecord(Object.fromEntries(new FormData(event.target))); return; }
       if (!event.target.matches("[data-wifi-record-form]")) return;
@@ -42,7 +44,7 @@
     return root;
   }
   function place() {
-    const focusedLayout = root.classList.contains("is-users-permissions") || root.classList.contains("is-wifi-lab") || root.classList.contains("is-drivers-lab") || root.classList.contains("is-audio-lab") || root.classList.contains("is-task-lab") || root.classList.contains("is-store-lab") || root.classList.contains("is-prog-lab") || root.classList.contains("is-ext-lab") || root.classList.contains("is-w10-lab") || root.classList.contains("is-w7-lab") ? null : document.querySelector(".missions-window.is-focused .learning-layout, .exercises-window.is-focused .learning-layout, .vpn-lab-window.is-focused .learning-layout, .install-lab-window.is-focused .learning-layout, .browser-trail-window.is-focused .learning-layout");
+    const focusedLayout = root.classList.contains("is-users-permissions") || root.classList.contains("is-wifi-lab") || root.classList.contains("is-drivers-lab") || root.classList.contains("is-audio-lab") || root.classList.contains("is-task-lab") || root.classList.contains("is-store-lab") || root.classList.contains("is-prog-lab") || root.classList.contains("is-ext-lab") || root.classList.contains("is-w10-lab") || root.classList.contains("is-w7-lab") || root.classList.contains("is-cad-lab") ? null : document.querySelector(".missions-window.is-focused .learning-layout, .exercises-window.is-focused .learning-layout, .vpn-lab-window.is-focused .learning-layout, .install-lab-window.is-focused .learning-layout, .browser-trail-window.is-focused .learning-layout");
     const host = focusedLayout || document.querySelector("#desktop");
     if (host && root.parentElement !== host) host.appendChild(root);
     root.classList.toggle("is-docked", Boolean(focusedLayout));
@@ -172,7 +174,7 @@
     const installLabProgress = OSLab.installLab?.getProgress?.();
     const browserTrailProgress = OSLab.browserTrail?.getProgress?.();
     const usersProgress = OSLab.userMissions?.getProgress?.();
-    const view = OSLab.wifiLabApp?.assistantView() || OSLab.driversLabApp?.assistantView() || OSLab.audioLabApp?.assistantView() || OSLab.taskLabApp?.assistantView() || OSLab.storeTrailApp?.assistantView() || OSLab.progTrailApp?.assistantView() || OSLab.extTrailApp?.assistantView() || OSLab.w10TrailApp?.assistantView() || OSLab.w7TrailApp?.assistantView() || OSLab.digitalLifeApp?.assistantView() || (usersProgress?.active && !usersProgress.active.suspended ? renderUsersPermissions(usersProgress) : browserTrailProgress?.active ? renderBrowserTrail(browserTrailProgress) : installLabProgress?.active ? renderInstallLab(installLabProgress) : vpnLabProgress?.active ? renderVpnLab(vpnLabProgress) : exerciseSession ? renderExercise(exerciseSession) : missionProgress?.active ? renderMission(missionProgress) : null);
+    const view = OSLab.wifiLabApp?.assistantView() || OSLab.driversLabApp?.assistantView() || OSLab.audioLabApp?.assistantView() || OSLab.taskLabApp?.assistantView() || OSLab.storeTrailApp?.assistantView() || OSLab.progTrailApp?.assistantView() || OSLab.extTrailApp?.assistantView() || OSLab.w10TrailApp?.assistantView() || OSLab.w7TrailApp?.assistantView() || OSLab.cadTrailApp?.assistantView() || OSLab.digitalLifeApp?.assistantView() || (usersProgress?.active && !usersProgress.active.suspended ? renderUsersPermissions(usersProgress) : browserTrailProgress?.active ? renderBrowserTrail(browserTrailProgress) : installLabProgress?.active ? renderInstallLab(installLabProgress) : vpnLabProgress?.active ? renderVpnLab(vpnLabProgress) : exerciseSession ? renderExercise(exerciseSession) : missionProgress?.active ? renderMission(missionProgress) : null);
     if (view?.kind === "browser-trail" && (document.querySelector(".browser-museum-window.is-focused:not(.is-minimized)") || OSLab.browserMuseum?.getSelected?.())) {
       document.body.classList.remove("has-learning-assistant");
       root.className = "learning-assistant is-hidden";
@@ -213,6 +215,9 @@
     const w7Mission = view?.kind === "w7-lab" ? OSLab.w7Lab.getProgress().active?.id : null;
     if (w7Mission && w7Mission !== previousW7Mission) collapsed = false;
     previousW7Mission = w7Mission;
+    const cadMission = view?.kind === "cad-lab" ? OSLab.cadLab.getProgress().active?.id : null;
+    if (cadMission && cadMission !== previousCadMission) collapsed = false;
+    previousCadMission = cadMission;
     previousKind = view?.kind || null;
     document.body.classList.toggle("has-learning-assistant", Boolean(view));
     if (!view) { root.className = "learning-assistant is-hidden"; root.innerHTML = ""; place(); return; }
@@ -240,6 +245,8 @@
     if (w10Answer) { OSLab.w10Lab.answer(Number(w10Answer.dataset.w10Answer)); return; }
     const w7Answer = event.target.closest("[data-w7-answer]");
     if (w7Answer) { OSLab.w7Lab.answer(Number(w7Answer.dataset.w7Answer)); return; }
+    const cadAnswer = event.target.closest("[data-cad-answer]");
+    if (cadAnswer) { OSLab.cadLab.answer(Number(cadAnswer.dataset.cadAnswer)); return; }
     const taskAnswer = event.target.closest("[data-task-answer]");
     if (taskAnswer) { OSLab.taskLab.answer(Number(taskAnswer.dataset.taskAnswer)); return; }
     const audioAnswer = event.target.closest("[data-audio-answer]");
@@ -272,6 +279,7 @@
     if (action.startsWith("ext-")) { await OSLab.extTrailApp.action(action, event); return; }
     if (action.startsWith("w10-")) { await OSLab.w10TrailApp.action(action, event); return; }
     if (action.startsWith("w7-")) { await OSLab.w7TrailApp.action(action, event); return; }
+    if (action.startsWith("cad-")) { await OSLab.cadTrailApp.action(action, event); return; }
     if (action === "task-open") OSLab.shell.openApp("tasklab");
     if (action === "task-tool") { event.stopPropagation(); OSLab.taskLabApp.openTool(); }
     if (action === "task-hint") OSLab.taskLab.useHint();

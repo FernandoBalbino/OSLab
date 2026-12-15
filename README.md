@@ -10,6 +10,7 @@ Laboratório virtual estático para alunos praticarem conceitos de Sistemas Oper
 - Atividade do Gerenciador de Tarefas: <https://fernandobalbino.github.io/OSLab/atividade/>
 - Telão da trilha Programas do PC Novo: <https://fernandobalbino.github.io/OSLab/slideprogramas/>
 - Slides Windows 11, 10 e 7 (áreas de trabalho com prints reais): <https://fernandobalbino.github.io/OSLab/slidewindows/>
+- Trilha Final: Cadastros na Internet: <https://fernandobalbino.github.io/OSLab/index.html?app=cadlab>
 
 ## Telão
 
@@ -225,6 +226,24 @@ A **Chrome Web Store** (`chromewebstore.google.com`) é uma réplica da loja atu
 Páginas internas: `chrome://extensions` (cartões, Detalhes, Acesso ao site, Permitir no modo anônimo, Fixar, Modo do desenvolvedor, Atalhos do teclado e o quadro **Revise N extensões**), `chrome://settings` (Mecanismo de pesquisa com o aviso "está controlando esta configuração", Na inicialização e **Verificação de segurança**) e as páginas das extensões (captura do GoFullPage, PDF do Acrobat e a Nova guia do Momentum). Sites de prática: `techexplained.org`, `portal.aluno.oslab` (Biblioteca, Horário, Boletim, Fale com o professor e Entrar: matrícula `20260142`, senha `Lab@Redes2026`), `noticiasdobairro.com.br`, `aulas.oslab.tv`, `mercadinhodobairro.com.br` e `buscaturbo.net`.
 
 Código: `js/ext/` (dados da loja, catálogo, estado e missões), `js/apps/ext-store.js`, `ext-sites.js`, `ext-browser.js`, `ext-trail-app.js` e `css/ext.css`; testes em `tests/ext-lab.test.mjs`. Rota direta: `index.html?app=extlab`.
+
+## Trilha Final: Cadastros na Internet
+
+A **Trilha Final** fecha o OSLab com 10 missões de cadastro nas plataformas que o aluno vai usar na vida. Tudo acontece no Chrome do OSLab, com sites simulados, e os códigos de verificação e links de confirmação chegam no novo app **Vincular ao Celular** (o Phone Link do Windows 11), que mostra os SMS e as notificações de e-mail do "celular do Alex". Os dados pessoais são fictícios e ficam na **ficha do robô** (nome, CPF válido de teste, nascimento, celular e e-mail): os sites só aceitam esses dados, para ninguém digitar CPF de verdade.
+
+| Unidade | Missões |
+| --- | --- |
+| Primeira conta | 1. Duolingo (idioma, meta, perfil, senha e confirmar o e-mail pelo link) · 2. Canva com **Continuar com o Google** (escolher a conta, ler as permissões, tipo Estudante) · 3. GitHub em inglês (username disponível, regra de senha do GitHub, "Pick the image that is the correct way up" e launch code de 8 números) |
+| Cidadania digital | 4. Conta gov.br (CPF, termo, Não sou um robô, dados da Receita, SMS e senha forte) · 5. Página do Participante do Enem com **Entrar com gov.br** e autorização de dados · 6. Verificação em duas etapas no gov.br (ativar e testar saindo e entrando de novo) |
+| Trabalho e estágio | 7. CIEE (dados, Ensino Técnico + curso + 2º ano + manhã, disponibilidade que não bate com a escola nem à noite, ativar pelo e-mail) · 8. LinkedIn (código no e-mail, foto profissional, título e 3 competências profissionais) |
+| Compras e golpes | 9. Shopee sem clicar no anúncio **Patrocinado** falso, cadastro com SMS e recusar salvar o cartão · 10. Golpe dos "valores a receber": abrir o SMS sem digitar nada, marcar os 3 sinais de golpe, fechar a guia, **Denunciar spam** e consultar no site oficial do Banco Central com gov.br |
+
+Peças novas:
+- app **Vincular ao Celular** (área de trabalho e menu Iniciar), com Mensagens e Notificações, código em destaque com Copiar, link que abre em nova guia do Chrome e Denunciar spam e bloquear; cada mensagem nova também aparece como notificação do Windows;
+- 12 sites simulados: `duolingo.com`, `canva.com`, `accounts.google.com`, `github.com`, `acesso.gov.br` (criar conta, entrar, autorizar, Segurança da conta e **Esqueci minha senha**), `enem.inep.gov.br`, `portal.ciee.org.br`, `linkedin.com`, `shopee.com.br`, `shopee-ofertas.shop` (falso), `valores-govbr.online` (golpe) e `valoresareceber.bcb.gov.br`;
+- regras de senha de cada site na tela (cada regra fica verde ao digitar), aviso de senha fácil de adivinhar (nome, ano de nascimento, 123456, "senha") e faixa "Simulação do OSLab" em todos os sites.
+
+O botão **Reiniciar missão** (no robô e na página da trilha) apaga a conta da missão no site simulado e prepara tudo de novo (na missão 10, manda um SMS novo do golpe). Se o aluno entregar dados ao site falso (missões 9 e 10), a missão só termina depois de reiniciar. Se a conta gov.br não existir nas missões 5, 6 e 10, o robô cria uma e mostra a senha. **Redefinir progresso** zera a trilha, as contas e as mensagens para o próximo aluno. Rota direta: `index.html?app=cadlab`; telão: `telao/?trilhas=cadlab`. Código: `js/cad/` (estado, sites e missões), `js/apps/cad-phone-app.js`, `js/apps/cad-trail-app.js` e `css/cad.css`; testes em `tests/cad-lab.test.mjs`.
 
 ## Trilhas em fases
 
