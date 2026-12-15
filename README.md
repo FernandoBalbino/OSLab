@@ -235,7 +235,7 @@ Código: `js/ext/` (dados da loja, catálogo, estado e missões), `js/apps/ext-s
 
 ## Trilha Final: Cadastros na Internet
 
-A **Trilha Final** fecha o OSLab com 10 missões de cadastro nas plataformas que o aluno vai usar na vida. Tudo acontece no Chrome do OSLab, com sites simulados, e os códigos de verificação e links de confirmação chegam no novo app **Vincular ao Celular** (o Phone Link do Windows 11), que mostra os SMS e as notificações de e-mail do "celular do Alex". Os dados pessoais são fictícios e ficam na **ficha do robô** (nome, CPF válido de teste, nascimento, celular e e-mail): os sites só aceitam esses dados, para ninguém digitar CPF de verdade.
+A **Trilha Final** fecha o OSLab com 16 missões de cadastro nas plataformas que o aluno vai usar na vida. Tudo acontece no Chrome do OSLab, com sites simulados, e os códigos de verificação e links de confirmação chegam no novo app **Vincular ao Celular** (o Phone Link do Windows 11), que mostra os SMS e as notificações de e-mail do "celular do Alex". Os dados pessoais são fictícios e ficam na **ficha do robô** (nome, CPF válido de teste, nascimento, celular e e-mail): os sites só aceitam esses dados, para ninguém digitar CPF de verdade.
 
 | Unidade | Missões |
 | --- | --- |
@@ -243,10 +243,13 @@ A **Trilha Final** fecha o OSLab com 10 missões de cadastro nas plataformas que
 | Cidadania digital | 4. Conta gov.br (CPF, termo, Não sou um robô, dados da Receita, SMS e senha forte) · 5. Página do Participante do Enem com **Entrar com gov.br** e autorização de dados · 6. Verificação em duas etapas no gov.br (ativar e testar saindo e entrando de novo) |
 | Trabalho e estágio | 7. CIEE (dados, Ensino Técnico + curso + 2º ano + manhã, disponibilidade que não bate com a escola nem à noite, ativar pelo e-mail) · 8. LinkedIn (código no e-mail, foto profissional, título e 3 competências profissionais) |
 | Compras e golpes | 9. Shopee sem clicar no anúncio **Patrocinado** falso, cadastro com SMS e recusar salvar o cartão · 10. Golpe dos "valores a receber": abrir o SMS sem digitar nada, marcar os 3 sinais de golpe, fechar a guia, **Denunciar spam** e consultar no site oficial do Banco Central com gov.br |
+| Contas do dia a dia | 11. Conta Google (criar o @gmail.com, senha forte, código por SMS) · 12. Conta Microsoft (para Windows, Office e Xbox; código por e-mail) |
+| Redes e lazer | 13. Instagram com privacidade (conta privada + verificação em duas etapas) · 14. Steam com Steam Guard (confirmação de e-mail + 2FA) |
+| Mais compras e trabalho | 15. Mercado Livre (e-mail, código, CPF e senha) · 16. Carteira de Trabalho Digital (entra com gov.br e mostra o número da carteira) |
 
 Peças novas:
 - app **Vincular ao Celular** (área de trabalho e menu Iniciar), com Mensagens e Notificações, código em destaque com Copiar, link que abre em nova guia do Chrome e Denunciar spam e bloquear; cada mensagem nova também aparece como notificação do Windows;
-- 12 sites simulados: `duolingo.com`, `canva.com`, `accounts.google.com`, `github.com`, `acesso.gov.br` (criar conta, entrar, autorizar, Segurança da conta e **Esqueci minha senha**), `enem.inep.gov.br`, `portal.ciee.org.br`, `linkedin.com`, `shopee.com.br`, `shopee-ofertas.shop` (falso), `valores-govbr.online` (golpe) e `valoresareceber.bcb.gov.br`;
+- 18 sites simulados: `duolingo.com`, `canva.com`, `accounts.google.com` (login social e criar Conta Google), `github.com`, `acesso.gov.br` (criar conta, entrar, autorizar, Segurança da conta e **Esqueci minha senha**), `enem.inep.gov.br`, `portal.ciee.org.br`, `linkedin.com`, `shopee.com.br`, `shopee-ofertas.shop` (falso), `valores-govbr.online` (golpe), `valoresareceber.bcb.gov.br`, `account.microsoft.com`, `instagram.com`, `store.steampowered.com`, `mercadolivre.com.br` e `carteiradetrabalho.gov.br`;
 - regras de senha de cada site na tela (cada regra fica verde ao digitar), aviso de senha fácil de adivinhar (nome, ano de nascimento, 123456, "senha") e faixa "Simulação do OSLab" em todos os sites.
 
 O botão **Reiniciar missão** (no robô e na página da trilha) apaga a conta da missão no site simulado e prepara tudo de novo (na missão 10, manda um SMS novo do golpe). Se o aluno entregar dados ao site falso (missões 9 e 10), a missão só termina depois de reiniciar. Se a conta gov.br não existir nas missões 5, 6 e 10, o robô cria uma e mostra a senha. **Redefinir progresso** zera a trilha, as contas e as mensagens para o próximo aluno. Rota direta: `index.html?app=cadlab`; telão: `telao/?trilhas=cadlab`. Código: `js/cad/` (estado, sites e missões), `js/apps/cad-phone-app.js`, `js/apps/cad-trail-app.js` e `css/cad.css`; testes em `tests/cad-lab.test.mjs`.
