@@ -10,8 +10,9 @@
   const H = {
     DUO: "duolingo.com", CANVA: "canva.com", GACC: "accounts.google.com", GH: "github.com", GOV: "acesso.gov.br", ENEM: "enem.inep.gov.br",
     CIEE: "portal.ciee.org.br", LI: "linkedin.com", SHOPEE: "shopee.com.br", FAKESHOP: "shopee-ofertas.shop", SCAM: "valores-govbr.online", BCB: "valoresareceber.bcb.gov.br",
+    MS: "account.microsoft.com", IG: "instagram.com", STEAM: "store.steampowered.com", ML: "mercadolivre.com.br", CTPS: "carteiradetrabalho.gov.br",
   };
-  const ALIAS = { "www.duolingo.com": H.DUO, "www.canva.com": H.CANVA, "www.github.com": H.GH, "gov.br": H.GOV, "www.gov.br": H.GOV, "sso.acesso.gov.br": H.GOV, "enem.inep.gov.br/participante": H.ENEM, "ciee.org.br": H.CIEE, "www.ciee.org.br": H.CIEE, "www.linkedin.com": H.LI, "br.linkedin.com": H.LI, "www.shopee.com.br": H.SHOPEE };
+  const ALIAS = { "www.duolingo.com": H.DUO, "www.canva.com": H.CANVA, "www.github.com": H.GH, "gov.br": H.GOV, "www.gov.br": H.GOV, "sso.acesso.gov.br": H.GOV, "enem.inep.gov.br/participante": H.ENEM, "ciee.org.br": H.CIEE, "www.ciee.org.br": H.CIEE, "www.linkedin.com": H.LI, "br.linkedin.com": H.LI, "www.shopee.com.br": H.SHOPEE, "signup.live.com": H.MS, "login.live.com": H.MS, "outlook.live.com": H.MS, "www.instagram.com": H.IG, "steamcommunity.com": H.STEAM, "www.mercadolivre.com.br": H.ML, "cadastro.mercadolivre.com.br": H.ML };
   const HOSTS = new Set([...Object.values(H), ...Object.keys(ALIAS)]);
   const isHost = (h) => HOSTS.has(String(h || "").toLowerCase());
   function split(url) {
@@ -143,7 +144,7 @@
 
   // ================= gov.br =================
   const govHead = (record, right = "") => `<header class="gov-head"><span class="gov-word"><b>gov</b><i>.br</i></span><span class="gov-sep"></span><span>Acesso gov.br</span>${right}</header>`;
-  const CLIENTS = { enem: { name: "Página do Participante do Enem", org: "Inep", back: `${H.ENEM}/inicio`, data: ["Nome", "CPF", "E-mail", "Telefone celular", "Data de nascimento"] }, bcb: { name: "Sistema Valores a Receber", org: "Banco Central do Brasil", back: `${H.BCB}/consulta`, data: ["Nome", "CPF"] } };
+  const CLIENTS = { enem: { name: "Página do Participante do Enem", org: "Inep", back: `${H.ENEM}/inicio`, data: ["Nome", "CPF", "E-mail", "Telefone celular", "Data de nascimento"] }, bcb: { name: "Sistema Valores a Receber", org: "Banco Central do Brasil", back: `${H.BCB}/consulta`, data: ["Nome", "CPF"] }, ctps: { name: "Carteira de Trabalho Digital", org: "Ministério do Trabalho e Emprego", back: `${H.CTPS}/inicio`, data: ["Nome", "CPF", "Data de nascimento", "Número do PIS/NIS"] } };
   function govLogin(record, q) {
     const c = ui(record), L = (c.gl = c.gl || { stage: "cpf" }), cliente = q.get("cliente") || L.client || null;
     if (q.get("cliente")) L.client = q.get("cliente");
@@ -319,6 +320,96 @@
     return `<section class="cad-site bc-site">${SIM}${head}<main>${main}</main></section>`;
   }
 
+
+  // ========================================================================
+  // ======  Plataformas extras (missões 11–16): Conta Google, Microsoft,  ==
+  // ======  Instagram, Steam, Mercado Livre e Carteira de Trabalho Digital ==
+  // ========================================================================
+  const GTAKEN = ["alex", "alexsantos", "aluno", "teste", "contato", "google", "admin", "gmail"];
+  const gUserProblem = (u) => { const v = String(u || "").toLowerCase(); if (v.length < 6) return "Use pelo menos 6 caracteres."; if (!/^[a-z0-9.]+$/.test(v)) return "Use só letras, números e pontos (sem espaço)."; if (GTAKEN.includes(v)) return "Esse nome de usuário já existe. Tente outro, como alex.santos.oslab."; return null; };
+  const stUserProblem = (u) => { const v = String(u || ""); if (v.length < 3) return "O nome da conta precisa de pelo menos 3 caracteres."; if (["alex", "steam", "admin", "teste", "aluno"].includes(v.toLowerCase())) return "Esse nome de conta já está em uso. Escolha outro."; return null; };
+  const igUserProblem = (u) => { const v = String(u || "").toLowerCase(); if (v.length < 3) return "Escolha um nome de usuário."; if (!/^[a-z0-9._]+$/.test(v)) return "Use só letras, números, ponto e sublinhado."; if (["alex", "instagram", "aluno", "admin"].includes(v)) return "Esse nome de usuário não está disponível."; return null; };
+
+  // ---------------- Conta Google (criar conta) ----------------
+  const G_MONTHS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  function googleAccHome(record) {
+    const a = S().account("google"), first = (a?.name || "Você").split(" ")[0];
+    return `<section class="cad-site ga-site g2-site">${SIM}<header class="g2-home-head"><div class="ga-logo"><img src="assets/digital/brands/google.png" alt="" /><span>Conta do Google</span></div><span class="g2-avatar">${safe(first[0] || "A")}</span></header><main class="g2-home"><div class="cad-big-ok">✓</div><h1>Olá, ${safe(first)}!</h1><p>Sua Conta do Google está pronta: <b>${safe(a?.email || "")}</b>. Com uma conta só você usa vários serviços:</p><div class="g2-apps">${[["Gmail", "✉"], ["YouTube", "▶"], ["Drive", "🗂"], ["Play Store", "🛍"], ["Fotos", "🖼"]].map(([n, e]) => `<span><b>${e}</b>${n}</span>`).join("")}</div><p class="gov-small">Dica: ative a verificação em duas etapas para proteger a conta mesmo se alguém descobrir a senha.</p></main></section>`;
+  }
+  function googleSignup(record, path, q) {
+    const a = S().account("google"), c = ui(record), g = (c.gsu = c.gsu || { stage: "nome" }), v = c.vals.gsu || {};
+    const card = (title, sub, body) => `<section class="cad-site ga-site g2-site">${SIM}<div class="ga-card is-wide"><div class="ga-logo"><img src="assets/digital/brands/google.png" alt="" /><span>Criar uma Conta do Google</span></div><div class="g2-grid"><div class="g2-left"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ""}</div><div class="g2-right">${body}</div></div></div></section>`;
+    if (path === "signup/verify" && a) return card("Confirme que é você", `Para sua segurança, enviamos um código por SMS para <b>${phoneTail()}</b>. Abra o Vincular ao Celular.`, `<form data-cad-form="gg-code">${codeInput("code", 6, "Digite o código")}${errBox(record, "gsu")}${noteBox(record, "gsu")}<div class="g2-actions"><button type="button" class="ga-ghost" data-cad="gg-resend">Reenviar</button><button type="submit" class="ga-btn">Verificar</button></div></form>`);
+    if (path === "signup/ok" && a?.created) return card("Pronto! Sua Conta do Google foi criada", `Seu novo endereço é <b>${safe(a.email)}</b>.`, `<div class="cad-big-ok">✓</div><button type="button" class="ga-btn" data-browser-go="${H.GACC}/inicio">Continuar</button>`);
+    if (g.stage === "nasc") return card("Informações básicas", "Insira sua data de nascimento e gênero.", `<form data-cad-form="gg-nasc"><div class="g2-row3">${sel(v, "dia", "Dia", Array.from({ length: 31 }, (_, i) => String(i + 1)))}${sel(v, "mes", "Mês", G_MONTHS)}${inp(v, "ano", "Ano", { ph: "Ano", type: "number" })}</div>${sel(v, "genero", "Gênero", ["Mulher", "Homem", "Prefiro não informar"])}${errBox(record, "gsu")}<div class="g2-actions"><span></span><button type="submit" class="ga-btn">Avançar</button></div></form>`);
+    if (g.stage === "user") { const base = plain(g.nome || "").replace(/[^a-z0-9]/g, ""); return card("Escolha seu endereço do Gmail", "O nome de usuário vira o seu e-mail, terminado em @gmail.com.", `<form data-cad-form="gg-user"><div class="g2-userbox"><input name="user" value="${safe(v.user || "")}" placeholder="Nome de usuário" autocomplete="off" spellcheck="false" /><span>@gmail.com</span></div><p class="g2-hint">Letras, números e pontos. Sugestões: <b>${safe(base || "nome")}.oslab</b>, <b>${safe(base || "nome")}2026</b></p>${errBox(record, "gsu")}<div class="g2-actions"><span></span><button type="submit" class="ga-btn">Avançar</button></div></form>`); }
+    if (g.stage === "senha") return card("Crie uma senha forte", "Use 8 caracteres ou mais, misturando letras, números e símbolos.", `<form data-cad-form="gg-senha">${pw(v, "senha", "Senha", ["min8", "upper", "lower", "number"], { confirm: true })}${errBox(record, "gsu")}<div class="g2-actions"><span></span><button type="submit" class="ga-btn">Avançar</button></div></form>`);
+    return card("Criar uma Conta do Google", "Insira seu nome.", `<form data-cad-form="gg-nome"><div class="g2-row">${inp(v, "nome", "Nome", { ph: "Nome" })}${inp(v, "sobrenome", "Sobrenome", { ph: "Sobrenome", req: false })}</div>${errBox(record, "gsu")}<div class="g2-actions"><button type="button" class="ga-ghost" data-browser-go="${H.GACC}/signin?app=canva">Fazer login</button><button type="submit" class="ga-btn">Avançar</button></div></form>`);
+  }
+
+  // ---------------- Conta Microsoft ----------------
+  const MS_LOGO = `<span class="ms-logo" aria-hidden="true"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00a4ef"></i><i style="background:#ffb900"></i></span>`;
+  function microsoft(record, path, q) {
+    const a = S().account("microsoft"), c = ui(record), m = (c.msu = c.msu || { stage: "email" }), v = c.vals.msu || {};
+    const shell = (body) => `<section class="cad-site ms-site">${SIM}<main class="ms-main"><div class="ms-card"><div class="ms-brand">${MS_LOGO}<span class="ms-word">Microsoft</span></div>${body}</div></main></section>`;
+    if (path === "inicio" && a?.created) return `<section class="cad-site ms-site">${SIM}<header class="ms-home-head"><div class="ms-brand">${MS_LOGO}<span class="ms-word">Microsoft</span></div><span class="ms-avatar">${safe((a.name || "A")[0])}</span></header><main class="ms-home"><div class="cad-big-ok">✓</div><h1>Tudo pronto, ${safe((a.name || "").split(" ")[0])}!</h1><p>Sua conta Microsoft <b>${safe(a.email)}</b> entra no Windows, no Office, no Teams e no Xbox.</p><div class="ms-tiles">${[["Outlook", "✉"], ["Word", "📄"], ["OneDrive", "☁"], ["Teams", "👥"], ["Xbox", "🎮"]].map(([n, e]) => `<span><b>${e}</b>${n}</span>`).join("")}</div></main></section>`;
+    if (m.stage === "verify" && a) return shell(`<h1>Verificar e-mail</h1><p>Digite o código que enviamos para <b>${safe(D().EMAIL)}</b>.</p><form data-cad-form="ms-code">${codeInput("code", 7, "Código")}${errBox(record, "msu")}${noteBox(record, "msu")}<button type="submit" class="ms-btn">Avançar</button></form>`);
+    if (m.stage === "nasc") return shell(`<h1>Mais algumas informações</h1><p>Confirme o país/região e a data de nascimento.</p><form data-cad-form="ms-nasc">${sel({ pais: v.pais || "Brasil" }, "pais", "País/região", ["Brasil", "Portugal", "Argentina"])}${inp(v, "nasc", "Data de nascimento", { mask: "date", ph: "dd/mm/aaaa" })}${errBox(record, "msu")}<button type="submit" class="ms-btn">Avançar</button></form>`);
+    if (m.stage === "nome") return shell(`<h1>Qual é o seu nome?</h1><form data-cad-form="ms-nome"><div class="g2-row">${inp(v, "nome", "Nome")}${inp(v, "sobrenome", "Sobrenome")}</div>${errBox(record, "msu")}<button type="submit" class="ms-btn">Avançar</button></form>`);
+    if (m.stage === "senha") return shell(`<h1>Criar uma senha</h1><p>Insira a senha que você quer usar na conta.</p><form data-cad-form="ms-senha">${pw(v, "senha", "Senha", ["min8", "upper", "lower", "number"])}${errBox(record, "msu")}<button type="submit" class="ms-btn">Avançar</button></form>`);
+    return shell(`<h1>Criar conta</h1><p>Use seu e-mail para criar uma conta da Microsoft.</p><form data-cad-form="ms-email">${inp(v, "email", "E-mail", { type: "email", ph: "alguem@exemplo.com" })}${errBox(record, "msu")}<button type="submit" class="ms-btn">Avançar</button></form><p class="ms-legal">Se você já usa um serviço da Microsoft, já tem uma conta.</p>`);
+  }
+
+  // ---------------- Instagram ----------------
+  function instagram(record, path, q) {
+    const a = S().account("instagram"), c = ui(record), g = (c.igu = c.igu || { stage: "cadastro" }), v = c.vals.igu || {};
+    const card = (body) => `<section class="cad-site ig-site">${SIM}<main class="ig-main"><div class="ig-card"><div class="ig-brand"><span class="ig-logo">Instagram</span></div>${body}</div></main></section>`;
+    if (path === "config" && a?.verified) return `<section class="cad-site ig-site">${SIM}<header class="ig-head"><span class="ig-logo is-small">Instagram</span><span class="ig-me">${a.privacy ? "🔒" : "🌐"} @${safe(a.username)}</span></header><main class="ig-config"><h1>Deixe seu perfil seguro</h1><p class="gov-small">Num perfil público, qualquer pessoa vê suas fotos. Ajuste antes de começar a postar.</p><article class="ig-box"><div><b>Conta privada</b><p>Só quem você aprovar vê suas fotos.</p></div><button type="button" class="ig-toggle ${a.privacy ? "is-on" : ""}" data-cad="ig-privacy" aria-pressed="${Boolean(a.privacy)}"><span></span></button></article><article class="ig-box"><div><b>Verificação em duas etapas</b><p>Pede um código no celular ao entrar num aparelho novo.</p></div><button type="button" class="ig-toggle ${a.twoFactor ? "is-on" : ""}" data-cad="ig-2fa" aria-pressed="${Boolean(a.twoFactor)}"><span></span></button></article>${errBox(record, "igu-cfg")}${a.saved ? `<div class="gov-ok">✓ Perfil protegido!</div>` : `<button type="button" class="ig-btn" data-cad="ig-save">Concluir</button>`}</main></section>`;
+    if (g.stage === "code" && a) return card(`<h1 class="ig-h">Insira o código de confirmação</h1><p>Enviamos um e-mail com um código para <b>${safe(D().EMAIL)}</b>.</p><form data-cad-form="ig-code">${codeInput()}${errBox(record, "igu")}${noteBox(record, "igu")}<button type="submit" class="ig-btn">Avançar</button></form>`);
+    return card(`<p class="ig-tag">Cadastre-se para ver fotos e vídeos dos seus amigos.</p><form data-cad-form="ig-1">${inp(v, "email", "E-mail", { type: "email" })}${inp(v, "nome", "Nome completo")}${inp(v, "user", "Nome de usuário")}${pw(v, "senha", "Senha", ["min6"])}${errBox(record, "igu")}<button type="submit" class="ig-btn">Cadastre-se</button></form><p class="ig-legal">Ao se cadastrar, você concorda com os Termos, a Política de Privacidade e a Política de Cookies.</p>`);
+  }
+
+  // ---------------- Steam ----------------
+  function steam(record, path, q) {
+    const a = S().account("steam"), c = ui(record), g = (c.stu = c.stu || { stage: "email" }), v = c.vals.stu || {};
+    const shell = (body, wide = false) => `<section class="cad-site st-site">${SIM}<header class="st-head"><span class="st-word">STEAM</span><nav><span>LOJA</span><span>COMUNIDADE</span><span>SUPORTE</span></nav></header><main class="st-main"><div class="st-card ${wide ? "is-wide" : ""}">${body}</div></main></section>`;
+    if (path === "inicio" && a?.created) return shell(`<div class="cad-big-ok">✓</div><h1>Bem-vindo ao Steam, ${safe(a.username)}!</h1><p>Sua conta de jogos está pronta.</p><p class="st-guard">🛡 Steam Guard ativado — ao entrar num PC novo, o Steam pede um código do seu e-mail. Mesmo que descubram sua senha, não entram sem o código.</p>`, true);
+    if (g.stage === "guard" && a) return shell(`<h1>Proteja sua conta com o Steam Guard</h1><p>Enviamos um código de verificação em duas etapas para <b>${safe(D().EMAIL)}</b>.</p><form data-cad-form="st-guard">${codeInput("code", 5)}${errBox(record, "stu")}${noteBox(record, "stu")}<button type="submit" class="st-btn">Ativar e entrar</button></form>`);
+    if (g.stage === "conta" && a?.verified) return shell(`<h1>Crie sua conta</h1><p>Escolha um nome de conta Steam e uma senha.</p><form data-cad-form="st-conta">${inp(v, "user", "Nome da conta Steam")}${pw(v, "senha", "Senha", ["min8", "number"])}${errBox(record, "stu")}<button type="submit" class="st-btn">Concluir</button></form>`);
+    if (g.stage === "verify" && a) return shell(`<h1>Verifique seu e-mail</h1><p>Enviamos um código para <b>${safe(D().EMAIL)}</b> para confirmar a conta.</p><form data-cad-form="st-verify">${codeInput("code", 5)}${errBox(record, "stu")}${noteBox(record, "stu")}<button type="submit" class="st-btn">Avançar</button></form>`);
+    return shell(`<h1>Crie sua conta</h1><form data-cad-form="st-email">${inp(v, "email", "Endereço de e-mail", { type: "email" })}${inp(v, "email2", "Confirme o e-mail", { type: "email" })}${sel({ pais: v.pais || "Brasil" }, "pais", "País de residência", ["Brasil", "Portugal", "Argentina"])}<label class="cad-captcha"><input type="checkbox" name="robo" ${v.robo ? "checked" : ""} /><span>Não sou um robô</span><i>🛡 hCaptcha</i></label>${errBox(record, "stu")}<button type="submit" class="st-btn">Continuar</button></form>`);
+  }
+
+  // ---------------- Mercado Livre ----------------
+  function mercadolivre(record, path, q) {
+    const a = S().account("mercadolivre"), c = ui(record), g = (c.mlu = c.mlu || { stage: "email" }), v = c.vals.mlu || {};
+    const head = `<header class="ml-head"><button type="button" class="ml-word" data-browser-go="${H.ML}">mercado<b>livre</b></button><span class="ml-search">Buscar produtos, marcas e muito mais…</span><span class="ml-cart">🛒</span></header>`;
+    const card = (body) => `<section class="cad-site ml-site">${SIM}${head}<main class="ml-main"><div class="ml-card">${body}</div></main></section>`;
+    if (a?.created && path !== "cadastro") return `<section class="cad-site ml-site">${SIM}${head}<main class="ml-home"><p class="ml-hello">Olá, ${safe((a.nome || "").split(" ")[0])}! Sua conta foi criada. Boas compras.</p><div class="ml-grid">${[["📱", "Celular", 899], ["🎧", "Fone Bluetooth", 129], ["⌨️", "Teclado", 149], ["🖥", "Monitor", 749], ["🔌", "Carregador", 59], ["🖱", "Mouse", 79]].map(([e, n, pr]) => `<article><b>${e}</b><span>${n}</span><strong>R$ ${pr},90</strong><em>Frete grátis</em></article>`).join("")}</div></main></section>`;
+    if (g.stage === "senha") return card(`<h1>Crie sua senha</h1><form data-cad-form="ml-senha">${pw(v, "senha", "Senha", ["min8", "upper", "number"])}${errBox(record, "mlu")}<button type="submit" class="ml-btn">Continuar</button></form>`);
+    if (g.stage === "dados") return card(`<h1>Complete seus dados</h1><form data-cad-form="ml-dados">${inp(v, "nome", "Nome")}${inp(v, "sobrenome", "Sobrenome")}${inp(v, "cpf", "CPF", { mask: "cpf", ph: "000.000.000-00" })}${errBox(record, "mlu")}<button type="submit" class="ml-btn">Continuar</button></form>`);
+    if (g.stage === "code") return card(`<h1>Digite o código</h1><p>Enviamos um código de segurança para <b>${safe(D().EMAIL)}</b>.</p><form data-cad-form="ml-code">${codeInput()}${errBox(record, "mlu")}${noteBox(record, "mlu")}<button type="submit" class="ml-btn">Continuar</button></form>`);
+    return card(`<h1>Ingresse na sua conta</h1><p>Digite seu e-mail para criar a conta.</p><form data-cad-form="ml-email">${inp(v, "email", "E-mail", { type: "email" })}${errBox(record, "mlu")}<button type="submit" class="ml-btn">Continuar</button></form>`);
+  }
+
+  // ---------------- Carteira de Trabalho Digital (via gov.br) ----------------
+  function ctps(record, path, q) {
+    const a = S().account("ctps");
+    const head = `<header class="ct-head"><span class="gov-word is-small"><b>gov</b><i>.br</i></span><strong>Carteira de Trabalho Digital</strong>${a?.logged ? `<button type="button" class="enem-out" data-cad="ct-logout">Sair</button>` : ""}</header>`;
+    let main;
+    if (a?.logged) main = `<section class="ct-wallet"><div class="ct-doc"><header><span>CARTEIRA DE TRABALHO DIGITAL</span><b>gov.br</b></header><h1>${safe(D().NOME.toUpperCase())}</h1><dl><div><dt>CPF</dt><dd>${safe(D().CPF)}</dd></div><div><dt>Nº da carteira</dt><dd>7${D().CEL.replace(/\D/g, "").slice(-6)}</dd></div><div><dt>Nascimento</dt><dd>${safe(D().NASC)}</dd></div></dl></div><article class="ct-contratos"><h2>Contratos de trabalho</h2><p class="ct-empty">Nenhum contrato registrado ainda.</p><p class="gov-small">Quando você for contratado, o contrato aparece aqui sozinho. É este número que a empresa pede no primeiro emprego.</p></article></section>`;
+    else main = `<section class="ct-landing"><h1>Sua Carteira de Trabalho, 100% digital</h1><p>Consulte seus contratos, salários e o número da sua carteira. O acesso é pela conta gov.br.</p><button type="button" class="enem-gov" data-cad="ct-govbr">Entrar com <b>gov</b><i>.br</i></button><p class="gov-small">A Carteira de Trabalho Digital não pede senha: o login é no site oficial acesso.gov.br.</p></section>`;
+    return `<section class="cad-site ct-site">${SIM}${head}<main>${main}</main></section>`;
+  }
+
+  // ---------------- envios para o celular (plataformas extras) ----------------
+  function sendGoogleCode() { S().sendCode("google", { kind: "sms", from: "Google", text: (k) => `G-${k} é o seu código de verificação do Google. Não compartilhe com ninguém.` }); }
+  function sendMsCode() { S().sendCode("microsoft", { kind: "email", from: "Equipe de Contas da Microsoft", subject: "Código de segurança da conta Microsoft", size: 7, text: (k) => `Código de segurança da conta Microsoft: ${k}. Se não foi você, ignore este e-mail.` }); }
+  function sendIgCode() { S().sendCode("instagram", { kind: "email", from: "Instagram", subject: "Confirme sua conta no Instagram", text: (k) => `${k} é o seu código do Instagram. Não compartilhe com ninguém.` }); }
+  function sendSteamCode() { S().sendCode("steam", { kind: "email", from: "Steam", subject: "Confirme seu endereço de e-mail", size: 5, text: (k) => `Antes de criar sua conta, confirme seu e-mail com este código: ${k}` }); }
+  function sendSteamGuard() { S().sendCode("steam", { kind: "email", from: "Steam", subject: "Seu código de acesso do Steam Guard", purpose: "guard", size: 5, text: (k) => `O código de acesso do Steam Guard de que você precisa é: ${k}` }); }
+  function sendMlCode() { S().sendCode("mercadolivre", { kind: "email", from: "Mercado Livre", subject: "Seu código de segurança", text: (k) => `Seu código do Mercado Livre é ${k}. Nunca compartilhe este código com ninguém.` }); }
+
   // ================= roteamento =================
   /** o que acontece ao abrir um endereço (uma vez por navegação): links de confirmação e volta do gov.br */
   function visit(host, path, q) {
@@ -327,6 +418,7 @@
     if (host === H.CIEE && path === "estudante/confirmar") { const a = S().account("ciee"); if (a?.created && !a.verified && q.get("t") === a.token) { S().update("ciee", { verified: true }); step("ciee", "confirmed"); } }
     if (host === H.ENEM && path === "inicio" && g?.session && g.authorized?.enem && !S().account("enem")?.logged) { S().update("enem", { logged: true }); step("enem", "logged"); }
     if (host === H.BCB && path === "consulta" && g?.session && g.authorized?.bcb && !S().account("bcb")?.logged) { S().update("bcb", { logged: true }); step("bcb", "checked"); }
+    if (host === H.CTPS && path === "inicio" && g?.session && g.authorized?.ctps && !S().account("ctps")?.logged) { S().update("ctps", { logged: true }); step("ctps", "carteira"); }
   }
   function render(record) {
     const [host, path, q] = where(record), c = ui(record);
@@ -334,7 +426,7 @@
     if (c.lastUrl !== url) { c.lastUrl = url; c.err = {}; c.note = {}; visit(host, path, q); }
     if (host === H.DUO) return duo(record, path, q);
     if (host === H.CANVA) return canva(record, path, q);
-    if (host === H.GACC) return google(record, path, q);
+    if (host === H.GACC) { if (path.startsWith("signup")) return googleSignup(record, path, q); if (path === "inicio") return googleAccHome(record); return google(record, path, q); }
     if (host === H.GH) return github(record, path, q);
     if (host === H.GOV) return gov(record, path, q);
     if (host === H.ENEM) return enem(record, path, q);
@@ -344,6 +436,11 @@
     if (host === H.FAKESHOP) return fakeShop(record, path, q);
     if (host === H.SCAM) return scam(record, path, q);
     if (host === H.BCB) return bcb(record, path, q);
+    if (host === H.MS) return microsoft(record, path, q);
+    if (host === H.IG) return instagram(record, path, q);
+    if (host === H.STEAM) return steam(record, path, q);
+    if (host === H.ML) return mercadolivre(record, path, q);
+    if (host === H.CTPS) return ctps(record, path, q);
     return null;
   }
 
@@ -404,6 +501,16 @@
       case "sp-resend": sendShopeeCode(); redraw(record); return true;
       case "sp-card-no": S().update("shopee", { cardChoice: "no" }); step("shopee", "card-no"); redraw(record); return true;
       case "sp-card-yes": c.note["sp-card"] = "Este é o computador da escola, usado por várias pessoas. Pense bem: o cartão ficaria salvo na conta aberta aqui."; step("shopee", "card-yes"); redraw(record); return true;
+      case "gg-resend": sendGoogleCode(); c.note.gsu = "Enviamos um código novo por SMS."; redraw(record); return true;
+      case "ms-resend": sendMsCode(); c.note.msu = "Enviamos um código novo para o e-mail."; redraw(record); return true;
+      case "ig-resend": sendIgCode(); c.note.igu = "Enviamos um código novo."; redraw(record); return true;
+      case "st-resend": if ((c.stu || {}).stage === "guard") sendSteamGuard(); else sendSteamCode(); c.note.stu = "Enviamos um código novo."; redraw(record); return true;
+      case "ml-resend": sendMlCode(); c.note.mlu = "Enviamos um código novo."; redraw(record); return true;
+      case "ig-privacy": { const on = !S().account("instagram")?.privacy; S().update("instagram", { privacy: on }); if (on) step("instagram", "privacy"); redraw(record); return true; }
+      case "ig-2fa": { const on = !S().account("instagram")?.twoFactor; S().update("instagram", { twoFactor: on }); if (on) step("instagram", "2fa"); redraw(record); return true; }
+      case "ig-save": { const ig = S().account("instagram") || {}; if (!ig.privacy) { c.err["igu-cfg"] = "Deixe a conta privada antes de concluir: é o que protege suas fotos."; redraw(record); return true; } if (!ig.twoFactor) { c.err["igu-cfg"] = "Ative a verificação em duas etapas antes de concluir."; redraw(record); return true; } delete c.err["igu-cfg"]; S().update("instagram", { saved: true }); step("instagram", "saved"); redraw(record); return true; }
+      case "ct-govbr": step("ctps", "govbr"); ui(record).gl = { stage: "cpf", client: "ctps" }; go(record, `${H.GOV}/login?cliente=ctps`); return true;
+      case "ct-logout": S().update("ctps", { logged: false }); go(record, H.CTPS); return true;
       default: return false;
     }
   }
@@ -592,6 +699,26 @@
       }
       case "fs": S().update("fakeshop", { sent: true }); step("fakeshop", "sent"); redraw(record); return true;
       case "sc": S().update("scam", { sent: true }); step("scam", "sent"); redraw(record); return true;
+      case "gg-nome": { if (!String(v.nome || "").trim()) return fail(record, "gsu", "Digite seu nome.", v); c.gsu = { stage: "nasc", nome: `${String(v.nome).trim()}${v.sobrenome ? " " + String(v.sobrenome).trim() : ""}` }; c.vals.gsu = v; step("google", "name"); redraw(record); return true; }
+      case "gg-nasc": { if (!v.dia || !v.mes || !(Number(v.ano) >= 1900 && Number(v.ano) <= 2020)) return fail(record, "gsu", "Confira o dia, o mês e o ano de nascimento.", v); if (!v.genero) return fail(record, "gsu", "Escolha o gênero.", v); c.gsu.stage = "user"; c.vals.gsu = { ...c.vals.gsu, ...v }; step("google", "basic"); redraw(record); return true; }
+      case "gg-user": { const e = gUserProblem(v.user); if (e) return fail(record, "gsu", e, v); S().update("google", { email: `${plain(v.user)}@gmail.com`, name: c.gsu.nome, created: false }); c.gsu.stage = "senha"; step("google", "user"); redraw(record); return true; }
+      case "gg-senha": { const e = pwProblem(v, "senha", ["min8", "upper", "lower", "number"], { confirm: true }); if (e) return fail(record, "gsu", e, v); S().sendCode("google", { kind: "sms", from: "Google", text: (k) => `G-${k} é o seu código de verificação do Google. Não compartilhe com ninguém.` }); step("google", "password"); go(record, `${H.GACC}/signup/verify`); return true; }
+      case "gg-code": { const r = S().checkCode("google", v.code); if (!r.ok) return fail(record, "gsu", "Código inválido. Confira o SMS mais recente no Vincular ao Celular."); S().update("google", { created: true, verified: true }); c.gsu = { stage: "nome" }; step("google", "verified"); go(record, `${H.GACC}/signup/ok`); return true; }
+      case "ms-email": { const e = emailProblem(v.email); if (e) return fail(record, "msu", e, v); S().update("microsoft", { email: D().EMAIL, created: false }); c.msu = { stage: "senha" }; c.vals.msu = v; step("microsoft", "email"); redraw(record); return true; }
+      case "ms-senha": { const e = pwProblem(v, "senha", ["min8", "upper", "lower", "number"]); if (e) return fail(record, "msu", e, v); c.msu.stage = "nome"; step("microsoft", "password"); redraw(record); return true; }
+      case "ms-nome": { if (!String(v.nome || "").trim() || !String(v.sobrenome || "").trim()) return fail(record, "msu", "Digite nome e sobrenome.", v); S().update("microsoft", { name: `${v.nome} ${v.sobrenome}` }); c.msu.stage = "nasc"; redraw(record); return true; }
+      case "ms-nasc": { if (digits(v.nasc).length !== 8) return fail(record, "msu", "Digite a data de nascimento (dd/mm/aaaa).", v); c.msu.stage = "verify"; sendMsCode(); step("microsoft", "dados"); redraw(record); return true; }
+      case "ms-code": { const r = S().checkCode("microsoft", v.code); if (!r.ok) return fail(record, "msu", "Código inválido. Confira o e-mail mais recente no Vincular ao Celular."); S().update("microsoft", { created: true }); c.msu = { stage: "email" }; step("microsoft", "created"); go(record, `${H.MS}/inicio`); return true; }
+      case "ig-1": { const e = emailProblem(v.email) || (String(v.nome || "").trim() ? null : "Digite seu nome completo.") || igUserProblem(v.user) || pwProblem(v, "senha", ["min6"]); if (e) return fail(record, "igu", e, v); S().update("instagram", { email: D().EMAIL, name: String(v.nome).trim(), username: plain(v.user), verified: false, privacy: false, twoFactor: false }); c.igu = { stage: "code" }; sendIgCode(); step("instagram", "cadastro"); redraw(record); return true; }
+      case "ig-code": { const r = S().checkCode("instagram", v.code); if (!r.ok) return fail(record, "igu", "Código inválido. Confira o e-mail mais recente."); S().update("instagram", { verified: true }); c.igu = { stage: "config" }; step("instagram", "code"); go(record, `${H.IG}/config`); return true; }
+      case "st-email": { const e = emailProblem(v.email) || (plain(v.email) === plain(v.email2) ? null : "Os dois e-mails não são iguais.") || (v.robo ? null : "Marque Não sou um robô."); if (e) return fail(record, "stu", e, v); S().update("steam", { email: D().EMAIL, verified: false, created: false }); c.stu = { stage: "verify" }; sendSteamCode(); step("steam", "email"); redraw(record); return true; }
+      case "st-verify": { const r = S().checkCode("steam", v.code); if (!r.ok) return fail(record, "stu", "Código inválido. Confira o e-mail mais recente."); S().update("steam", { verified: true }); c.stu = { stage: "conta" }; step("steam", "verified"); redraw(record); return true; }
+      case "st-conta": { const e = stUserProblem(v.user) || pwProblem(v, "senha", ["min8", "number"]); if (e) return fail(record, "stu", e, v); S().update("steam", { username: v.user }); c.stu = { stage: "guard" }; sendSteamGuard(); step("steam", "conta"); redraw(record); return true; }
+      case "st-guard": { const r = S().checkCode("steam", v.code, "guard"); if (!r.ok) return fail(record, "stu", "Código do Steam Guard inválido. Confira o e-mail mais recente."); S().update("steam", { created: true, twoFactor: true }); c.stu = { stage: "email" }; step("steam", "guard"); go(record, `${H.STEAM}/inicio`); return true; }
+      case "ml-email": { const e = emailProblem(v.email); if (e) return fail(record, "mlu", e, v); S().update("mercadolivre", { email: D().EMAIL, created: false }); c.mlu = { stage: "code" }; sendMlCode(); step("mercadolivre", "email"); redraw(record); return true; }
+      case "ml-code": { const r = S().checkCode("mercadolivre", v.code); if (!r.ok) return fail(record, "mlu", "Código inválido. Confira o e-mail mais recente."); c.mlu = { stage: "dados" }; step("mercadolivre", "code"); redraw(record); return true; }
+      case "ml-dados": { if (String(v.nome || "").trim().length < 2 || String(v.sobrenome || "").trim().length < 2) return fail(record, "mlu", "Digite nome e sobrenome.", v); if (digits(v.cpf) !== digits(D().CPF)) return fail(record, "mlu", "Use o CPF fictício da ficha do robô. Nunca digite seu CPF de verdade numa simulação.", v); S().update("mercadolivre", { nome: `${v.nome} ${v.sobrenome}` }); c.mlu = { stage: "senha" }; step("mercadolivre", "dados"); redraw(record); return true; }
+      case "ml-senha": { const e = pwProblem(v, "senha", ["min8", "upper", "number"]); if (e) return fail(record, "mlu", e, v); S().update("mercadolivre", { created: true }); c.mlu = { stage: "email" }; step("mercadolivre", "created"); go(record, H.ML); return true; }
       default: return false;
     }
   }
@@ -626,6 +753,12 @@
     [/linkedin|linked in/, [[H.LI, "LinkedIn: entre ou cadastre-se", "Mais de 1 bilhão de profissionais. Encontre vagas, estágios e monte seu perfil profissional."]]],
     [/shopee/, [[H.FAKESHOP, "Shopee Oficial® - Cadastre-se e Ganhe R$ 500 em Cupons", "Promoção de aniversário! Só hoje: cadastre seu cartão e ganhe R$ 500 em cupons. Restam poucos!", true], [H.SHOPEE, "Shopee Brasil | Ofertas incríveis. Melhores preços do mercado", "Compre na Shopee com frete grátis e cupons. Baixe o app ou cadastre-se pelo site."]]],
     [/valores a receber|dinheiro esquecido|svr|banco central/, [[H.BCB, "Sistema Valores a Receber - Banco Central do Brasil", "Consulte se você tem dinheiro esquecido em bancos. O acesso é gratuito, com a conta gov.br."]]],
+    [/conta google|criar gmail|criar e-?mail|nova conta google|gmail/, [[`${H.GACC}/signup`, "Criar sua Conta do Google", "Uma conta grátis para usar Gmail, YouTube, Google Drive, a Play Store e muito mais."]]],
+    [/conta microsoft|conta da microsoft|outlook|hotmail|live\.com/, [[H.MS, "Criar conta - Conta da Microsoft", "Uma conta para entrar no Windows, Office, OneDrive, Teams e Xbox."]]],
+    [/instagram|insta\b/, [[H.IG, "Instagram", "Crie uma conta para ver fotos e vídeos dos seus amigos e compartilhar momentos."]]],
+    [/steam|jogos no pc|criar conta steam/, [[`${H.STEAM}/join`, "Criar uma conta Steam", "Crie sua conta gratuita e junte-se à maior plataforma de jogos para PC."]]],
+    [/mercado ?livre|mercadolivre|mercado-livre/, [[`${H.ML}/cadastro`, "Crie sua conta - Mercado Livre", "Cadastre-se grátis e compre com frete grátis e milhares de ofertas."]]],
+    [/carteira de trabalho|ctps|carteira digital|carteira profissional/, [[H.CTPS, "Carteira de Trabalho Digital", "Consulte seus contratos e o número da sua carteira de trabalho com a conta gov.br."]]],
   ];
   function searchResults(query) {
     const q = plain(query);
@@ -636,9 +769,9 @@
     return `<section class="google-results-page psr-page cad-results">${head}<main><p class="google-result-count">Aproximadamente ${(hit[1].length * 4120000).toLocaleString("pt-BR")} resultados (0,27 segundos)</p>${cards}</main></section>`;
   }
   const isKeyword = (value) => { const v = String(value || "").trim(); return Boolean(v) && !v.includes(".") && !v.includes("/") && RESULTS.some(([re]) => re.test(plain(v))); };
-  const TITLES = { [H.DUO]: "Duolingo", [H.CANVA]: "Canva", [H.GACC]: "Fazer login – Contas do Google", [H.GH]: "GitHub", [H.GOV]: "Acesso gov.br", [H.ENEM]: "Página do Participante", [H.CIEE]: "CIEE - Estudante", [H.LI]: "LinkedIn", [H.SHOPEE]: "Shopee Brasil", [H.FAKESHOP]: "Shopee Ofertas® - Cupons", [H.SCAM]: "VALORES A RECEBER - RESGATE", [H.BCB]: "Valores a Receber - BCB" };
+  const TITLES = { [H.DUO]: "Duolingo", [H.CANVA]: "Canva", [H.GACC]: "Fazer login – Contas do Google", [H.GH]: "GitHub", [H.GOV]: "Acesso gov.br", [H.ENEM]: "Página do Participante", [H.CIEE]: "CIEE - Estudante", [H.LI]: "LinkedIn", [H.SHOPEE]: "Shopee Brasil", [H.FAKESHOP]: "Shopee Ofertas® - Cupons", [H.SCAM]: "VALORES A RECEBER - RESGATE", [H.BCB]: "Valores a Receber - BCB", [H.MS]: "Conta da Microsoft", [H.IG]: "Instagram", [H.STEAM]: "Bem-vindo ao Steam", [H.ML]: "Mercado Livre", [H.CTPS]: "Carteira de Trabalho Digital" };
   const title = (url) => { const [h] = split(url); return TITLES[h] || null; };
-  const LOGOS = { [H.DUO]: "duolingo", [H.CANVA]: "canva", [H.GACC]: "google", [H.GH]: "github", [H.GOV]: "govbr", [H.ENEM]: "govbr", [H.CIEE]: "ciee", [H.LI]: "linkedin", [H.SHOPEE]: "shopee", [H.FAKESHOP]: "shopee", [H.SCAM]: "alerta", [H.BCB]: "bcb" };
+  const LOGOS = { [H.DUO]: "duolingo", [H.CANVA]: "canva", [H.GACC]: "google", [H.GH]: "github", [H.GOV]: "govbr", [H.ENEM]: "govbr", [H.CIEE]: "ciee", [H.LI]: "linkedin", [H.SHOPEE]: "shopee", [H.FAKESHOP]: "shopee", [H.SCAM]: "alerta", [H.BCB]: "bcb", [H.MS]: "microsoft", [H.IG]: "instagram", [H.STEAM]: "steam", [H.ML]: "mercadolivre", [H.CTPS]: "govbr" };
   const logo = (url) => { const [h] = split(url); const n = LOGOS[h]; return n ? (n === "google" ? "assets/digital/brands/google.png" : `assets/cad/brands/${n}.svg`) : null; };
 
   O.cadSites = { H, isHost, split, render, click, submit, wire, searchResults, isKeyword, title, logo, cpfValid, sendGovCode, CLIENTS, TAKEN };

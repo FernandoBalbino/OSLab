@@ -1896,5 +1896,11 @@
   "./assets/cad/photos/praia.svg",
   "./assets/cad/photos/vazio.svg",
   "./css/trail-highlight.css",
-  "./js/ui/trail-highlight.js"
+  "./js/ui/trail-highlight.js",
+  "./assets/cad/brands/google.svg",
+  "./assets/cad/brands/microsoft.svg",
+  "./assets/cad/brands/instagram.svg",
+  "./assets/cad/brands/steam.svg",
+  "./assets/cad/brands/mercadolivre.svg",
+  "./assets/cad/brands/carteira.svg"
 ]

@@ -53,9 +53,33 @@
       "O Banco Central não manda link por SMS e nunca cobra taxa. A consulta oficial é em valoresareceber.bcb.gov.br, com a conta gov.br.",
       [["abrir", `${PHONE} Abra o SMS do resgate e toque no link (só para investigar: não digite nada!).`], ["sinais", "No robô, marque os 3 sinais de golpe que você encontrou e clique em Conferir."], ["fechar", "Feche a guia do site falso no X da guia."], ["denunciar", "No Vincular ao Celular, clique em Denunciar spam na mensagem."], ["oficial", "Digite valoresareceber.bcb.gov.br no Chrome, acesse com gov.br e veja o resultado."]],
       q("Chegou um SMS dizendo que você tem dinheiro a receber, com um link. O que fazer?", ["Clicar e preencher rápido, antes de expirar.", "Responder o SMS pedindo mais informações.", "Não clicar: consultar digitando o endereço oficial e denunciar a mensagem."], 2, ["A pressa é a arma do golpista: o cronômetro é falso.", "Responder confirma que o número é ativo e atrai mais golpes.", "Correto! Digite você mesmo o endereço oficial, nunca use o link da mensagem."]), "record"],
+    ["google", "Conta Google (Gmail)", "A Conta do Google é uma só para o Gmail, o YouTube, o Google Drive e a Play Store. Vale ter a sua, com senha forte e um celular para recuperar o acesso.", "Crie uma Conta do Google do zero: escolha seu endereço @gmail.com, uma senha forte e confirme o código do celular.",
+      "O nome de usuário vira o seu e-mail. Se o que você quer já existe, o Google avisa: tente variações, como alex.santos.oslab.",
+      [["open", "No Chrome, pesquise Conta Google (ou digite accounts.google.com/signup) e abra Criar sua Conta do Google."], ["dados", "Preencha nome, data de nascimento e gênero."], ["email", "Escolha um nome de usuário disponível — ele vira o seu @gmail.com."], ["senha", "Crie uma senha forte, sem seu nome ou data de nascimento."], ["confirmar", `${PHONE} Digite o código do SMS do Google.`]],
+      q("Para que serve uma Conta do Google?", ["Só para mandar e-mail no Gmail.", "Para usar vários serviços com um login só: Gmail, YouTube, Drive e Play Store.", "Só para jogar."], 1, ["O Gmail é só um dos serviços.", "Isso! Uma conta abre o Gmail, o YouTube, o Drive e a Play Store.", "Com ela você faz bem mais do que jogar."])],
+    ["microsoft", "Conta Microsoft", "A conta Microsoft entra no Windows, no Office (Word, Excel), no Teams e no Xbox. Como técnico, você vai mexer nela o tempo todo.", "Crie uma conta Microsoft com o e-mail da ficha, uma senha forte e confirme o código que chega no e-mail.",
+      "A Microsoft manda o código por e-mail (não por SMS). Abra o Vincular ao Celular na aba Notificações.",
+      [["open", "Pesquise Conta Microsoft (ou account.microsoft.com) e clique em Criar conta."], ["email", "Digite o e-mail da ficha do robô."], ["senha", "Crie uma senha forte."], ["dados", "Preencha nome, país e data de nascimento."], ["confirmar", `${PHONE} Digite o código do e-mail da Microsoft.`]],
+      q("Para que serve a conta Microsoft?", ["Entrar no Windows, no Office e no Xbox.", "Só para o Xbox.", "Só para navegar na internet."], 0, ["Isso! É a mesma conta do Windows, do Office e do Xbox.", "Serve para o Xbox e para muito mais.", "Para navegar basta o navegador; a conta Microsoft faz mais."])],
+    ["instagram", "Instagram com privacidade", "Rede social também é a sua imagem na internet. No Instagram dá para deixar o perfil privado, criar uma senha forte e ligar a verificação em duas etapas.", "Crie a conta no Instagram, confirme o e-mail e deixe o perfil seguro: conta privada e verificação em duas etapas.",
+      "Num perfil público qualquer pessoa vê suas fotos. Privado = só quem você aprova.",
+      [["open", "Pesquise Instagram (ou instagram.com) e abra a tela de cadastro."], ["cadastro", "Preencha e-mail, nome, nome de usuário e senha e clique em Cadastre-se."], ["codigo", `${PHONE} Digite o código do e-mail do Instagram.`], ["privado", "Em Deixe seu perfil seguro, ligue Conta privada."], ["proteger", "Ligue a Verificação em duas etapas e clique em Concluir."]],
+      q("Por que deixar o perfil privado?", ["Para aparecer mais nas buscas.", "Para que só pessoas aprovadas vejam suas fotos.", "Para ganhar seguidores automaticamente."], 1, ["Privado não serve para aparecer mais; serve para proteger.", "Isso! Você controla quem vê o que você posta.", "Não existe seguidor automático — isso costuma ser golpe."])],
+    ["steam", "Steam com Steam Guard", "O Steam é a maior loja de jogos para PC. A conta tem o Steam Guard, uma verificação em duas etapas que protege seus jogos e seus dados.", "Crie uma conta Steam, confirme o e-mail, escolha nome de conta e senha e ative o Steam Guard.",
+      "O Steam confirma seu e-mail antes de criar a conta, e o Steam Guard pede um código a cada aparelho novo.",
+      [["open", "Pesquise Steam (ou store.steampowered.com/join) e abra Criar uma conta."], ["email", "Digite e confirme o e-mail, escolha o país e marque Não sou um robô."], ["confirmar", `${PHONE} Digite o código do e-mail do Steam.`], ["conta", "Escolha um nome de conta disponível e uma senha forte."], ["guard", "Ative o Steam Guard com o código que chega no e-mail."]],
+      q("O que o Steam Guard faz?", ["Deixa o jogo mais rápido.", "Pede um código a cada aparelho novo, protegendo a conta mesmo se descobrirem a senha.", "Dá jogos de graça."], 1, ["Não tem a ver com desempenho.", "Isso! É a verificação em duas etapas do Steam.", "Guard é segurança, não promoção."])],
+    ["mercadolivre", "Mercado Livre", "Outra loja gigante no Brasil. O cadastro pede e-mail, um código de segurança, seus dados e uma senha forte — bem parecido com o da Shopee.", "Crie sua conta no Mercado Livre com o e-mail e o CPF da ficha e uma senha forte.",
+      "Como na Shopee, confira o endereço oficial (mercadolivre.com.br) e desconfie de promoção que pede dados demais.",
+      [["open", "Pesquise Mercado Livre (ou mercadolivre.com.br) e clique em criar conta."], ["email", "Digite o e-mail da ficha e continue."], ["codigo", `${PHONE} Digite o código do e-mail.`], ["dados", "Preencha nome, sobrenome e o CPF da ficha."], ["senha", "Crie uma senha forte e conclua."]],
+      q("Uma promoção pede CPF, cartão e senha para liberar um prêmio. O que fazer?", ["Preencher rápido antes de acabar.", "Desconfiar: loja séria não pede tudo isso para dar prêmio.", "Mandar para os amigos."], 1, ["Pressa é a arma do golpista.", "Isso! Pedir cartão e senha por um prêmio é sinal de golpe.", "Repassar só espalha o golpe."])],
+    ["ctps", "Carteira de Trabalho Digital", "Sua Carteira de Trabalho hoje é digital e fica no gov.br. É o número que a empresa pede no primeiro emprego, e o acesso usa a conta gov.br que você já criou.", "Acesse a Carteira de Trabalho Digital entrando com o gov.br, autorize os dados e veja o número da sua carteira.",
+      "Como no Enem, o login é no site oficial acesso.gov.br. Se você ligou a verificação em duas etapas, o gov.br vai pedir o código do celular.",
+      [["open", "Pesquise Carteira de Trabalho Digital (ou carteiradetrabalho.gov.br)."], ["govbr", "Clique em Entrar com gov.br."], ["login", "Digite o CPF e a senha do gov.br (e o código do celular, se pedir)."], ["autorizar", "Leia os dados pedidos e clique em Autorizar."], ["carteira", "Veja o número da sua carteira e seus dados."]],
+      q("Ao entrar com gov.br na Carteira de Trabalho, onde você digita a senha?", ["Em qualquer site com o logo do gov.br.", "Só no site oficial acesso.gov.br.", "No site da empresa."], 1, ["Golpistas copiam o logo: confira sempre o endereço.", "Isso! A senha do gov.br só é digitada no acesso.gov.br.", "A empresa nunca recebe a sua senha do gov.br."])],
   ];
-  const UNITS = ["Primeira conta", "Primeira conta", "Primeira conta", "Cidadania digital", "Cidadania digital", "Cidadania digital", "Trabalho e estágio", "Trabalho e estágio", "Compras e golpes", "Compras e golpes"];
-  const ICONS = ["duolingo", "canva", "github", "govbr", "enem", "duas-etapas", "ciee", "linkedin", "shopee", "alerta"];
+  const UNITS = ["Primeira conta", "Primeira conta", "Primeira conta", "Cidadania digital", "Cidadania digital", "Cidadania digital", "Trabalho e estágio", "Trabalho e estágio", "Compras e golpes", "Compras e golpes", "Contas do dia a dia", "Contas do dia a dia", "Redes e lazer", "Redes e lazer", "Compras e trabalho", "Compras e trabalho"];
+  const ICONS = ["duolingo", "canva", "github", "govbr", "enem", "duas-etapas", "ciee", "linkedin", "shopee", "alerta", "google", "microsoft", "instagram", "steam", "mercadolivre", "carteira"];
   const catalog = rows.map(([platform, title, description, goal, example, steps, quiz, kind], i) => ({
     id: `cad-${i + 1}`, order: i + 1, platform, title, description, goal, example, kind: kind || null, icon: `assets/cad/brands/${ICONS[i]}.svg`,
     category: UNITS[i], difficulty: i < 3 ? "Básico" : i < 7 ? "Intermediário" : "Avançado",
@@ -102,6 +126,12 @@
       const g = s.account("govbr"); s.update("govbr", { session: false, authorized: { ...(g.authorized || {}), bcb: false } });
       s.send({ kind: "sms", from: "28499", platform: "scam", body: "GOV.BR: Consta um valor de R$ 1.250,00 a receber no seu CPF. Resgate HOJE ou o valor volta ao governo:", link: `${X().H.SCAM}/resgate?id=82998765432`, linkLabel: "valores-govbr.online/resgate" });
     }
+    if (order === 11) s.remove("google");
+    if (order === 12) s.remove("microsoft");
+    if (order === 13) s.remove("instagram");
+    if (order === 14) s.remove("steam");
+    if (order === 15) s.remove("mercadolivre");
+    if (order === 16) { ensureGov(); s.remove("ctps"); const g = s.account("govbr"); s.update("govbr", { session: false, authorized: { ...(g.authorized || {}), ctps: false } }); }
     O.windowManager?.getWindows?.().filter((r) => r.appId === "google").forEach((r) => O.browserApp?.render?.(r));
   }
   function start(id) {
@@ -217,6 +247,50 @@
       if (type === "cad:spam-reported" && pf === "scam") mark("denunciar");
       if (pf === "bcb" && st === "checked") mark("oficial");
       if (pf === "scam" && st === "sent") notice(guard(m));
+    }
+    if (o === 11) {
+      if (type === "browser:action" && host === h.GACC && path.startsWith("signup")) mark("open");
+      if (pf === "google" && st === "basic") { mark("open"); mark("dados"); }
+      if (pf === "google" && st === "user") { mark("open"); mark("dados"); mark("email"); }
+      if (pf === "google" && st === "password") mark("senha");
+      if (pf === "google" && st === "verified") mark("confirmar");
+    }
+    if (o === 12) {
+      if (visit(h.MS)) mark("open");
+      if (pf === "microsoft" && st === "email") { mark("open"); mark("email"); }
+      if (pf === "microsoft" && st === "password") mark("senha");
+      if (pf === "microsoft" && st === "dados") mark("dados");
+      if (pf === "microsoft" && st === "created") mark("confirmar");
+    }
+    if (o === 13) {
+      if (visit(h.IG)) mark("open");
+      if (pf === "instagram" && st === "cadastro") { mark("open"); mark("cadastro"); }
+      if (pf === "instagram" && st === "code") mark("codigo");
+      if (pf === "instagram" && st === "privacy") mark("privado");
+      if (pf === "instagram" && st === "saved") mark("proteger");
+    }
+    if (o === 14) {
+      if (visit(h.STEAM)) mark("open");
+      if (pf === "steam" && st === "email") { mark("open"); mark("email"); }
+      if (pf === "steam" && st === "verified") mark("confirmar");
+      if (pf === "steam" && st === "conta") mark("conta");
+      if (pf === "steam" && st === "guard") mark("guard");
+    }
+    if (o === 15) {
+      if (visit(h.ML)) mark("open");
+      if (pf === "mercadolivre" && st === "email") { mark("open"); mark("email"); }
+      if (pf === "mercadolivre" && st === "code") mark("codigo");
+      if (pf === "mercadolivre" && st === "dados") mark("dados");
+      if (pf === "mercadolivre" && st === "created") mark("senha");
+    }
+    if (o === 16) {
+      if (visit(h.CTPS)) mark("open");
+      if (pf === "ctps" && st === "govbr") { mark("open"); mark("govbr"); }
+      if (pf === "govbr" && st === "login" && detail.client === "ctps") { mark("open"); mark("govbr"); mark("login"); }
+      if (pf === "govbr" && st === "login" && !detail.client) notice("Você entrou direto no acesso.gov.br. A missão é entrar pela Carteira de Trabalho: abra carteiradetrabalho.gov.br e clique em Entrar com gov.br.");
+      if (pf === "govbr" && st === "authorized" && detail.client === "ctps") mark("autorizar");
+      if (pf === "govbr" && st === "denied") notice("Você negou a autorização: sem ela, a Carteira de Trabalho não recebe seus dados. Clique em Entrar com gov.br de novo e Autorize.");
+      if (pf === "ctps" && st === "carteira") mark("carteira");
     }
     if (/^(cad|browser|app):/.test(type)) evaluate();
   });

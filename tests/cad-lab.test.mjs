@@ -39,6 +39,12 @@ const PLAY = {
   7: (f) => { nav(f, f.H.CIEE); ["pessoais", "escola", "interesses", "confirmed"].forEach((s) => step(f, "ciee", s)); },
   8: (f) => { nav(f, f.H.LI); step(f, "linkedin", "account"); step(f, "linkedin", "code"); step(f, "linkedin", "photo", { kind: "formal" }); step(f, "linkedin", "headline"); step(f, "linkedin", "skills"); },
   9: (f) => { nav(f, f.H.SHOPEE); step(f, "shopee", "code"); step(f, "shopee", "created"); step(f, "shopee", "card-no"); },
+  11: (f) => { nav(f, `${f.H.GACC}/signup`); ["basic", "user", "password", "verified"].forEach((st) => step(f, "google", st)); },
+  12: (f) => { nav(f, f.H.MS); ["email", "password", "dados", "created"].forEach((st) => step(f, "microsoft", st)); },
+  13: (f) => { nav(f, f.H.IG); ["cadastro", "code", "privacy", "saved"].forEach((st) => step(f, "instagram", st)); },
+  14: (f) => { nav(f, f.H.STEAM); ["email", "verified", "conta", "guard"].forEach((st) => step(f, "steam", st)); },
+  15: (f) => { nav(f, f.H.ML); ["email", "code", "dados", "created"].forEach((st) => step(f, "mercadolivre", st)); },
+  16: (f) => { nav(f, f.H.CTPS); step(f, "ctps", "govbr"); step(f, "govbr", "login", { client: "ctps" }); step(f, "govbr", "authorized", { client: "ctps" }); step(f, "ctps", "carteira"); },
   10: (f) => {
     nav(f, `${f.H.SCAM}/resgate`); assert.equal(f.lab.verifyRecord({ sinal: ["senha", "taxa", "pressa"] }).ok, true);
     f.emit("browser:action", { action: "close-tab", url: "google.com", closedUrl: `${f.H.SCAM}/resgate` });
@@ -48,18 +54,18 @@ const PLAY = {
 
 test("a trilha tem 10 missões em 4 unidades, com pergunta de 3 opções e ícone de cada plataforma", () => {
   const f = fixture();
-  assert.equal(f.lab.TOTAL, 10);
+  assert.equal(f.lab.TOTAL, 16);
   f.O.cadMissionCatalog.forEach((m) => {
     assert.equal(m.quiz.options.length, 3, m.id); assert.equal(m.quiz.explanations.length, 3, m.id);
     assert.ok(m.steps.length >= 4, m.id); assert.ok(fs.existsSync(path.join(root, m.icon)), m.icon);
   });
-  assert.deepEqual([...new Set(f.O.cadMissionCatalog.map((m) => m.category))], ["Primeira conta", "Cidadania digital", "Trabalho e estágio", "Compras e golpes"]);
+  assert.deepEqual([...new Set(f.O.cadMissionCatalog.map((m) => m.category))], ["Primeira conta", "Cidadania digital", "Trabalho e estágio", "Compras e golpes", "Contas do dia a dia", "Redes e lazer", "Compras e trabalho"]);
   assert.equal(f.lab.getMissions()[1].status, "locked");
 });
 
-test("as 10 missões só terminam com toda a prática e a resposta certa, e liberam a próxima", () => {
+test("as 16 missões só terminam com toda a prática e a resposta certa, e liberam a próxima", () => {
   const f = fixture();
-  for (let o = 1; o <= 10; o += 1) {
+  for (let o = 1; o <= 16; o += 1) {
     assert.equal(f.lab.start(`cad-${o}`).ok, true, `start ${o}`);
     assert.equal(f.lab.answer(0).ok, false, `não responde antes da prática ${o}`);
     PLAY[o](f);
@@ -70,7 +76,7 @@ test("as 10 missões só terminam com toda a prática e a resposta certa, e libe
     assert.equal(quiz(f).correct, true);
     f.lab.finish("return");
   }
-  assert.equal(f.lab.getProgress().totalScore, 100);
+  assert.equal(f.lab.getProgress().totalScore, 160);
 });
 
 test("Reiniciar missão apaga a conta da missão e envia de novo o SMS do golpe", () => {

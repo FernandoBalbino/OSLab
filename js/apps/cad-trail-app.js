@@ -10,8 +10,11 @@
     { slug: "cidadania", kicker: "Unidade 2", title: "Cidadania digital", orders: [4, 5, 6] },
     { slug: "trabalho", kicker: "Unidade 3", title: "Trabalho e estágio", orders: [7, 8] },
     { slug: "golpes", kicker: "Unidade 4", title: "Compras e golpes", orders: [9, 10] },
+    { slug: "contas", kicker: "Unidade 5", title: "Contas do dia a dia", orders: [11, 12] },
+    { slug: "lazer", kicker: "Unidade 6", title: "Redes e lazer", orders: [13, 14] },
+    { slug: "trabalho2", kicker: "Unidade 7", title: "Mais compras e trabalho", orders: [15, 16] },
   ];
-  const SITES = { 1: ["Duolingo", "duolingo.com"], 2: ["Canva", "canva.com"], 3: ["GitHub", "github.com"], 4: ["gov.br", "acesso.gov.br"], 5: ["Enem · Página do Participante", "enem.inep.gov.br"], 6: ["gov.br", "acesso.gov.br"], 7: ["CIEE", "portal.ciee.org.br"], 8: ["LinkedIn", "linkedin.com"], 9: ["Shopee", "shopee.com.br"], 10: ["Banco Central · Valores a Receber", "valoresareceber.bcb.gov.br"] };
+  const SITES = { 1: ["Duolingo", "duolingo.com"], 2: ["Canva", "canva.com"], 3: ["GitHub", "github.com"], 4: ["gov.br", "acesso.gov.br"], 5: ["Enem · Página do Participante", "enem.inep.gov.br"], 6: ["gov.br", "acesso.gov.br"], 7: ["CIEE", "portal.ciee.org.br"], 8: ["LinkedIn", "linkedin.com"], 9: ["Shopee", "shopee.com.br"], 10: ["Banco Central · Valores a Receber", "valoresareceber.bcb.gov.br"], 11: ["Conta Google", "accounts.google.com"], 12: ["Conta Microsoft", "account.microsoft.com"], 13: ["Instagram", "instagram.com"], 14: ["Steam", "store.steampowered.com"], 15: ["Mercado Livre", "mercadolivre.com.br"], 16: ["Carteira de Trabalho Digital", "carteiradetrabalho.gov.br"] };
   const records = new Set();
   let selectedId = null;
   function render(record) {
@@ -49,6 +52,9 @@
       4: [row("Nome", D.NOME), row("Nascimento", D.NASC), row("CPF", D.CPF), row("Celular", D.CEL)], 5: [row("CPF", D.CPF), senhaGov], 6: [row("CPF", D.CPF), senhaGov],
       7: [row("Nome", D.NOME), row("Nascimento", D.NASC), row("CPF", D.CPF), row("E-mail", D.EMAIL), row("Celular", D.CEL), row("Escola", D.ESCOLA), row("Curso", D.CURSO), row("Ano e turno", `${D.ANO} · ${D.TURNO}`)],
       8: [row("E-mail", D.EMAIL), row("Nome", D.NOME), row("Curso", D.CURSO)], 9: [row("Celular", D.CEL)], 10: [row("CPF", D.CPF), senhaGov],
+      11: [row("Nome", D.NOME), row("Nascimento", D.NASC)], 12: [row("E-mail", D.EMAIL), row("Nome", D.NOME), row("Nascimento", D.NASC)],
+      13: [row("E-mail", D.EMAIL), row("Nome", D.NOME)], 14: [row("E-mail", D.EMAIL)],
+      15: [row("E-mail", D.EMAIL), row("Nome", D.NOME), row("CPF", D.CPF)], 16: [row("CPF", D.CPF), senhaGov],
     }[m.order] || [];
     return `<div class="sl-cred cad-ficha"><strong>Ficha do robô · dados fictícios</strong>${by.join("")}</div>`;
   }
