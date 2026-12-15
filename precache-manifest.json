@@ -1894,5 +1894,7 @@
   "./assets/cad/photos/formal.svg",
   "./assets/cad/photos/meme.svg",
   "./assets/cad/photos/praia.svg",
-  "./assets/cad/photos/vazio.svg"
+  "./assets/cad/photos/vazio.svg",
+  "./css/trail-highlight.css",
+  "./js/ui/trail-highlight.js"
 ]

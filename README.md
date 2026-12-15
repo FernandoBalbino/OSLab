@@ -227,6 +227,12 @@ Páginas internas: `chrome://extensions` (cartões, Detalhes, Acesso ao site, Pe
 
 Código: `js/ext/` (dados da loja, catálogo, estado e missões), `js/apps/ext-store.js`, `ext-sites.js`, `ext-browser.js`, `ext-trail-app.js` e `css/ext.css`; testes em `tests/ext-lab.test.mjs`. Rota direta: `index.html?app=extlab`.
 
+## Destaque de trilha nova e perguntas embaralhadas
+
+**Destaque automático da trilha mais nova.** A trilha mais recente aparece destacada para o aluno — badge **NOVO**, brilho pulsante e seta — no atalho da área de trabalho, na barra de tarefas e no menu Iniciar. O destaque some sozinho quando o aluno conclui aquela trilha. É automático: a última trilha da lista `ORDER` em `js/ui/trail-highlight.js` é sempre a destacada; ao criar uma trilha nova no futuro, acrescente o `id` dela no fim dessa lista e ela passa a ser a destacada. Respeita `prefers-reduced-motion`.
+
+**Alternativas embaralhadas.** A ordem das alternativas de cada pergunta é embaralhada por tentativa (`OSLab.learningPath.shuffleOrder`), para a resposta certa não cair sempre na mesma posição e o aluno ter de ler cada opção. A ordem fica estável durante a tentativa; o clique é mapeado para o índice original, então a correção continua certa. Aplicado na Trilha Final de Cadastros.
+
 ## Trilha Final: Cadastros na Internet
 
 A **Trilha Final** fecha o OSLab com 10 missões de cadastro nas plataformas que o aluno vai usar na vida. Tudo acontece no Chrome do OSLab, com sites simulados, e os códigos de verificação e links de confirmação chegam no novo app **Vincular ao Celular** (o Phone Link do Windows 11), que mostra os SMS e as notificações de e-mail do "celular do Alex". Os dados pessoais são fictícios e ficam na **ficha do robô** (nome, CPF válido de teste, nascimento, celular e e-mail): os sites só aceitam esses dados, para ninguém digitar CPF de verdade.

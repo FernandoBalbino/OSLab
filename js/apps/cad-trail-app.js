@@ -58,7 +58,8 @@
   }
   function quiz(m, a) {
     const f = a.feedback;
-    return `<section class="wifi-question" aria-label="Pergunta da missão"><h3>Antes de continuar</h3><p>${safe(m.quiz.text)}</p><div class="wifi-question-options">${m.quiz.options.map((o, i) => `<button type="button" data-cad-answer="${i}" class="${f?.index === i ? f.correct ? "is-correct" : "is-wrong" : ""}" ${a.phase === "completed" ? "disabled" : ""}>${safe(o)}</button>`).join("")}</div>${f ? `<div class="wifi-answer-feedback ${f.correct ? "is-correct" : "is-wrong"}" role="status">${safe(f.text)}</div>` : ""}</section>`;
+    const order = a.quizOrder && a.quizOrder.length === m.quiz.options.length ? a.quizOrder : m.quiz.options.map((_, i) => i);
+    return `<section class="wifi-question" aria-label="Pergunta da missão"><h3>Antes de continuar</h3><p>${safe(m.quiz.text)}</p><div class="wifi-question-options">${order.map((oi) => `<button type="button" data-cad-answer="${oi}" class="${f?.index === oi ? f.correct ? "is-correct" : "is-wrong" : ""}" ${a.phase === "completed" ? "disabled" : ""}>${safe(m.quiz.options[oi])}</button>`).join("")}</div>${f ? `<div class="wifi-answer-feedback ${f.correct ? "is-correct" : "is-wrong"}" role="status">${safe(f.text)}</div>` : ""}</section>`;
   }
   function assistantView() {
     const a = L()?.getProgress?.().active;

@@ -55,7 +55,10 @@
     }).join("")}</ol></section>`;
   }
 
+  /** ordem embaralhada de 0..n-1 (Fisher-Yates) — para a resposta certa não cair sempre na mesma posição */
+  function shuffleOrder(n) { const a = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   OSLab.learningPath = {
+    shuffleOrder,
     renderSteps,
     icon,
     safe,

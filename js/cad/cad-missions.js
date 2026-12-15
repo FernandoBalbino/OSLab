@@ -129,7 +129,7 @@
     if (!a || a.suspended || a.phase === "completed") return;
     const g = guard(m); if (g) a.notice = g;
     const solved = ready();
-    if (solved && a.phase !== "question") { a.phase = "question"; a.feedback = null; a.notice = null; O.assistantRobot?.expand?.(); }
+    if (solved && a.phase !== "question") { a.phase = "question"; a.feedback = null; a.notice = null; if (!a.quizOrder || a.quizOrder.length !== m.quiz.options.length) a.quizOrder = O.learningPath.shuffleOrder(m.quiz.options.length); O.assistantRobot?.expand?.(); }
     else if (!solved && a.phase === "question") a.phase = "practice";
     publish("objective");
   }

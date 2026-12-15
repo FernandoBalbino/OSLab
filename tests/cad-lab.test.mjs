@@ -20,7 +20,7 @@ function fixture(saved = new Map()) {
   };
   const window = { OSLab: O, localStorage: { getItem: (k) => saved.get(k) ?? null, setItem: (k, v) => saved.set(k, v) } };
   const context = vm.createContext({ window, console, Date, URLSearchParams, Math, JSON });
-  for (const file of ["js/core/activity-coordinator.js", "js/cad/cad-state.js", "js/cad/cad-sites.js", "js/cad/cad-missions.js"]) vm.runInContext(read(file), context);
+  for (const file of ["js/core/activity-coordinator.js", "js/ui/learning-path.js", "js/cad/cad-state.js", "js/cad/cad-sites.js", "js/cad/cad-missions.js"]) vm.runInContext(read(file), context);
   const emit = (type, detail) => O.events.emit(type, detail);
   return { O, emit, lab: O.cadLab, S: O.cadState, H: O.cadSites.H };
 }
@@ -109,6 +109,21 @@ test("sinais de golpe: precisa marcar os 3 certos, e a 2ª etapa só vale depois
   assert.equal(f.lab.verifyRecord({ sinal: ["senha", "taxa"] }).ok, false);
   assert.equal(f.lab.verifyRecord({ sinal: ["senha", "taxa", "pressa", "botao"] }).ok, false);
   assert.equal(f.lab.verifyRecord({ sinal: ["pressa", "senha", "taxa"] }).ok, true);
+});
+
+test("as alternativas da pergunta são embaralhadas por tentativa (resposta certa não cai sempre na mesma posição)", () => {
+  const f = fixture();
+  f.lab.start("cad-1"); PLAY[1](f);
+  const a = f.lab.getProgress().active, n = f.O.cadMissionCatalog[0].quiz.options.length;
+  assert.equal(a.phase, "question");
+  assert.ok(Array.isArray(a.quizOrder) && a.quizOrder.length === n, "tem ordem embaralhada");
+  assert.deepEqual([...a.quizOrder].sort(), [...Array(n).keys()], "a ordem é uma permutação dos índices originais");
+  assert.ok(f.O.learningPath.shuffleOrder, "helper compartilhado existe");
+  const seen = new Set();
+  for (let i = 0; i < 200; i += 1) seen.add(f.O.learningPath.shuffleOrder(3).join(""));
+  assert.ok(seen.size >= 4, "produz ordens diferentes entre tentativas");
+  // responder pelo índice original continua valendo, qualquer que seja a ordem na tela
+  assert.equal(f.lab.answer(f.O.cadMissionCatalog[0].quiz.correct).correct, true);
 });
 
 test("estado: códigos, senhas, CPF e dados fictícios", () => {
