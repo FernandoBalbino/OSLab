@@ -505,3 +505,10 @@
   .g2-grid { grid-template-columns: 1fr; } .ml-grid { grid-template-columns: repeat(3, 1fr); }
   .ms-tiles span, .g2-apps span { width: 74px; }
 }
+
+/* Prints de passo a passo no robô */
+.learning-instructions li > img.learning-step-shot { position: static; display: block; margin-top: 8px; width: 100%; max-width: 280px; height: auto; right: auto; top: auto; border-radius: 8px; border: 1px solid #d8dde6; cursor: zoom-in; box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.learning-instructions li > img.learning-step-shot:hover { border-color: #4338ca; box-shadow: 0 2px 8px rgba(67,56,202,.25); }
+.step-shot-overlay { position: fixed; inset: 0; z-index: 9999; background: rgba(15,23,42,.82); display: grid; place-items: center; padding: 24px; cursor: zoom-out; }
+.step-shot-overlay img { max-width: min(1100px, 96vw); max-height: 92vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+.step-shot-overlay button { position: absolute; top: 16px; right: 20px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }

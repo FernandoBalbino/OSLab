@@ -1902,5 +1902,6 @@
   "./assets/cad/brands/instagram.svg",
   "./assets/cad/brands/steam.svg",
   "./assets/cad/brands/mercadolivre.svg",
-  "./assets/cad/brands/carteira.svg"
+  "./assets/cad/brands/carteira.svg",
+  "./js/ui/step-shots.js"
 ]

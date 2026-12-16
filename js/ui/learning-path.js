@@ -51,7 +51,8 @@
     const current = mission.objectives.find((item) => !active?.checklist?.[item.id])?.id;
     return `<section class="learning-instructions"><h3>Passo a passo</h3><ol>${(mission.steps || []).map((step) => {
       const done = completed || Boolean(active?.checklist?.[step.objectiveId]);
-      return `<li class="${done ? "is-done" : step.objectiveId === current ? "is-current" : ""}"><span>${safe(step.text)}</span>${done ? actionIcon("checkmark_circle") : ""}</li>`;
+      const shot = step.image ? `<img class="learning-step-shot" src="${safe(step.image)}" alt="Imagem do passo" loading="lazy" data-step-img="${safe(step.image)}" />` : "";
+      return `<li class="${done ? "is-done" : step.objectiveId === current ? "is-current" : ""}"><span>${safe(step.text)}</span>${done ? actionIcon("checkmark_circle") : ""}${shot}</li>`;
     }).join("")}</ol></section>`;
   }
 

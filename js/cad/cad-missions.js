@@ -83,7 +83,7 @@
   const catalog = rows.map(([platform, title, description, goal, example, steps, quiz, kind], i) => ({
     id: `cad-${i + 1}`, order: i + 1, platform, title, description, goal, example, kind: kind || null, icon: `assets/cad/brands/${ICONS[i]}.svg`,
     category: UNITS[i], difficulty: i < 3 ? "Básico" : i < 7 ? "Intermediário" : "Avançado",
-    steps: steps.map(([objectiveId, text]) => ({ objectiveId, text })), objectives: steps.map(([id, label]) => ({ id, label })),
+    steps: steps.map(([objectiveId, text]) => ({ objectiveId, text, image: `assets/cad/steps/m${String(i + 1).padStart(2, "0")}-${objectiveId}.jpg` })), objectives: steps.map(([id, label]) => ({ id, label })),
     hints: [description, `Exemplo: ${example}`, steps.map(([, t]) => t).join(" ")], quiz, success: quiz.explanations[quiz.correct],
   }));
   const TOTAL = catalog.length;

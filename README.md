@@ -231,6 +231,8 @@ Código: `js/ext/` (dados da loja, catálogo, estado e missões), `js/apps/ext-s
 
 **Destaque automático da trilha mais nova.** A trilha mais recente aparece destacada para o aluno — badge **NOVO**, brilho pulsante e seta — no atalho da área de trabalho, na barra de tarefas e no menu Iniciar. O destaque some sozinho quando o aluno conclui aquela trilha. É automático: a última trilha da lista `ORDER` em `js/ui/trail-highlight.js` é sempre a destacada; ao criar uma trilha nova no futuro, acrescente o `id` dela no fim dessa lista e ela passa a ser a destacada. Respeita `prefers-reduced-motion`.
 
+**Prints passo a passo no robô.** Cada passo da Trilha Final mostra, abaixo do texto, um **print do próprio simulador** daquela tela (`assets/cad/steps/`), como reforço visual de onde clicar e o que fazer. Clicar na miniatura abre a imagem ampliada. São 77 imagens (uma por passo das 16 missões), capturadas do próprio OSLab; se um print faltar, a miniatura some sozinha (`js/ui/step-shots.js`). Os passos em texto continuam funcionando offline.
+
 **Alternativas embaralhadas.** A ordem das alternativas de cada pergunta é embaralhada por tentativa (`OSLab.learningPath.shuffleOrder`), para a resposta certa não cair sempre na mesma posição e o aluno ter de ler cada opção. A ordem fica estável durante a tentativa; o clique é mapeado para o índice original, então a correção continua certa. Aplicado na Trilha Final de Cadastros.
 
 ## Trilha Final: Cadastros na Internet
